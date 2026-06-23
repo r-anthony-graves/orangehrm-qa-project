@@ -1,0 +1,171 @@
+# OrangeHRM PyCharm QA Project
+
+## Project Purpose
+
+This is a PyCharm-ready QA portfolio project for testing the OrangeHRM demo site using:
+
+- Python
+- pytest
+- Playwright
+- pytest-html
+- Manual QA documentation
+- Screenshot evidence
+
+The project is structured so you can open the root folder directly in PyCharm and run tests from the `tests/` folder.
+
+---
+
+## Folder Structure
+
+```text
+orangehrm-pycharm-qa-project/
+│
+├── pages/                      # Page Object Model files
+├── tests/                      # Pytest test files
+├── utils/                      # Screenshot/helper functions
+├── artifacts/                  # Automation outputs
+│   ├── screenshots/
+│   ├── reports/
+│   └── test-results/
+├── evidence/                   # Manual QA evidence
+│   ├── screenshots/
+│   └── screen-recordings/
+├── docs/                       # QA portfolio documentation
+│   ├── requirements/
+│   ├── scope/
+│   ├── test-plan/
+│   ├── jira/
+│   ├── test-scenarios/
+│   ├── test-cases/
+│   ├── traceability/
+│   ├── bug-reports/
+│   ├── test-execution/
+│   └── exploratory-testing/
+│
+├── conftest.py                 # Pytest fixtures and failure screenshot hook
+├── pytest.ini                  # Pytest configuration
+├── requirements.txt            # Python dependencies
+├── .env.example                # Example test credentials and base URL
+└── README.md
+```
+
+---
+
+## PyCharm Setup Steps
+
+### 1. Open the Project
+
+1. Open PyCharm.
+2. Select **File > Open**.
+3. Choose the `orangehrm-pycharm-qa-project` folder.
+4. Click **OK** or **Open**.
+
+### 2. Create a Virtual Environment
+
+In PyCharm:
+
+1. Go to **File > Settings**.
+2. Select **Project > Python Interpreter**.
+3. Click **Add Interpreter**.
+4. Choose **Virtualenv Environment**.
+5. Select Python 3.10 or newer.
+6. Apply changes.
+
+Or use the PyCharm terminal:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install Dependencies
+
+```powershell
+python -m pip install -r requirements.txt
+python -m playwright install
+```
+
+### 4. Run Tests
+
+From the PyCharm terminal:
+
+```powershell
+python -m pytest
+```
+
+Or right-click the `tests/` folder and choose **Run pytest in tests**.
+
+---
+
+## Screenshot Evidence
+
+Requirement evidence screenshots are grouped by requirement ID:
+
+```text
+evidence/screenshots/
+├── REQ-1.1/
+├── REQ-1.2/
+├── REQ-2.1/
+└── ...
+```
+
+Each screenshot filename includes the related test case ID and evidence description, for example:
+
+```text
+evidence/screenshots/REQ-1.1/tc-login-001_dashboard_after_valid_login_20260622_153000.png
+```
+
+Failure-only automation screenshots are saved separately:
+
+```text
+artifacts/screenshots/
+```
+
+---
+
+## Artifacts Created
+
+Running `python -m pytest` creates automation artifacts and QA evidence:
+
+| Path | Purpose |
+|---|---|
+| `artifacts/reports/orangehrm_report.html` | HTML report with test results. |
+| `artifacts/test-results/` | Playwright runtime output from test execution. |
+| `artifacts/screenshots/` | Automatic screenshots for failed tests. |
+| `evidence/screenshots/<Requirement ID>/` | Requirement-based screenshot evidence for the QA portfolio. |
+| `evidence/screen-recordings/` | Optional manual screen recording evidence. |
+
+Use `artifacts/` for automation output and `evidence/` for portfolio evidence tied to requirements and test cases.
+
+---
+
+## HTML Test Report
+
+After running tests, the HTML report is generated here:
+
+```text
+artifacts/reports/orangehrm_report.html
+```
+
+Open this file in your browser to review test results.
+
+---
+
+## Main QA Documents
+
+- `docs/test-plan/orangehrm-test-plan.md`
+- `docs/test-scenarios/test-scenarios.md`
+- `docs/test-cases/orangehrm-test-cases.md`
+- `docs/traceability/requirements-traceability-matrix.md`
+
+---
+
+## Recommended Portfolio Workflow
+
+1. Review requirements.
+2. Review test scenarios.
+3. Execute test cases.
+4. Capture screenshots.
+5. Record defects.
+6. Update the traceability matrix.
+7. Write the test execution summary.

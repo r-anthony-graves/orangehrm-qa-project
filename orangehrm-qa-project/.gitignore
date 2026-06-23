@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.env
+
+# PyCharm
+.idea/
+
+# pytest
+.pytest_cache/
+
+# Playwright / QA artifacts
+artifacts/screenshots/*
+artifacts/reports/*
+artifacts/test-results/*
+evidence/screenshots/*
+evidence/screen-recordings/*
+
+# Keep folders
+!.gitkeep

@@ -1,0 +1,99 @@
+# OrangeHRM Requirements Traceability Matrix
+
+## Document Purpose
+
+This traceability matrix connects requirements to test scenarios, test cases, priority, and evidence. It supports coverage analysis and helps confirm that each requirement has at least one related test.
+
+---
+
+| Requirement ID | Requirement Name | Epic | Priority | Scenario ID | Test Case ID | Evidence Required | Status |
+|---|---|---|---|---|---|---|---|
+| REQ-1.1 | Valid User Login | Epic 1 Login and Authentication | High | TS-LOGIN-001 | TC-LOGIN-001 | Screenshot | Not Run |
+| REQ-1.2 | Invalid Login Error | Epic 1 Login and Authentication | High | TS-LOGIN-002 | TC-LOGIN-002 | Screenshot | Not Run |
+| REQ-1.3 | Required Login Fields | Epic 1 Login and Authentication | High | TS-LOGIN-003 | TC-LOGIN-003 | Screenshot | Not Run |
+| REQ-1.3 | Required Login Fields | Epic 1 Login and Authentication | High | TS-LOGIN-004 | TC-LOGIN-004 | Screenshot | Not Run |
+| REQ-1.2 | Password Masking | Epic 1 Login and Authentication | High | TS-LOGIN-005 | TC-LOGIN-002 | Screenshot | Not Run |
+| REQ-2.1 | Dashboard Loads After Login | Epic 2 Dashboard Navigation | High | TS-DASH-001 | TC-DASH-001 | Screenshot | Not Run |
+| REQ-2.1 | Dashboard Widgets Visible | Epic 2 Dashboard Navigation | Medium | TS-DASH-002 | TC-DASH-001 | Screenshot | Not Run |
+| REQ-2.1 | Navigation Menu Visible | Epic 2 Dashboard Navigation | High | TS-DASH-003 | TC-DASH-001 | Screenshot | Not Run |
+| REQ-2.2 | Navigation Menu Access | Epic 2 Dashboard Navigation | High | TS-DASH-004 | TC-DASH-002 | Screenshot | Not Run |
+| REQ-3.1 | Add New Employee | Epic 3 PIM | High | TS-PIM-001 | TC-PIM-001 | Screenshot | Not Run |
+| REQ-3.1 | Add Employee Page Access | Epic 3 PIM | High | TS-PIM-002 | TC-PIM-002 | Screenshot | Not Run |
+| REQ-3.1 | Add Employee With Required Fields | Epic 3 PIM | High | TS-PIM-003 | TC-PIM-003 | Screenshot | Not Run |
+| REQ-3.2 | Required Employee Fields | Epic 3 PIM | High | TS-PIM-004 | TC-PIM-004 | Screenshot | Not Run |
+| REQ-3.2 | Required Employee Fields | Epic 3 PIM | High | TS-PIM-005 | TC-PIM-004 | Screenshot | Not Run |
+| REQ-3.3 | Search Employee by Name | Epic 3 PIM | High | TS-PIM-006 | TC-PIM-005 | Screenshot | Not Run |
+| REQ-3.3 | Search Employee by ID | Epic 3 PIM | Medium | TS-PIM-007 | TC-PIM-005 | Screenshot | Not Run |
+| REQ-3.3 | No Records Search Message | Epic 3 PIM | Medium | TS-PIM-008 | TC-PIM-005 | Screenshot | Not Run |
+| REQ-3.4 | Edit Employee Information | Epic 3 PIM | Medium | TS-PIM-009 | Future TC-PIM-006 | Screenshot | Not Run |
+| REQ-3.4 | Save Employee Updates | Epic 3 PIM | Medium | TS-PIM-010 | Future TC-PIM-007 | Screenshot | Not Run |
+| REQ-4.1 | View System Users | Epic 4 Admin User Management | High | TS-ADMIN-001 | TC-ADMIN-001 | Screenshot | Not Run |
+| REQ-4.1 | System Users List | Epic 4 Admin User Management | High | TS-ADMIN-002 | TC-ADMIN-002 | Screenshot | Not Run |
+| REQ-4.1 | Search/Filter System Users | Epic 4 Admin User Management | Medium | TS-ADMIN-003 | Future TC-ADMIN-004 | Screenshot | Not Run |
+| REQ-4.2 | Add System User | Epic 4 Admin User Management | High | TS-ADMIN-004 | Future TC-ADMIN-005 | Screenshot | Not Run |
+| REQ-4.2 | Create System User | Epic 4 Admin User Management | High | TS-ADMIN-005 | Future TC-ADMIN-006 | Screenshot | Not Run |
+| REQ-4.3 | Required Fields for New User | Epic 4 Admin User Management | High | TS-ADMIN-006 | TC-ADMIN-003 | Screenshot | Not Run |
+| REQ-4.3 | Password Mismatch Validation | Epic 4 Admin User Management | High | TS-ADMIN-007 | Future TC-ADMIN-007 | Screenshot | Not Run |
+| REQ-5.1 | View Leave Module | Epic 5 Leave Management | High | TS-LEAVE-001 | TC-LEAVE-001 | Screenshot | Not Run |
+| REQ-5.1 | Leave Options Visible | Epic 5 Leave Management | Medium | TS-LEAVE-002 | TC-LEAVE-001 | Screenshot | Not Run |
+| REQ-5.2 | Apply for Leave | Epic 5 Leave Management | High | TS-LEAVE-003 | Future TC-LEAVE-003 | Screenshot | Not Run |
+| REQ-5.2 | Submit Leave Request | Epic 5 Leave Management | High | TS-LEAVE-004 | Future TC-LEAVE-004 | Screenshot | Not Run |
+| REQ-5.3 | Required Leave Fields | Epic 5 Leave Management | High | TS-LEAVE-005 | TC-LEAVE-002 | Screenshot | Not Run |
+| REQ-5.3 | Required Leave Date | Epic 5 Leave Management | High | TS-LEAVE-006 | TC-LEAVE-002 | Screenshot | Not Run |
+| REQ-6.1 | View Recruitment Candidates | Epic 6 Recruitment | Medium | TS-REC-001 | TC-REC-001 | Screenshot | Not Run |
+| REQ-6.1 | Candidate Records Page Loads | Epic 6 Recruitment | Medium | TS-REC-002 | TC-REC-001 | Screenshot | Not Run |
+| REQ-6.1 | Search/Filter Candidates | Epic 6 Recruitment | Medium | TS-REC-003 | Future TC-REC-003 | Screenshot | Not Run |
+| REQ-6.2 | Add Candidate | Epic 6 Recruitment | Medium | TS-REC-004 | TC-REC-002 | Screenshot | Not Run |
+| REQ-6.2 | Save Candidate Record | Epic 6 Recruitment | Medium | TS-REC-005 | Future TC-REC-004 | Screenshot | Not Run |
+| REQ-7.1 | View Personal Information | Epic 7 My Info | Medium | TS-MYINFO-001 | TC-MYINFO-001 | Screenshot | Not Run |
+| REQ-7.1 | Personal Information Readable | Epic 7 My Info | Medium | TS-MYINFO-002 | TC-MYINFO-001 | Screenshot | Not Run |
+| REQ-7.2 | Update Personal Information | Epic 7 My Info | Medium | TS-MYINFO-003 | Future TC-MYINFO-002 | Screenshot | Not Run |
+| REQ-7.2 | Saved Personal Information Persists | Epic 7 My Info | Medium | TS-MYINFO-004 | Future TC-MYINFO-003 | Screenshot | Not Run |
+| REQ-8.1 | Required Field Validation | Epic 8 Validation and Error Handling | High | TS-VAL-001 | TC-VAL-001 | Screenshot | Not Run |
+| REQ-8.1 | Incomplete Forms Not Saved | Epic 8 Validation and Error Handling | High | TS-VAL-002 | TC-VAL-001 | Screenshot | Not Run |
+| REQ-8.2 | Invalid Date Validation | Epic 8 Validation and Error Handling | Medium | TS-VAL-003 | Future TC-VAL-002 | Screenshot | Not Run |
+| REQ-8.2 | Invalid Email Validation | Epic 8 Validation and Error Handling | Medium | TS-VAL-004 | Future TC-VAL-003 | Screenshot | Not Run |
+| REQ-8.2 | Password Rules Validation | Epic 8 Validation and Error Handling | Medium | TS-VAL-005 | Future TC-VAL-004 | Screenshot | Not Run |
+| REQ-9.1 | Page Layout Consistency | Epic 9 UI and Usability | Low | TS-UI-001 | TC-UI-001 | Screenshot | Not Run |
+| REQ-9.1 | Button and Field Alignment | Epic 9 UI and Usability | Low | TS-UI-002 | TC-UI-001 | Screenshot | Not Run |
+| REQ-9.1 | Text Readability | Epic 9 UI and Usability | Low | TS-UI-003 | TC-UI-001 | Screenshot | Not Run |
+| REQ-9.2 | Save Button Functionality | Epic 9 UI and Usability | Medium | TS-UI-004 | Future TC-UI-002 | Screenshot | Not Run |
+| REQ-9.2 | Cancel Button Functionality | Epic 9 UI and Usability | Medium | TS-UI-005 | Future TC-UI-003 | Screenshot | Not Run |
+| REQ-9.2 | Reset Button Functionality | Epic 9 UI and Usability | Medium | TS-UI-006 | Future TC-UI-004 | Screenshot | Not Run |
+| REQ-10.1 | User Logout | Epic 10 Logout and Session Handling | High | TS-LOGOUT-001 | TC-LOGOUT-001 | Screenshot | Not Run |
+| REQ-10.1 | Redirect to Login After Logout | Epic 10 Logout and Session Handling | High | TS-LOGOUT-002 | TC-LOGOUT-001 | Screenshot | Not Run |
+| REQ-10.2 | Restricted Access After Logout | Epic 10 Logout and Session Handling | High | TS-LOGOUT-003 | TC-LOGOUT-002 | Screenshot | Not Run |
+| REQ-10.2 | Back Button Does Not Expose Data | Epic 10 Logout and Session Handling | High | TS-LOGOUT-004 | TC-LOGOUT-002 | Screenshot | Not Run |
+
+---
+
+## Coverage Summary
+
+| Coverage Area | Count |
+|---|---:|
+| Requirements Covered | 22 |
+| Test Scenarios Mapped | 57 |
+| Detailed Test Cases Created | 22 |
+| Future Test Cases Identified | 13 |
+| Screenshot Evidence Required | Yes |
+
+---
+
+## Traceability Status Definitions
+
+| Status | Meaning |
+|---|---|
+| Not Run | Test has not been executed. |
+| Pass | Test executed and actual result matched expected result. |
+| Fail | Test executed and actual result did not match expected result. |
+| Blocked | Test could not be executed due to environment, access, data, or dependency issue. |
+| Deferred | Test is intentionally postponed to a later cycle. |
+
+---
+
+## Maintenance Notes
+
+- Update this matrix when new requirements are added.
+- Update the Status column after test execution.
+- Add defect IDs when failures are reported.
+- Add screenshot file names or links when evidence is captured.
