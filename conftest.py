@@ -1,0 +1,187 @@
+import base64
+import logging
+import os
+from pathlib import Path
+from datetime import datetime
+
+import pytest
+from dotenv import load_dotenv
+
+from pages.dashboard_page import DashboardPage
+from pages.login_page import LoginPage
+from utils import screenshot_helper
+
+
+logger = logging.getLogger(__name__)
+
+load_dotenv()
+
+SCREENSHOT_DIR = Path("artifacts/screenshots")
+SCREENSHOT_DIR.mkdir(parents=True, exist_ok=True)
+
+
+@pytest.fixture(scope="session")
+def base_url():
+    """Override pytest-base-url's fixture so BASE_URL in .env drives navigation.
+
+    Without this, relative ``page.goto`` calls would always use the URL hard-coded
+    in pytest.ini and the BASE_URL env var would silently have no effect.
+    """
+    return os.getenv("BASE_URL", "https://opensource-demo.orangehrmlive.com")
+
+
+@pytest.fixture(scope="session")
+def mock_data():
+    """Central mock data used by the UI tests."""
+    return {
+        "users": {
+            "valid_admin": {
+                "username": os.getenv("ORANGEHRM_USERNAME", "Admin"),
+                "password": os.getenv("ORANGEHRM_PASSWORD", "admin123"),
+            },
+            "invalid_login": {
+                "username": "mock.invalid.user",
+                "password": "mock-invalid-password",
+            },
+            "blank_login": {
+                "username": "",
+                "password": "",
+            },
+        },
+        "password_validation": {
+            "short_password": "abc",
+            "mismatched_confirmation": "different",
+        },
+        "navigation_modules": ["Admin", "PIM", "Leave", "Time", "Recruitment", "My Info"],
+    }
+
+
+def _login_via_ui(new_context, valid_admin):
+    """Perform a real UI login in a throwaway context and return its storage_state.
+
+    Goes through ``new_context`` (rather than ``browser.new_context`` directly) so
+    this context is still wired into pytest-playwright's tracing/video/screenshot
+    artifact recording like any other test context.
+    """
+    context = new_context()
+    page = context.new_page()
+    login_page = LoginPage(page)
+    dashboard_page = DashboardPage(page)
+
+    login_page.open()
+    login_page.login(valid_admin["username"], valid_admin["password"])
+    dashboard_page.verify_dashboard_loaded()
+
+    state = context.storage_state()
+    context.close()
+    return state
+
+
+@pytest.fixture(scope="session")
+def _cached_login_state():
+    """Mutable holder so ``logged_in_page`` can refresh the cached session in place."""
+    return {"value": None}
+
+
+@pytest.fixture
+def logged_in_page(new_context, mock_data, _cached_login_state):
+    """Return an authenticated page, reusing a cached login session across tests.
+
+    Logging in through the UI for every test that merely needs an authenticated
+    session is slow and redundant, so the session is established once per worker
+    (via ``storage_state``) and reused. If an earlier test (e.g. a logout test)
+    invalidated the shared session server-side, the redirect back to the login
+    page is detected and a fresh login is performed transparently.
+    """
+    valid_admin = mock_data["users"]["valid_admin"]
+
+    if _cached_login_state["value"] is None:
+        _cached_login_state["value"] = _login_via_ui(new_context, valid_admin)
+
+    context = new_context(storage_state=_cached_login_state["value"])
+    page = context.new_page()
+    page.goto("/web/index.php/dashboard/index")
+
+    if "/auth/login" in page.url:
+        context.close()
+        _cached_login_state["value"] = _login_via_ui(new_context, valid_admin)
+        context = new_context(storage_state=_cached_login_state["value"])
+        page = context.new_page()
+        page.goto("/web/index.php/dashboard/index")
+
+    DashboardPage(page).verify_dashboard_loaded()
+    logger.info("logged in as %s (storage_state reuse)", valid_admin["username"])
+
+    yield page
+    context.close()
+
+
+def _capture_failure_screenshot(item):
+    """Save a named full-page screenshot for a failed test and record it."""
+    page = item.funcargs.get("page")
+    if page is None:
+        return
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    screenshot_path = SCREENSHOT_DIR / f"FAILED_{item.name}_{timestamp}.png"
+    try:
+        page.screenshot(path=str(screenshot_path), full_page=True)
+    except Exception:  # the page may already be closed/crashed
+        logger.warning("could not capture failure screenshot for %s", item.name)
+        return
+    item._evidence_screenshots.append(str(screenshot_path))
+    logger.warning("test failed; saved failure screenshot -> %s", screenshot_path)
+
+
+def _embed_screenshots(item, report):
+    """Embed the test's captured screenshots into the HTML report as extras.
+
+    Every ``take_requirement_screenshot`` call (and the failure screenshot) is
+    recorded on the test node; here we base64-encode them and attach them as
+    pytest-html extras so they render inline in the self-contained report.
+    """
+    pytest_html = item.config.pluginmanager.getplugin("html")
+    if pytest_html is None:
+        return
+
+    extras = list(getattr(report, "extras", []))
+    for path in getattr(item, "_evidence_screenshots", []):
+        try:
+            encoded = base64.b64encode(Path(path).read_bytes()).decode("ascii")
+        except OSError:
+            logger.warning("could not read screenshot for report: %s", path)
+            continue
+        # Prefix with the parent folder (the REQ-ID for evidence shots) so the
+        # report identifies which requirement each screenshot belongs to.
+        label = f"{Path(path).parent.name}/{Path(path).name}"
+        extras.append(pytest_html.extras.png(encoded, name=label))
+    report.extras = extras
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    """Store result status and embed captured screenshots into the HTML report."""
+    outcome = yield
+    report = outcome.get_result()
+    setattr(item, f"rep_{report.when}", report)
+
+    # Screenshots are only meaningful for the call phase. Attaching the extras
+    # to the call report is what pytest-html renders against the test row.
+    if report.when == "call":
+        if report.failed:
+            _capture_failure_screenshot(item)
+        _embed_screenshots(item, report)
+
+
+@pytest.fixture(autouse=True)
+def capture_evidence(request):
+    """Point the screenshot helper's sink at this test's screenshot list.
+
+    Every requirement screenshot the test takes is recorded here so
+    ``pytest_runtest_makereport`` can embed them into the HTML report.
+    """
+    request.node._evidence_screenshots = []
+    screenshot_helper._screenshot_sink = request.node._evidence_screenshots
+    try:
+        yield
+    finally:
+        screenshot_helper._screenshot_sink = None

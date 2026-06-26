@@ -1,0 +1,13 @@
+# Pinned for reproducible local and CI runs. Bump deliberately.
+pytest==9.1.1
+playwright==1.60.0
+pytest-playwright==0.8.0
+pytest-base-url==2.1.0
+pytest-html==4.2.0
+pytest-metadata==3.1.1
+python-dotenv==1.2.2
+
+# Test stability against the public demo site.
+pytest-rerunfailures==16.3
+# Parallel execution: `pytest -n auto`.
+pytest-xdist==3.8.0

@@ -43,11 +43,27 @@ orangehrm-pycharm-qa-project/
 │   └── exploratory-testing/
 │
 ├── conftest.py                 # Pytest fixtures and failure screenshot hook
-├── pytest.ini                  # Pytest configuration
-├── requirements.txt            # Python dependencies
+├── pytest.ini                  # Pytest configuration (markers, reports, browser)
+├── requirements.txt            # Pinned Python dependencies
+├── setup-pycharm-project.ps1   # One-shot venv + dependency setup script
 ├── .env.example                # Example test credentials and base URL
 └── README.md
 ```
+
+---
+
+## Project Configuration
+
+Tooling is configured through:
+
+- **`pytest.ini`**: Test configuration — markers, HTML/JUnit reports, browser
+  selection, Playwright tracing/video/screenshot capture, and log formatting.
+- **`requirements.txt`**: Pinned Python dependencies for reproducible runs.
+- **`.env`** (copied from `.env.example`): Base URL and login credentials, loaded
+  by `conftest.py` via `python-dotenv`.
+
+See `pytest.ini` for the full test configuration details.
+
 
 ---
 
@@ -83,6 +99,19 @@ python -m venv .venv
 ```powershell
 python -m pip install -r requirements.txt
 python -m playwright install
+```
+
+Steps 2 and 3 can be run in one shot with the helper script:
+
+```powershell
+.\setup-pycharm-project.ps1
+```
+
+Optionally copy `.env.example` to `.env` to override the base URL or credentials
+(the defaults target the public OrangeHRM demo site):
+
+```powershell
+Copy-Item .env.example .env
 ```
 
 ### 4. Run Tests

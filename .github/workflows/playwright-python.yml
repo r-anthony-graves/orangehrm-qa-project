@@ -7,6 +7,10 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
 
     steps:
       - name: Checkout
@@ -20,16 +24,18 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
-          playwright install --with-deps
+          playwright install --with-deps ${{ matrix.browser }}
 
       - name: Run pytest
-        run: pytest
+        # Capped at 3 workers (not -n auto): this hits the live public OrangeHRM
+        # demo, which times out under full-CPU-count concurrency.
+        run: pytest --browser ${{ matrix.browser }} -n 3
 
       - name: Upload artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: orangehrm-test-artifacts
+          name: orangehrm-test-artifacts-${{ matrix.browser }}
           path: |
             artifacts/
             evidence/

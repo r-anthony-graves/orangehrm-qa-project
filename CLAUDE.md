@@ -1,0 +1,52 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+A pytest + Playwright UI automation suite that tests the **live public OrangeHRM demo** (`https://opensource-demo.orangehrmlive.com`), paired with a manual-QA portfolio under `docs/`. There is no application source here — the system under test is remote, so every test makes real network calls and is subject to demo-site latency and occasional flakiness.
+
+## Commands
+
+Always run from the repository root (where `pytest.ini` lives); `addopts` and screenshot paths are relative to it.
+
+```powershell
+# First-time setup (creates .venv, installs deps + browser)
+.\setup-pycharm-project.ps1
+# or manually:
+python -m pip install -r requirements.txt
+python -m playwright install
+
+python -m pytest                                  # full suite (chromium, ~3-4 min)
+python -m pytest -m smoke                          # marker subset: smoke | regression | e2e | evidence
+python -m pytest tests/test_login.py::test_valid_login   # single test
+python -m pytest -n 3                              # parallel (pytest-xdist); see note below
+```
+
+Outputs land in `artifacts/reports/` (HTML report `orangehrm_report.html` + `junit.xml`). Browser/markers/report/tracing are all configured in `pytest.ini` `addopts` — no flags needed for a normal run.
+
+**Use a fixed `-n` count, not `-n auto`, for parallel runs.** This suite exercises the live public OrangeHRM demo rather than a local server, so `-n auto` on a many-core machine launches that many concurrent browsers against the shared demo site and reliably causes `Page.goto` timeouts. `-n 3` (also what CI uses) gets most of the speedup without overloading it. See `docs/test-execution/run-options.md` for the full run-options reference.
+
+## Architecture
+
+**Page Object Model.** `pages/base_page.py` holds the generic interactions every page needs — `click_button`, `verify_heading`, `verify_required_field_error`. `LoginPage`, `DashboardPage`, and `NavigationPage` extend `BasePage`; put shared UI helpers on `BasePage` rather than duplicating them in subclasses or tests. Tests instantiate page objects with the Playwright `page` fixture.
+
+**Config / credentials flow.** `conftest.py` overrides pytest-base-url's `base_url` fixture so the `BASE_URL` env var (from `.env`, loaded via python-dotenv) actually drives navigation — without that override, relative `page.goto(...)` calls would silently use the `pytest.ini` value. Credentials and test data come from the session-scoped `mock_data` fixture, which reads `ORANGEHRM_USERNAME`/`ORANGEHRM_PASSWORD` (defaults `Admin`/`admin123`). Copy `.env.example` to `.env` to override.
+
+**Authenticated tests** use the `logged_in_page` fixture, which logs in via the UI and returns the authenticated `page`. Prefer it over re-implementing login.
+
+**Two distinct screenshot mechanisms — keep them separate:**
+- `conftest.py`'s `pytest_runtest_makereport` hook captures a `FAILED_*.png` into `artifacts/screenshots/` on any test failure (grabbing `page` from `item.funcargs` during the call phase).
+- `utils/screenshot_helper.take_requirement_screenshot(page, "REQ-x.y", "TC-...", name)` captures **portfolio evidence** into `evidence/screenshots/<REQ-ID>/`, tied to a requirement and test case. Evidence tests carry `@pytest.mark.evidence`.
+
+**Report embedding.** Both kinds of screenshot are embedded inline in the self-contained HTML report. The `capture_evidence` autouse fixture points `screenshot_helper._screenshot_sink` at the running test's screenshot list, so every `take_screenshot` call records its path; `pytest_runtest_makereport` then base64-encodes those paths and attaches them as pytest-html `extras.png` on the **call** report (teardown-phase extras are not rendered by pytest-html). If you add a new screenshot path, route it through `take_screenshot`/`register_screenshot` so it appears in the report automatically.
+
+`artifacts/` = regenerable automation output (gitignored except `.gitkeep`); `evidence/` = requirement-traceable portfolio evidence. `docs/` holds the manual-QA artifacts (requirements, test cases, traceability matrix) that the `REQ-*`/`TC-*` IDs in tests map back to.
+
+**Evidence tests follow a fixed shape.** Each `@pytest.mark.evidence` test in `tests/test_requirement_screenshots.py` logs in via `logged_in_page`, drives a `NavigationPage`/`BasePage` action, asserts the expected state, then calls `take_requirement_screenshot(page, "REQ-x.y", "TC-...", name)` — one call per requirement being evidenced. Comments in that file explain *why* a given assertion matters (e.g. "mismatched passwords must be rejected"); match that pattern for new evidence tests rather than just asserting visibility.
+
+## Gotchas
+
+- **Demo-site flakiness:** transient timeouts (e.g. login button not visible within the default timeout) happen and usually pass on re-run. `pytest.ini` `addopts` sets `--reruns 2 --reruns-delay 2` (via `pytest-rerunfailures`) so a transient failure auto-retries before being reported as failed.
+- This project is the git root. Do not reintroduce a nested project folder — running pytest from the wrong directory means `pytest.ini` isn't found, markers go unregistered (`PytestUnknownMarkWarning`), and artifacts land in the wrong place.
+- CI (`.github/workflows/playwright-python.yml`) runs the full suite on every push/PR via plain `pytest` (so all `pytest.ini` `addopts` apply) and uploads `artifacts/` + `evidence/` as a single workflow artifact regardless of pass/fail — check there first if a screenshot/report issue only reproduces in CI.

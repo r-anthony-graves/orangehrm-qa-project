@@ -22,10 +22,16 @@ class LoginPage(BasePage):
     def login_button(self):
         return self.page.get_by_role("button", name="Login")
 
-    def login(self, username: str, password: str):
+    def fill_credentials(self, username: str, password: str):
         self.username_input.fill(username)
         self.password_input.fill(password)
+
+    def submit(self):
         self.login_button.click()
+
+    def login(self, username: str, password: str):
+        self.fill_credentials(username, password)
+        self.submit()
 
     def verify_login_page_visible(self):
         expect(self.login_button).to_be_visible()
