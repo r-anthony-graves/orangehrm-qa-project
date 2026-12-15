@@ -51,12 +51,12 @@ Primary tools:
 - UI layout and button/link checks
 - Logout and restricted-access behavior
 - Screenshot evidence grouped by requirement
+- REST API checks: authentication, response contract, input validation, data integrity and role-based access (functional authorization checks, not penetration testing). Read-only against the public demo; changes and role checks only against a local instance
 
 ## Out of Scope
 
 - Performance testing
 - Security penetration testing
-- API testing
 - Database validation
 - Mobile app testing
 - Paid OrangeHRM features

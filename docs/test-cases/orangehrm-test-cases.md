@@ -793,3 +793,35 @@ _Not Run_
 - Log any failed expected result as a defect.
 - Link defects to Requirement ID and Test Case ID.
 - Update status as Pass, Fail, Blocked, or Not Run.
+
+---
+
+# Epic 11: REST API
+
+API test cases are automated only (`pytest -m api`, no browser) and live in `tests/api/`. Steps and expected results are in each test's docstring and assertions. **Runs against:** `Any` = read-only, safe on the public demo; `Local` = creates/changes data, skipped unless `BASE_URL` is a local instance; `Local + seed` = also needs the accounts from `scripts/seed_local_data.py`.
+
+| Test Case ID | Requirement ID | Scenario ID | Title | Test Type | Runs against | Automated test (`tests/api/`) |
+|---|---|---|---|---|---|---|
+| TC-API-001 | REQ-11.1 | TS-API-001 | Anonymous request is rejected with 401 (5 endpoints) | Security | Any | `test_api_auth.py::test_anonymous_request_is_rejected` |
+| TC-API-002 | REQ-11.1 | TS-API-001 | Invalid credentials do not create a session | Negative | Any | `test_api_auth.py::test_invalid_credentials_do_not_create_a_session` |
+| TC-API-003 | REQ-11.1 | TS-API-001 | Valid admin session can read | Functional | Any | `test_api_auth.py::test_valid_admin_session_can_read` |
+| TC-API-004 | REQ-11.2 | TS-API-002 | List endpoints follow the response envelope (6 endpoints) | Functional | Any | `test_api_contract.py::test_list_endpoint_follows_the_response_envelope` |
+| TC-API-005 | REQ-11.2 | TS-API-002 | Employee records expose the documented fields | Functional | Any | `test_api_contract.py::test_employee_records_expose_the_documented_fields` |
+| TC-API-006 | REQ-11.2 | TS-API-002 | Pagination pages do not overlap and total is stable | Functional | Any | `test_api_contract.py::test_pagination_pages_do_not_overlap_and_total_is_stable` |
+| TC-API-007 | REQ-11.2 | TS-API-002 | Employee count matches list total | Functional | Any | `test_api_contract.py::test_employee_count_matches_list_total` |
+| TC-API-008 | REQ-11.2 | TS-API-002 | Name filter returns only matching employees | Functional | Any | `test_api_contract.py::test_name_filter_returns_only_matching_employees` |
+| TC-API-009 | REQ-11.3 | TS-API-003 | Invalid query parameters rejected with the offending key (4 cases) | Validation | Any | `test_api_validation.py::test_invalid_query_parameters_are_rejected_with_the_offending_key` |
+| TC-API-010 | REQ-11.3 | TS-API-003 | Unknown route returns 404 | Negative | Any | `test_api_validation.py::test_unknown_route_returns_404` |
+| TC-API-011 | REQ-11.3 | TS-API-003 | Invalid employee body rejected and creates nothing (5 cases) | Validation | Local | `test_api_validation.py::test_invalid_employee_body_is_rejected_and_creates_nothing` |
+| TC-API-012 | REQ-11.3 | TS-API-003 | Weak password rejected when creating a user | Security | Local | `test_api_validation.py::test_weak_password_is_rejected_when_creating_a_user` |
+| TC-API-013 | REQ-11.4 | TS-API-004 | Employee lifecycle: create, read, update, duplicate id, delete | Functional | Local | `test_api_crud.py::test_employee_full_lifecycle` |
+| TC-API-014 | REQ-11.4 | TS-API-004 | Deleting a nonexistent employee returns 404 | Negative | Local | `test_api_crud.py::test_deleting_a_nonexistent_employee_is_a_404` |
+| TC-API-015 | REQ-11.4 | TS-API-004 | Job title lifecycle and uniqueness | Functional | Local | `test_api_crud.py::test_job_title_lifecycle_and_uniqueness` |
+| TC-API-016 | REQ-11.5 | TS-API-005 | Role access matrix: each role gets 200 or 403 as its definition implies | Security | Local + seed | `test_api_roles.py::test_role_access_matrix` |
+| TC-API-017 | REQ-11.5 | TS-API-005 | ESS user cannot see other employees | Security | Local + seed | `test_api_roles.py::test_ess_user_cannot_see_other_employees` |
+| TC-API-018 | REQ-11.5 | TS-API-005 | Supervisor sees only their team | Security | Local + seed | `test_api_roles.py::test_supervisor_sees_only_their_team` |
+| TC-API-019 | REQ-11.5 | TS-API-005 | Interviewer sees only their candidate | Security | Local + seed | `test_api_roles.py::test_interviewer_sees_only_the_candidate_they_interview` |
+| TC-API-020 | REQ-11.5 | TS-API-005 | Hiring manager sees their vacancy | Functional | Local + seed | `test_api_roles.py::test_hiring_manager_sees_their_vacancy` |
+| TC-API-021 | REQ-11.5 | TS-API-005 | Project admin sees administered projects | Functional | Local + seed | `test_api_roles.py::test_project_admin_sees_the_projects_they_administer` |
+| TC-API-022 | REQ-11.5 | TS-API-005 | Reviewer sees the assigned review | Functional | Local + seed | `test_api_roles.py::test_reviewer_sees_the_review_assigned_to_them` |
+| TC-API-023 | REQ-11.5 | TS-API-005 | Disabled user cannot log in | Security | Local + seed | `test_api_roles.py::test_disabled_user_cannot_log_in` |

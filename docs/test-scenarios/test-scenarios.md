@@ -132,12 +132,24 @@ This file contains high-level test scenarios derived from the OrangeHRM QA Portf
 
 ---
 
+## Epic 11: REST API
+
+| Scenario ID | Requirement ID | Scenario Title | Priority | Test Type |
+|---|---|---|---|---|
+| TS-API-001 | REQ-11.1 | Verify the API rejects unauthenticated and invalid-credential access | High | Security/Negative |
+| TS-API-002 | REQ-11.2 | Verify list endpoints return a consistent contract, pagination and filtering | Medium | Functional |
+| TS-API-003 | REQ-11.3 | Verify invalid API input is rejected with an error naming the bad field | High | Validation/Negative |
+| TS-API-004 | REQ-11.4 | Verify create, read, update and delete keep data consistent and enforce uniqueness | Medium | Functional |
+| TS-API-005 | REQ-11.5 | Verify each user role can reach only the API data its role allows | High | Security |
+
+---
+
 ## Scenario Summary
 
 | Priority | Count |
 |---|---:|
-| High | 27 |
-| Medium | 27 |
+| High | 30 |
+| Medium | 29 |
 | Low | 3 |
 
 ## Notes

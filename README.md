@@ -22,6 +22,7 @@ orangehrm-pycharm-qa-project/
 │
 ├── pages/                      # Page Object Model files
 ├── tests/                      # Pytest test files
+│   └── api/                    # API tests (no browser): auth, contract, validation, CRUD, roles
 ├── utils/                      # Screenshot/helper functions
 ├── artifacts/                  # Automation outputs
 │   ├── screenshots/

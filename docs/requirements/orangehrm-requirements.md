@@ -391,6 +391,84 @@ The system shall prevent access to protected pages after logout.
 
 ---
 
+# Epic 11: REST API
+
+## Requirement 11.1: Authenticated API Access
+
+**Requirement:**
+The system shall only serve REST API data to authenticated users.
+
+**Acceptance Criteria:**
+
+* An API request without a session is rejected with HTTP 401 and a JSON error.
+* The rejection does not include any record data.
+* Wrong credentials do not produce an authenticated session.
+* A valid session can read the same endpoint.
+
+---
+
+## Requirement 11.2: Consistent API Response Contract
+
+**Requirement:**
+The system shall return list data in a consistent, documented JSON structure.
+
+**Acceptance Criteria:**
+
+* List endpoints return `data`, `meta.total` and `rels`.
+* `meta.total` is never smaller than the page returned.
+* Employee records include the identifying fields (`empNumber`, `firstName`, `lastName`, `employeeId`).
+* `limit` and `offset` return non-overlapping pages with a stable total.
+* The name filter returns only matching employees.
+
+---
+
+## Requirement 11.3: API Input Validation
+
+**Requirement:**
+The system shall reject invalid API input with an error that names the offending field.
+
+**Acceptance Criteria:**
+
+* Invalid query parameters return HTTP 422 listing the invalid keys.
+* Invalid request bodies return HTTP 422 listing the invalid fields.
+* A rejected request creates no data.
+* An unknown API path returns HTTP 404.
+* The password policy is enforced by the API, not only by the UI.
+
+---
+
+## Requirement 11.4: Data Lifecycle and Integrity
+
+**Requirement:**
+The system shall keep data consistent across create, read, update and delete operations.
+
+**Acceptance Criteria:**
+
+* A created record can be read back with the same values.
+* An update is persisted, not just acknowledged.
+* Unique values (employee ID, job title) cannot be duplicated.
+* A deleted record can no longer be read, and the record count is restored.
+* Deleting a record that does not exist reports "not found".
+
+---
+
+## Requirement 11.5: Role-Based API Access
+
+**Requirement:**
+The system shall limit API access and data to what each user role allows.
+
+**Acceptance Criteria:**
+
+* Admin-only endpoints (user management, review administration) return HTTP 403 to every other role.
+* Recruitment endpoints are available only to the hiring side (Hiring Manager, Interviewer).
+* An employee (ESS) cannot list other employees.
+* A Supervisor sees only their own team.
+* An Interviewer sees only the candidates on their interview panel.
+* A Project Admin sees the projects they administer; a Reviewer sees their assigned review.
+* A disabled account cannot log in.
+
+---
+
 # Requirement Priority
 
 ## High Priority

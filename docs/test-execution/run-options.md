@@ -28,12 +28,17 @@ Defined in `pytest.ini`:
 | `regression` | broader requirement coverage |
 | `e2e` | end-to-end flows that exercise functionality, not just navigation |
 | `evidence` | requirement-driven screenshot capture for the QA portfolio |
+| `api` | API-level tests in `tests/api/` (no browser; applied automatically) |
 
 ```powershell
 python -m pytest -m smoke
 python -m pytest -m "regression and not evidence"
 python -m pytest -m "smoke or e2e"
+python -m pytest -m api            # API tests only, no browser (~25 s locally)
+python -m pytest -m "not api"      # UI tests only
 ```
+
+API tests have three tiers, so the same command is safe against any target: read-only checks run everywhere (including the public demo); anything that creates or changes data is skipped unless `BASE_URL` is a local instance; role-based checks additionally need the accounts from `python scripts/seed_local_data.py` (skipped with a clear reason if absent). See `docs/database/seed-data.md`.
 
 ## Parallel execution
 

@@ -66,6 +66,13 @@ Last automated run: 2026-06-25 — 18/18 automated tests passed (`python -m pyte
 | REQ-10.1 | Redirect to Login After Logout | Epic 10 Logout and Session Handling | High | TS-LOGOUT-002 | TC-LOGOUT-001 | Screenshot | Pass |
 | REQ-10.2 | Restricted Access After Logout | Epic 10 Logout and Session Handling | High | TS-LOGOUT-003 | TC-LOGOUT-002 | Screenshot | Pass |
 | REQ-10.2 | Back Button Does Not Expose Data | Epic 10 Logout and Session Handling | High | TS-LOGOUT-004 | TC-LOGOUT-002 | Screenshot | Pass |
+| REQ-11.1 | Authenticated API Access | Epic 11 REST API | High | TS-API-001 | TC-API-001 to TC-API-003 | Test report | Pass |
+| REQ-11.2 | Consistent API Response Contract | Epic 11 REST API | Medium | TS-API-002 | TC-API-004 to TC-API-008 | Test report | Pass |
+| REQ-11.3 | API Input Validation | Epic 11 REST API | High | TS-API-003 | TC-API-009 to TC-API-012 | Test report | Pass |
+| REQ-11.4 | Data Lifecycle and Integrity | Epic 11 REST API | Medium | TS-API-004 | TC-API-013 to TC-API-015 | Test report | Pass |
+| REQ-11.5 | Role-Based API Access | Epic 11 REST API | High | TS-API-005 | TC-API-016 to TC-API-023 | Test report | Pass |
+
+API suite (Epic 11), last run 2026-12-15: 68/68 passed against a local instance with seed data; 22 passed and 46 skipped (local-only) against the public demo. Run with `python -m pytest -m api`.
 
 ---
 
@@ -73,9 +80,9 @@ Last automated run: 2026-06-25 — 18/18 automated tests passed (`python -m pyte
 
 | Coverage Area | Count |
 |---|---:|
-| Requirements Covered | 22 |
-| Test Scenarios Mapped | 57 |
-| Detailed Test Cases Created | 28 |
+| Requirements Covered | 27 |
+| Test Scenarios Mapped | 62 |
+| Detailed Test Cases Created | 51 |
 | Future Test Cases Identified | 7 |
 | Screenshot Evidence Required | Yes |
 

@@ -18,12 +18,12 @@ This document defines the scope of the OrangeHRM QA portfolio project.
 - Logout and restricted-access checks
 - Screenshot evidence collection
 - Requirements traceability
+- REST API testing (authentication, response contract, validation, data integrity, role-based access); read-only on the public demo, changes and role checks on a local instance only
 
 ## Out of Scope
 
 - Performance testing
 - Security penetration testing
-- API testing
 - Database testing
 - Mobile app testing
 - Paid OrangeHRM features

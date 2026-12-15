@@ -21,6 +21,7 @@ python -m pytest                                  # full suite (chromium, ~3-4 m
 python -m pytest -m smoke                          # marker subset: smoke | regression | e2e | evidence
 python -m pytest tests/test_login.py::test_valid_login   # single test
 python -m pytest -n 3                              # parallel (pytest-xdist); see note below
+python -m pytest -m api                            # API tests only (no browser); -m "not api" = UI only
 ```
 
 Local test data (local stack only, never the public demo): `python scripts/seed_local_data.py` — idempotent, API-based; see `docs/database/seed-data.md`.
@@ -36,6 +37,8 @@ Outputs land in `artifacts/reports/` (HTML report `orangehrm_report.html` + `jun
 **Config / credentials flow.** `conftest.py` overrides pytest-base-url's `base_url` fixture so the `BASE_URL` env var (from `.env`, loaded via python-dotenv) actually drives navigation — without that override, relative `page.goto(...)` calls would silently use the `pytest.ini` value. Credentials and test data come from the session-scoped `mock_data` fixture, which reads `ORANGEHRM_USERNAME`/`ORANGEHRM_PASSWORD` (defaults `Admin`/`admin123`). Copy `.env.example` to `.env` to override.
 
 **Authenticated tests** use the `logged_in_page` fixture, which logs in via the UI and returns the authenticated `page`. Prefer it over re-implementing login.
+
+**API tests** (`tests/api/`, marker `api` applied automatically) use Playwright's `APIRequestContext` via `utils/api_client.py` — no extra dependency. Three safety tiers keep one suite safe against any target: read-only tests run everywhere (incl. the public demo/CI); anything that creates or changes data uses the `local_only` fixture and skips unless `BASE_URL` is localhost; role tests (`api_as`) also need the accounts from `scripts/seed_local_data.py`. Writes must register ids in the `cleanup` fixture so they are deleted even when a test fails. CI runs them once in a separate `api` job and excludes them from the browser matrix (`-m "not api"`).
 
 **Two distinct screenshot mechanisms — keep them separate:**
 - `conftest.py`'s `pytest_runtest_makereport` hook captures a `FAILED_*.png` into `artifacts/screenshots/` on any test failure (grabbing `page` from `item.funcargs` during the call phase).
