@@ -144,7 +144,52 @@ USERS = [
     UserDef("seed.ess3", "SEED0011", ROLE_ESS),
     UserDef("seed.ess4", "SEED0015", ROLE_ESS),
     UserDef("seed.disabled", "SEED0006", ROLE_ESS, enabled=False),
+    # ESS accounts that ALSO hold a derived role. The app computes these from the
+    # employee's relationships (see seed_roles), they are not assignable on a user.
+    UserDef("seed.supervisor", "SEED0014", ROLE_ESS),      # Supervisor: has direct reports
+    UserDef("seed.projectadmin", "SEED0004", ROLE_ESS),    # ProjectAdmin: admin of projects
+    UserDef("seed.hiringmanager", "SEED0002", ROLE_ESS),   # HiringManager: owns vacancies
+    UserDef("seed.interviewer", "SEED0009", ROLE_ESS),     # Interviewer: on an interview panel
+    UserDef("seed.reviewer", "SEED0012", ROLE_ESS),        # Reviewer: reviews a direct report
 ]
+
+
+# --- Data that makes the derived roles real -------------------------------- #
+CUSTOMERS = ["Acme Corporation", "Globex Ltd"]
+# (project, customer, project admin emp_ids)
+PROJECTS = [
+    ("Website Redesign", "Acme Corporation", ["SEED0004"]),
+    ("Payments Platform", "Globex Ltd", ["SEED0004", "SEED0009"]),
+]
+# (vacancy, job title, hiring manager emp_id, positions)
+VACANCIES = [
+    ("QA Engineer - New York", "QA Engineer", "SEED0002", 2),
+    ("Payroll Specialist - London", "Payroll Specialist", "SEED0001", 1),
+]
+
+
+@dataclass(frozen=True)
+class CandidateDef:
+    first: str
+    last: str
+    email: str
+    vacancy: str
+    stage: str  # applied | shortlisted | interview | rejected
+
+
+CANDIDATES = [
+    CandidateDef("Jordan", "Ellis", "jordan.ellis@example.test", "QA Engineer - New York", "applied"),
+    CandidateDef("Priyanka", "Nair", "priyanka.nair@example.test", "QA Engineer - New York", "shortlisted"),
+    CandidateDef("Samuel", "Adeyemi", "samuel.adeyemi@example.test", "QA Engineer - New York", "interview"),
+    CandidateDef("Chloe", "Martin", "chloe.martin@example.test", "Payroll Specialist - London", "rejected"),
+]
+INTERVIEWERS = ["SEED0009", "SEED0003"]  # Noah Becker, Elena Kowalski
+# Performance: KPI for a job title + one active review (reviewer = employee's supervisor).
+KPI_JOB_TITLE = "Finance Analyst"
+KPIS = ["Forecast accuracy", "Month-end close timeliness"]
+REVIEW_EMPLOYEE = "SEED0013"  # Tariq Hussain
+REVIEWER = "SEED0012"         # Hannah Lindqvist, Tariq's supervisor -> holds the Reviewer role
+REVIEW_PERIOD = ("2026-01-01", "2026-06-30", "2026-07-31")  # start, end, due
 
 
 @dataclass(frozen=True)
@@ -427,6 +472,105 @@ def seed_leave(c: Client, emp_numbers: dict[str, int], base_url: str, pw: Playwr
             s.dispose()
 
 
+def seed_time(c: Client, emp_numbers: dict[str, int]) -> None:
+    """Customers + projects. Project admins make those employees hold the ProjectAdmin role."""
+    try:
+        c.get("time/customers", limit=1)
+    except SeedError as exc:
+        if "HTTP 403" not in str(exc):
+            raise
+        # Every Time API is blocked until the timesheet period exists (one-time system setting).
+        c.put("time/time-sheet-period", {"startDay": 1})
+        stats["timesheet period: defined (Monday)"] += 1
+
+    customer_ids = {n: ensure_named(c, "customer", "time/customers", n, extra={"description": ""}) for n in CUSTOMERS}
+    existing = c.get("time/projects", limit=500)["data"]
+    for name, customer, admins in PROJECTS:
+        if find_by_name(existing, name):
+            stats["project: existing"] += 1
+            continue
+        c.post("time/projects", {"name": name, "customerId": customer_ids[customer],
+                                 "projectAdminsEmpNumbers": [emp_numbers[a] for a in admins]})
+        stats["project: created"] += 1
+        log.info("created project '%s'", name)
+
+
+def seed_recruitment(c: Client, ids: dict[str, dict[str, int]], emp_numbers: dict[str, int]) -> None:
+    """Vacancies (-> HiringManager) and candidates moved through stages (interview -> Interviewer)."""
+    existing = c.get("recruitment/vacancies", limit=100)["data"]
+    vacancy_ids: dict[str, int] = {}
+    for name, title, manager, positions in VACANCIES:
+        found = find_by_name(existing, name)
+        if found:
+            stats["vacancy: existing"] += 1
+            vacancy_ids[name] = int(found["id"])
+            continue
+        created = c.post("recruitment/vacancies", {
+            "name": name, "jobTitleId": ids["title"][title], "employeeId": emp_numbers[manager],
+            "numOfPositions": positions, "description": "Seed vacancy", "status": True, "isPublished": True})
+        vacancy_ids[name] = int(created["data"]["id"])
+        stats["vacancy: created"] += 1
+        log.info("created vacancy '%s'", name)
+
+    candidates = c.get("recruitment/candidates", limit=100)["data"]
+    for d in CANDIDATES:
+        found = next((x for x in candidates if x.get("firstName") == d.first and x.get("lastName") == d.last), None)
+        if found:
+            cand_id = int(found["id"])
+            stats["candidate: existing"] += 1
+        else:
+            cand_id = int(c.post("recruitment/candidates", {
+                "firstName": d.first, "lastName": d.last, "email": d.email, "vacancyId": vacancy_ids[d.vacancy],
+                "consentToKeepData": True, "dateOfApplication": date.today().isoformat(),
+                "comment": "Seed candidate"})["data"]["id"])
+            stats["candidate: created"] += 1
+            log.info("created candidate %s %s", d.first, d.last)
+
+        # Advance only candidates still at the first stage, so re-runs do not re-transition them.
+        status = c.get(f"recruitment/candidates/{cand_id}")["data"]
+        label = (status.get("status") or {}).get("label") or (status.get("status") or {}).get("name") or ""
+        if label != "Application Initiated" or d.stage == "applied":
+            continue
+        if d.stage == "rejected":
+            c.put(f"recruitment/candidates/{cand_id}/reject", {"note": "Seed: rejected"})
+            stats["candidate: rejected"] += 1
+            continue
+        c.put(f"recruitment/candidates/{cand_id}/shortlist", {"note": "Seed: shortlisted"})
+        stats["candidate: shortlisted"] += 1
+        if d.stage == "interview":
+            c.post(f"recruitment/candidates/{cand_id}/shedule-interview", {
+                "interviewName": "First interview",
+                "interviewDate": (date.today() + timedelta(days=5)).isoformat(), "interviewTime": "10:00",
+                "interviewerEmpNumbers": [emp_numbers[i] for i in INTERVIEWERS], "note": "Seed interview"})
+            stats["candidate: interview scheduled"] += 1
+
+
+def seed_performance(c: Client, ids: dict[str, dict[str, int]], emp_numbers: dict[str, int]) -> None:
+    """KPIs + one active review. The reviewer must be the employee's supervisor."""
+    title_id = ids["title"][KPI_JOB_TITLE]
+    existing = c.get("performance/kpis", limit=100)["data"]
+    for name in KPIS:
+        if find_by_name(existing, name, key="title"):
+            stats["kpi: existing"] += 1
+            continue
+        c.post("performance/kpis", {"title": name, "jobTitleId": title_id, "minRating": 1, "maxRating": 10,
+                                    "isDefault": True})
+        stats["kpi: created"] += 1
+        log.info("created KPI '%s'", name)
+
+    n = emp_numbers[REVIEW_EMPLOYEE]
+    reviews = c.get("performance/manage/reviews", limit=100)["data"]
+    if any(int((r.get("employee") or {}).get("empNumber", -1)) == n for r in reviews):
+        stats["review: existing"] += 1
+        return
+    start, end, due = REVIEW_PERIOD
+    c.post("performance/manage/reviews", {"empNumber": n, "reviewerEmpNumber": emp_numbers[REVIEWER],
+                                          "startDate": start, "endDate": end, "dueDate": due,
+                                          "activate": True})
+    stats["review: created (activated)"] += 1
+    log.info("created performance review for %s", REVIEW_EMPLOYEE)
+
+
 def snap_to_weekday(d: date) -> date:
     while d.weekday() >= 5:
         d += timedelta(days=1)
@@ -474,6 +618,9 @@ def main() -> int:
             emp_numbers = seed_employees(c, ids)
             seed_users(c, emp_numbers, seed_pw)
             seed_leave(c, emp_numbers, base_url, pw, seed_pw)
+            seed_time(c, emp_numbers)
+            seed_recruitment(c, ids, emp_numbers)
+            seed_performance(c, ids, emp_numbers)
         except SeedError as exc:
             log.error("seeding aborted: %s", exc)
             log.info("Re-run after fixing the cause; completed steps are skipped.")
