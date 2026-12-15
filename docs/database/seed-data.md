@@ -15,8 +15,9 @@ Auth comes from `.env` (`ORANGEHRM_USERNAME` / `ORANGEHRM_PASSWORD`, an Admin ac
 
 | Area | Data |
 |---|---|
-| Org structure | 12 job titles, 4 employment statuses, 4 job categories, 3 pay grades, 5 skills, 3 locations (US, GB, CA), 5 subunits (QA nested under Engineering), 2 termination reasons |
+| Org structure | 12 job titles, 4 employment statuses, 4 job categories, 3 pay grades, 5 skills, 4 locations (New York, London, Toronto, Long Beach), 5 subunits (QA nested under Engineering), 2 termination reasons |
 | Employees | 21 (`SEED0001`-`SEED0021`): varied titles, departments, statuses, locations, nationalities, a 3-level reporting hierarchy, names with accents/apostrophes/hyphens (`Zoë O'Brien-Smith`, `Carlos Núñez`), and 2 terminated (past) employees |
+| Admin employee | The installer-created employee `0001` (Ray Graves, the `.env` login) gets a job record (QA Engineer, Quality Assurance, Technicians, Full-Time Contract, Long Beach Office, joined 7 days before first run) and Marcus Whitfield (`SEED0002`) as direct supervisor. Blanks only: fields that already have a value are never overwritten. |
 | System users | `seed.admin` (Admin role), `seed.ess1`-`seed.ess4` (ESS), `seed.disabled` (ESS, disabled), plus one ESS account per derived role (below) |
 | Leave | Leave period Jan 1-Dec 31, 4 leave types, entitlements for every active employee for this and next year (Annual 20, Sick 10, Casual 5), 6 requests: 2 Taken, 1 Rejected, 1 Scheduled, 2 Pending Approval |
 

@@ -72,6 +72,7 @@ LOCATIONS = [
     ("New York HQ", "US", "New York", "NY"),
     ("London Office", "GB", "London", ""),
     ("Toronto Office", "CA", "Toronto", "ON"),
+    ("Long Beach Office", "US", "Long Beach", "CA"),
 ]
 # (name, parent name or None for the organisation root)
 SUBUNITS = [
@@ -127,6 +128,16 @@ EMPLOYEES = [
     Emp("SEED0021", "Victor", "Petrov", "Sales Executive", "Sales", "Full-Time Contract", "Sales Workers", "London Office", "2021-02-01", 1, "1987-01-26", "Russian", "Married", supervisor="SEED0014", terminated="2025-02-28"),
 ]
 TERMINATION_REASON_FOR = {"SEED0020": "Resigned", "SEED0021": "Contract Not Renewed"}
+
+# The built-in admin employee (created by the installer) has an empty job record. Fill only the
+# blanks, so hand edits are never overwritten and the relative joined date does not move on re-runs.
+ADMIN_EMP_ID = "0001"  # Ray Graves, the employee behind the .env login
+ADMIN_PROFILE = {
+    "title": "QA Engineer", "dept": "Quality Assurance", "status": "Full-Time Contract",
+    "category": "Technicians", "location": "Long Beach Office",
+    "joined_days_ago": 7,
+    "supervisor": "SEED0002",  # Marcus Whitfield
+}
 
 
 @dataclass(frozen=True)
@@ -401,6 +412,42 @@ def seed_employees(c: Client, ids: dict[str, dict[str, int]]) -> dict[str, int]:
     return emp_numbers
 
 
+def seed_admin_profile(c: Client, ids: dict[str, dict[str, int]], emp_numbers: dict[str, int]) -> None:
+    """Give the installer-created admin employee a job record and a supervisor (blanks only)."""
+    n = find_employee(c, ADMIN_EMP_ID)
+    if n is None:
+        log.warning("admin employee '%s' not found; skipping admin profile", ADMIN_EMP_ID)
+        return
+    p = ADMIN_PROFILE
+    cur = c.get(f"pim/employees/{n}/job-details")["data"]
+    current = lambda key: (cur.get(key) or {}).get("id")  # noqa: E731
+    body = {
+        "joinedDate": cur.get("joinedDate") or (date.today() - timedelta(days=p["joined_days_ago"])).isoformat(),
+        "jobTitleId": current("jobTitle") or ids["title"][p["title"]],
+        "empStatusId": current("empStatus") or ids["status"][p["status"]],
+        "jobCategoryId": current("jobCategory") or ids["category"][p["category"]],
+        "subunitId": current("subunit") or ids["dept"][p["dept"]],
+        "locationId": current("location") or ids["location"][p["location"]],
+    }
+    if (body["joinedDate"] == cur.get("joinedDate") and body["jobTitleId"] == current("jobTitle")
+            and body["empStatusId"] == current("empStatus") and body["jobCategoryId"] == current("jobCategory")
+            and body["subunitId"] == current("subunit") and body["locationId"] == current("location")):
+        stats["admin job details: existing"] += 1
+    else:
+        c.put(f"pim/employees/{n}/job-details", body)
+        stats["admin job details: filled"] += 1
+        log.info("filled job details for admin employee %s", ADMIN_EMP_ID)
+
+    sup = emp_numbers[p["supervisor"]]
+    if c.get(f"pim/employees/{n}/supervisors", limit=50)["data"]:
+        stats["admin supervisor link: existing"] += 1  # any supervisor counts; do not add a second
+    else:
+        direct = ids["reporting"].get("Direct") or next(iter(ids["reporting"].values()))
+        c.post(f"pim/employees/{n}/supervisors", {"empNumber": sup, "reportingMethodId": direct})
+        stats["admin supervisor link: created"] += 1
+        log.info("set supervisor of admin employee %s to %s", ADMIN_EMP_ID, p["supervisor"])
+
+
 def seed_users(c: Client, emp_numbers: dict[str, int], password: str) -> None:
     existing = c.get("admin/users", limit=500)["data"]
     for u in USERS:
@@ -616,6 +663,7 @@ def main() -> int:
                 return 0
             ids = seed_lookups(c)
             emp_numbers = seed_employees(c, ids)
+            seed_admin_profile(c, ids, emp_numbers)
             seed_users(c, emp_numbers, seed_pw)
             seed_leave(c, emp_numbers, base_url, pw, seed_pw)
             seed_time(c, emp_numbers)
