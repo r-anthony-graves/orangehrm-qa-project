@@ -13,6 +13,7 @@ BAD_QUERY_PARAMS = [
     pytest.param("pim/employees", {"limit": "abc"}, {"limit"}, id="non-numeric-limit"),
     pytest.param("pim/employees", {"offset": "-1"}, {"offset"}, id="negative-offset"),
     pytest.param("pim/employees", {"sortField": "bogus"}, {"sortField"}, id="unknown-sort-field"),
+    # Asserts CURRENT behaviour (422); the API spec says 404 -> BUG-ORANGEHRM-001
     pytest.param("pim/employees/999999/personal-details", {}, {"empNumber"}, id="nonexistent-employee"),
 ]
 
