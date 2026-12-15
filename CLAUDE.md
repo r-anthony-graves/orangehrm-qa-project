@@ -23,6 +23,8 @@ python -m pytest tests/test_login.py::test_valid_login   # single test
 python -m pytest -n 3                              # parallel (pytest-xdist); see note below
 ```
 
+Local test data (local stack only, never the public demo): `python scripts/seed_local_data.py` — idempotent, API-based; see `docs/database/seed-data.md`.
+
 Outputs land in `artifacts/reports/` (HTML report `orangehrm_report.html` + `junit.xml`). Browser/markers/report/tracing are all configured in `pytest.ini` `addopts` — no flags needed for a normal run.
 
 **Use a fixed `-n` count, not `-n auto`, for parallel runs.** This suite exercises the live public OrangeHRM demo rather than a local server, so `-n auto` on a many-core machine launches that many concurrent browsers against the shared demo site and reliably causes `Page.goto` timeouts. `-n 3` (also what CI uses) gets most of the speedup without overloading it. See `docs/test-execution/run-options.md` for the full run-options reference.
