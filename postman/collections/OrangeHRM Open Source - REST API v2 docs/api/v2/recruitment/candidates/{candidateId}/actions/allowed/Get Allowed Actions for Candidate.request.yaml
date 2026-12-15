@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/recruitment/candidates/:candidateId/actions/allowed"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  candidateId: "3265"
+settings: {}
+examples: ./.resources/Get Allowed Actions for Candidate.resources/examples
+order: 1000

@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/job-details"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  empNumber: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "joinedDate": "2020-07-04",
+      "jobTitleId": 1744,
+      "empStatusId": 2635,
+      "jobCategoryId": 3160,
+      "subunitId": 5694,
+      "locationId": 8035
+    }
+settings: {}
+examples: ./.resources/Update an Employee's Job Details.resources/examples
+order: 2000

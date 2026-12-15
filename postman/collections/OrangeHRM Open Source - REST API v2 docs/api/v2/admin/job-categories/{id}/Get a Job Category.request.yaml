@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/job-categories/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  id: "3265"
+settings: {}
+examples: ./.resources/Get a Job Category.resources/examples
+order: 1000

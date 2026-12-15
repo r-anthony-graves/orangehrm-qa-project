@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/immigrations"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  empNumber: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "number": "string",
+      "type": 2280,
+      "issuedDate": "1962-07-17",
+      "expiryDate": "1967-06-18",
+      "status": "string",
+      "reviewDate": "1972-07-17",
+      "countryCode": "string",
+      "comment": "string",
+      "additionalProperties": true
+    }
+settings: {}
+examples: ./.resources/Add an Immigration Record to an Employee.resources/examples
+order: 3000

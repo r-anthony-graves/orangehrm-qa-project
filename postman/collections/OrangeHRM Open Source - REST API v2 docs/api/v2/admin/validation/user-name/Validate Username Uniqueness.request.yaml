@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/validation/user-name?userName=string&userId=3265"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  userName: string
+  userId: "3265"
+settings: {}
+examples: ./.resources/Validate Username Uniqueness.resources/examples
+order: 1000

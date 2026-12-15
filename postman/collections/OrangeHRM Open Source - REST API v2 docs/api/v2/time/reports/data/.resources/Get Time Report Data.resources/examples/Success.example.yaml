@@ -1,0 +1,87 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/time/reports/data?name=string&projectId=string&limit=3265&fromDate=2023-10-12&toDate=2023-10-12"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    name: string
+    projectId: string
+    limit: "3265"
+    fromDate: 2023-10-12
+    toDate: 2023-10-12
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "headers": [
+              {
+                "activityId": 2182,
+                "activityName": "string",
+                "deleted": true,
+                "time": "string",
+                "_url": {
+                  "activityName": "string"
+                }
+              },
+              {
+                "activityId": 6561,
+                "activityName": "string",
+                "deleted": true,
+                "time": "string",
+                "_url": {
+                  "activityName": "string"
+                }
+              }
+            ]
+          },
+          {
+            "headers": [
+              {
+                "activityId": 1038,
+                "activityName": "string",
+                "deleted": false,
+                "time": "string",
+                "_url": {
+                  "activityName": "string"
+                }
+              },
+              {
+                "activityId": 546,
+                "activityName": "string",
+                "deleted": true,
+                "time": "string",
+                "_url": {
+                  "activityName": "string"
+                }
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "total": 8050,
+          "sum": {
+            "hours": 1702,
+            "minutes": 4588,
+            "label": "string"
+          },
+          "project": {
+            "id": 525,
+            "name": "string",
+            "description": "string",
+            "deleted": true
+          }
+        }
+      }
+order: 1000

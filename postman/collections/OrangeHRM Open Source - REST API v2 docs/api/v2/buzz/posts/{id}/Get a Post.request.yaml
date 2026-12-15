@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/buzz/posts/:id?model=default"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  model: default
+pathVariables:
+  id: "3265"
+settings: {}
+examples: ./.resources/Get a Post.resources/examples
+order: 2000

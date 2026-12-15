@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/performance/kpis/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "title": "string",
+      "jobTitleId": 6852,
+      "minRating": 5836,
+      "maxRating": 2051,
+      "isDefault": false
+    }
+settings: {}
+examples: ./.resources/Update a KPI.resources/examples
+order: 2000

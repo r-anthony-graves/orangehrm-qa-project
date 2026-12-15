@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/recruitment/vacancies"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "status": false,
+      "jobTitleId": 890,
+      "isPublished": false,
+      "employeeId": 7739,
+      "description": "string",
+      "numOfPositions": 0
+    }
+settings: {}
+examples: ./.resources/Create a Vacancy.resources/examples
+order: 4000

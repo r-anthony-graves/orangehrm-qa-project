@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/memberships/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  empNumber: "3265"
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "membershipId": 2521,
+      "subscriptionFee": 3846.9307081156944,
+      "subscriptionPaidBy": "string",
+      "currencyTypeId": "string",
+      "subscriptionCommenceDate": "2014-01-16",
+      "subscriptionRenewalDate": "2023-05-24"
+    }
+settings: {}
+examples: ./.resources/Update an Employee's Membership.resources/examples
+order: 2000

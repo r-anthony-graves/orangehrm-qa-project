@@ -1,0 +1,16 @@
+$kind: http-request
+description: Toggles the global on/off flag stored in hs_hr_config.
+url: "{{baseUrl}}/api/v2/admin/workspace-notification/config"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "enable": true
+    }
+settings: {}
+examples: ./.resources/Update Workspace notification config.resources/examples
+order: 2000

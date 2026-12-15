@@ -1,0 +1,133 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/leave/employees/leave-requests?fromDate=2023-10-12&toDate=2023-10-12&sortField=leave.date&includeEmployees=currentAndPast&subunitId=3265&empNumber=3265&statuses=2&sortOrder=DESC&limit=50&offset=0"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: fromDate
+      value: 2023-10-12
+    - key: toDate
+      value: 2023-10-12
+    - key: sortField
+      value: leave.date
+    - key: includeEmployees
+      value: currentAndPast
+    - key: subunitId
+      value: "3265"
+    - key: empNumber
+      value: "3265"
+    - key: statuses
+      value: "2"
+      description: -1 => rejected, 0 => cancelled, 1 => pending, 2 => approved, 3 => taken
+    - key: sortOrder
+      value: DESC
+      description: Specify whether to sort in ascending or descending order
+    - key: limit
+      value: "50"
+      description: Limit the number of responses from the endpoint
+    - key: offset
+      value: "0"
+      description: Specify the starting point of the collection
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 2318,
+          "dates": {
+            "durationType": {
+              "id": 2910,
+              "type": "string"
+            },
+            "endTime": 3046.612493457095,
+            "fromDate": 449.3038966782925,
+            "startTime": 6064.003769773823,
+            "toDate": 2985.6316149681707
+          },
+          "noOfDays": 4267,
+          "leaveBalances": [
+            {
+              "period": {
+                "startDate": 170.20674332629105,
+                "endDate": 6334.544475578628
+              },
+              "balance": {
+                "entitled": 6347,
+                "used": 4554,
+                "scheduled": 5074,
+                "pending": 7421,
+                "taken": 5699,
+                "balance": 4237,
+                "asAtDate": 4522.032037181854,
+                "endDate": 3725.284469079866
+              }
+            },
+            {
+              "period": {
+                "startDate": 4260.133700087146,
+                "endDate": 4532.381714721303
+              },
+              "balance": {
+                "entitled": 1634,
+                "used": 1554,
+                "scheduled": 3650,
+                "pending": 2066,
+                "taken": 4081,
+                "balance": 3993,
+                "asAtDate": 6746.611805020437,
+                "endDate": 6950.424203332394
+              }
+            }
+          ],
+          "multiPeriod": true,
+          "leaveBreakdown": {
+            "id": 4795,
+            "name": "string",
+            "lengthDays": 2300
+          },
+          "allowedActions": [
+            {
+              "action": "string",
+              "name": "string"
+            },
+            {
+              "action": "string",
+              "name": "string"
+            }
+          ],
+          "hasMultipleStatus": false,
+          "employee": {
+            "empNumber": 5248,
+            "lastName": "string",
+            "firstName": "string",
+            "middleName": "string",
+            "employeeId": "string",
+            "terminationId": 5689
+          },
+          "leaveType": {
+            "id": 6921,
+            "name": "string",
+            "deleted": true
+          },
+          "lastComment": {
+            "id": 2092,
+            "comment": "string",
+            "date": "2012-12-20",
+            "time": "string"
+          }
+        },
+        "meta": {
+          "total": 6022
+        }
+      }
+order: 1000

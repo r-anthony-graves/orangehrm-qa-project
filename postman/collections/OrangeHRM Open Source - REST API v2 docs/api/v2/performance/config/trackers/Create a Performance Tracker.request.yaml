@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/performance/config/trackers"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "trackerName": "string",
+      "empNumber": 727,
+      "reviewers": [
+        9011,
+        4218
+      ]
+    }
+settings: {}
+examples: ./.resources/Create a Performance Tracker.resources/examples
+order: 3000

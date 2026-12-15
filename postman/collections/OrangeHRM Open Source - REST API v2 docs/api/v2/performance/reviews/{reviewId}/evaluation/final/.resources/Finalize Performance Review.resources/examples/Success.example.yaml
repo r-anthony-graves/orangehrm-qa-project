@@ -1,0 +1,43 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/performance/reviews/:reviewId/evaluation/final"
+  method: PUT
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    reviewId: "3265"
+  body:
+    type: json
+    content: |-
+      {
+        "finalRating": "string",
+        "completedDate": 4344.982026458353,
+        "finalComment": "string",
+        "complete": "string"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 4970,
+          "rating": 5380.5668676870055,
+          "comment": "string",
+          "kpi": {
+            "id": 7390
+          }
+        },
+        "meta": {}
+      }
+order: 1000

@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/buzz/posts/:id?model=default"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+queryParams:
+  model: default
+pathVariables:
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "text": "string",
+      "type": "string"
+    }
+settings: {}
+examples: ./.resources/Edit a Post.resources/examples
+order: 3000

@@ -1,0 +1,41 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/buzz/shares/:shareId/likes"
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    shareId: "3265"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 7433,
+          "likedAtDate": "string",
+          "likedAtTime": "string",
+          "share": {
+            "id": 7121
+          },
+          "employee": {
+            "empNumber": 6767,
+            "lastName": "string",
+            "firstName": "string",
+            "employeeId": "string",
+            "terminationId": 2368
+          }
+        },
+        "meta": {
+          "total": 2161
+        }
+      }
+order: 1000

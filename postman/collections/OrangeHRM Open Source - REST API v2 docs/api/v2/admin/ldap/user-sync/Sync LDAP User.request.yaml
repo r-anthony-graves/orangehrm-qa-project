@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/ldap/user-sync"
+method: POST
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Sync LDAP User.resources/examples
+order: 2000

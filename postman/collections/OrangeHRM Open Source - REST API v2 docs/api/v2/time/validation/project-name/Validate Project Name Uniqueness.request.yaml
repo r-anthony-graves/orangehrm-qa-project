@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/validation/project-name?projectId=3265&projectName=string&customerId=3265"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  projectId: "3265"
+  projectName: string
+  customerId: "3265"
+settings: {}
+examples: ./.resources/Validate Project Name Uniqueness.resources/examples
+order: 1000

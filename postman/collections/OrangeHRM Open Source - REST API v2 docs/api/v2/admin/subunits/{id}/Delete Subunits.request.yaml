@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/subunits/:id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  id: "6095"
+settings: {}
+examples: ./.resources/Delete Subunits.resources/examples
+order: 3000

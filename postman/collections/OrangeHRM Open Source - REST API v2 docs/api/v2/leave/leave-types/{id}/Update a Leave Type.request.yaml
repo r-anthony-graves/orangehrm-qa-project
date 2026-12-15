@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/leave-types/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "situational": false
+    }
+settings: {}
+examples: ./.resources/Update a Leave Type.resources/examples
+order: 2000

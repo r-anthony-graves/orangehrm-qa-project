@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 2c990b11-4999-4092-816f-9e39c07483d9
+
+cloudResources:
+  collections:
+    ../postman/collections/OrangeHRM Open Source - REST API v2 docs: eadc9ed5-e72f-44b0-8c2c-3d4f084fb7a7
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

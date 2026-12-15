@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/leave-period"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "startDay": 2679,
+      "startMonth": 7025
+    }
+settings: {}
+examples: ./.resources/Update Leave Period.resources/examples
+order: 2000

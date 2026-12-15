@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/attendance/records/latest?empNumber=3265"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: empNumber
+    value: "3265"
+    description: Employee Number
+settings: {}
+examples: ./.resources/Get the Latest Attendance Record.resources/examples
+order: 1000

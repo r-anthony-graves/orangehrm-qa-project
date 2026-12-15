@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/attendance/employees/:empNumber/records"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  empNumber: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "date": "1965-03-21",
+      "time": "string",
+      "timezoneOffset": "string",
+      "timezoneName": "string",
+      "note": "string"
+    }
+settings: {}
+examples: ./.resources/Create an Employee's Attendance Record.resources/examples
+order: 3000

@@ -1,0 +1,13 @@
+$kind: http-request
+description: This endpoint allows you to retrieve an employee's US Tax Exemption details.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/tax-exemption"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the numerical employee number of the desired employee
+settings: {}
+examples: ./.resources/Get an Employee's US Tax Exemption Details.resources/examples
+order: 1000

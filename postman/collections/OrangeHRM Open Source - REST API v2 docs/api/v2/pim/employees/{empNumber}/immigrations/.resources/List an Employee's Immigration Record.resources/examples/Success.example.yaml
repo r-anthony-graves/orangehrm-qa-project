@@ -1,0 +1,55 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/immigrations?number=string&sortField=eir.number&sortOrder=DESC&limit=50&offset=0"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: number
+      value: string
+    - key: sortField
+      value: eir.number
+    - key: sortOrder
+      value: DESC
+      description: Specify whether to sort in ascending or descending order
+    - key: limit
+      value: "50"
+      description: Limit the number of responses from the endpoint
+    - key: offset
+      value: "0"
+      description: Specify the starting point of the collection
+  pathVariables:
+    empNumber: "3265"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 3143,
+          "number": "string",
+          "issuedDate": "1949-08-08",
+          "expiryDate": "1953-10-20",
+          "type": "string",
+          "status": "string",
+          "reviewDate": "1955-06-20",
+          "country": {
+            "code": "string",
+            "name": "string"
+          },
+          "comment": "string"
+        },
+        "meta": {
+          "total": 8729,
+          "empNumber": 6331
+        }
+      }
+order: 1000

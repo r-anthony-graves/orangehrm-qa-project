@@ -1,0 +1,19 @@
+$kind: http-request
+description: This endpoint allows you to create a new custom PIM field. You can create up to a maximum of 10 fields.
+url: "{{baseUrl}}/api/v2/pim/custom-fields"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "fieldName": "string",
+      "fieldType": 1,
+      "screen": "emergency",
+      "extraData": "string"
+    }
+settings: {}
+examples: ./.resources/Create a Custom Field.resources/examples
+order: 3000

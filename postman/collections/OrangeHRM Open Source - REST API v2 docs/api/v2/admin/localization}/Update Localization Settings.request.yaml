@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/localization}"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "dateFormat": "en_US,nl",
+      "language": "m-d-Y,m-Y-d"
+    }
+settings: {}
+examples: ./.resources/Update Localization Settings.resources/examples
+order: 1000

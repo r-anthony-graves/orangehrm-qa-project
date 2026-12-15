@@ -1,0 +1,64 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/recruitment/vacancies?sortField=vacancy.status&jobTitleId=3265&hiringManagerId=3265&status=true&name=string&vacancyId=3265&sortOrder=DESC&limit=50&offset=0"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: sortField
+      value: vacancy.status
+    - key: jobTitleId
+      value: "3265"
+    - key: hiringManagerId
+      value: "3265"
+    - key: status
+      value: "true"
+    - key: name
+      value: string
+    - key: vacancyId
+      value: "3265"
+    - key: sortOrder
+      value: DESC
+      description: Specify whether to sort in ascending or descending order
+    - key: limit
+      value: "50"
+      description: Limit the number of responses from the endpoint
+    - key: offset
+      value: "0"
+      description: Specify the starting point of the collection
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": 8091,
+            "name": "string",
+            "description": "string",
+            "numOfPositions": 4132,
+            "status": false,
+            "isPublished": true
+          },
+          {
+            "id": 5779,
+            "name": "string",
+            "description": "string",
+            "numOfPositions": 2218,
+            "status": true,
+            "isPublished": true
+          }
+        ],
+        "meta": {
+          "total": 6055
+        }
+      }
+order: 1000

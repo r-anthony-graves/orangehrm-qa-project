@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/contact-details/validation/other-emails?otherEmail=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  otherEmail: string
+pathVariables:
+  empNumber: "3265"
+settings: {}
+examples: ./.resources/Validate an Employee's Other Email.resources/examples
+order: 1000

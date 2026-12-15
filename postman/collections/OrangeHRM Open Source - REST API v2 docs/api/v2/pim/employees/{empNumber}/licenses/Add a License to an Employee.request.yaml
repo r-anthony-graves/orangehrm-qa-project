@@ -1,0 +1,23 @@
+$kind: http-request
+description: This endpoint allows you to create an employee license.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/licenses"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+body:
+  type: json
+  content: |-
+    {
+      "licenseNo": "string",
+      "licenseId": 8333,
+      "issuedDate": "1959-05-23",
+      "expiryDate": "1993-06-29"
+    }
+settings: {}
+examples: ./.resources/Add a License to an Employee.resources/examples
+order: 4000

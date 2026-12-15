@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/dashboard/employees/locations"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "location": {
+              "id": 7259,
+              "name": "string"
+            },
+            "count": 9387
+          },
+          {
+            "location": {
+              "id": 8191,
+              "name": "string"
+            },
+            "count": 3882
+          }
+        ],
+        "meta": {
+          "otherEmployeeCount": 4342,
+          "unassignedEmployeeCount": 7867,
+          "totalLocationCount": 459
+        }
+      }
+order: 1000

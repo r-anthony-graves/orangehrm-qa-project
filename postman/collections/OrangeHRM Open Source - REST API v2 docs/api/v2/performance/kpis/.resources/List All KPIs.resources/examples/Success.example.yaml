@@ -1,0 +1,66 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/performance/kpis?jobTitleId=3265&sortField=jobTitle.jobTitleName&sortOrder=DESC&limit=50&offset=0"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: jobTitleId
+      value: "3265"
+    - key: sortField
+      value: jobTitle.jobTitleName
+    - key: sortOrder
+      value: DESC
+      description: Specify whether to sort in ascending or descending order
+    - key: limit
+      value: "50"
+      description: Limit the number of responses from the endpoint
+    - key: offset
+      value: "0"
+      description: Specify the starting point of the collection
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": 7457,
+            "title": "string",
+            "jobTitle": {
+              "id": 2148,
+              "name": "string",
+              "deleted": true
+            },
+            "minRating": 1924,
+            "maxRating": 8905,
+            "isDefault": true,
+            "deletable": false
+          },
+          {
+            "id": 9157,
+            "title": "string",
+            "jobTitle": {
+              "id": 5887,
+              "name": "string",
+              "deleted": true
+            },
+            "minRating": 5995,
+            "maxRating": 4118,
+            "isDefault": false,
+            "deletable": true
+          }
+        ],
+        "meta": {
+          "total": 7365
+        }
+      }
+order: 1000

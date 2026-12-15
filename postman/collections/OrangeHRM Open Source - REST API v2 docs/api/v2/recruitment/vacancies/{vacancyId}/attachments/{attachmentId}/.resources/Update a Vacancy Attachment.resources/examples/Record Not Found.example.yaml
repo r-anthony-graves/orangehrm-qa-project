@@ -1,0 +1,45 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/recruitment/vacancies/:vacancyId/attachments/:attachmentId"
+  method: PUT
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    attachmentId: "3265"
+    vacancyId: "3265"
+  body:
+    type: json
+    content: |-
+      {
+        "currentAttachment": "string",
+        "attachment": {
+          "name": "string",
+          "type": "string",
+          "base64": "string",
+          "size": 2472
+        },
+        "vacancyId": 9696,
+        "comment": "string",
+        "attachmentType": 2443
+      }
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "status": "404",
+          "message": "Record Not Found"
+        }
+      }
+order: 2000

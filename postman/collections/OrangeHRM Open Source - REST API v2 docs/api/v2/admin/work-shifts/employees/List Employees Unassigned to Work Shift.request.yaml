@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/work-shifts/employees?nameOrId=string&sortField=employee.empNumber&sortOrder=DESC&limit=50&offset=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: nameOrId
+    value: string
+  - key: sortField
+    value: employee.empNumber
+  - key: sortOrder
+    value: DESC
+    description: Specify whether to sort in ascending or descending order
+  - key: limit
+    value: "50"
+    description: Limit the number of responses from the endpoint
+  - key: offset
+    value: "0"
+    description: Specify the starting point of the collection
+settings: {}
+examples: ./.resources/List Employees Unassigned to Work Shift.resources/examples
+order: 1000

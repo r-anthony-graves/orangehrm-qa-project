@@ -1,0 +1,29 @@
+$kind: http-request
+description: List employees that are available to be assigned as supervisors/subordinates to the given employee.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/report-to/allowed?nameOrId=string&sortField=employee.empNumber&sortOrder=DESC&limit=50&offset=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: nameOrId
+    value: string
+    description: Specify the name or employee ID of the desired employee
+  - key: sortField
+    value: employee.empNumber
+    description: Sort the employee list by last name, first name, middle name, employee number, employee ID, job title name, employee status name, subunit name or supervisor's first name
+  - key: sortOrder
+    value: DESC
+    description: Specify whether to sort in ascending or descending order
+  - key: limit
+    value: "50"
+    description: Limit the number of responses from the endpoint
+  - key: offset
+    value: "0"
+    description: Specify the starting point of the collection
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of desired employee
+settings: {}
+examples: ./.resources/List Available Employees.resources/examples
+order: 1000

@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/leave-period"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Get Current Leave Period.resources/examples
+order: 1000

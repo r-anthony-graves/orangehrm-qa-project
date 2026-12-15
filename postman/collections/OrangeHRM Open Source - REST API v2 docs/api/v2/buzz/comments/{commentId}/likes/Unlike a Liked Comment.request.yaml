@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/buzz/comments/:commentId/likes"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  commentId: "3265"
+settings: {}
+examples: ./.resources/Unlike a Liked Comment.resources/examples
+order: 3000

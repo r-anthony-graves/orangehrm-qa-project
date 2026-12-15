@@ -1,0 +1,83 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/attendance/employees/:empNumber/records?date=string&fromDate=string&toDate=string&sortField=attendanceRecord.punchInUserTime&sortOrder=DESC&limit=50&offset=0"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: date
+      value: string
+    - key: fromDate
+      value: string
+    - key: toDate
+      value: string
+    - key: sortField
+      value: attendanceRecord.punchInUserTime
+    - key: sortOrder
+      value: DESC
+      description: Specify whether to sort in ascending or descending order
+    - key: limit
+      value: "50"
+      description: Limit the number of responses from the endpoint
+    - key: offset
+      value: "0"
+      description: Specify the starting point of the collection
+  pathVariables:
+    empNumber: "3265"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": 1203,
+            "punchIn": {
+              "userDate": "2010-10-30",
+              "userTime": "string",
+              "offset": "string",
+              "note": "string"
+            },
+            "punchOut": {
+              "userDate": "1979-01-25",
+              "userTime": "string",
+              "offset": "string",
+              "note": "string"
+            },
+            "duration": 1921
+          },
+          {
+            "id": 7879,
+            "punchIn": {
+              "userDate": "2001-04-17",
+              "userTime": "string",
+              "offset": "string",
+              "note": "string"
+            },
+            "punchOut": {
+              "userDate": "1965-07-25",
+              "userTime": "string",
+              "offset": "string",
+              "note": "string"
+            },
+            "duration": 7158
+          }
+        ],
+        "meta": {
+          "total": 5301,
+          "sum": {
+            "hours": 2596,
+            "minutes": 6044,
+            "label": "string"
+          }
+        }
+      }
+order: 1000

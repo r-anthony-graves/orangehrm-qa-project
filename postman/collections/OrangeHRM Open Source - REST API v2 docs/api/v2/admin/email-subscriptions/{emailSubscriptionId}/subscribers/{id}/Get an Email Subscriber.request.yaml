@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/email-subscriptions/:emailSubscriptionId/subscribers/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  emailSubscriptionId: "3265"
+  id: "3265"
+settings: {}
+examples: ./.resources/Get an Email Subscriber.resources/examples
+order: 1000

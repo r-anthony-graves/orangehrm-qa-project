@@ -1,0 +1,13 @@
+$kind: http-request
+description: This endpoint lets you retrieve a PIM custom field by providing its numerical ID.
+url: "{{baseUrl}}/api/v2/pim/custom-fields/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "3265"
+    description: Specify the numerical ID of the desired custom field
+settings: {}
+examples: ./.resources/Get a Custom Field.resources/examples
+order: 1000

@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/buzz/shares/:id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  id: "3265"
+settings: {}
+examples: ./.resources/Delete a Share.resources/examples
+order: 2000

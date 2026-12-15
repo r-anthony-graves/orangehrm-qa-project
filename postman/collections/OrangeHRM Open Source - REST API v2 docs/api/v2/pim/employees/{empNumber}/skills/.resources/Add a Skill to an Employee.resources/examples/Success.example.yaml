@@ -1,0 +1,45 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/skills"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    - key: empNumber
+      value: "3265"
+      description: Specify the employee number of the desired employee.
+  body:
+    type: json
+    content: |-
+      {
+        "skillId": 9978,
+        "yearsOfExperience": 3791,
+        "comments": "string"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "yearsOfExperience": 9105.299368433523,
+          "comments": "string",
+          "skill": {
+            "id": 1922,
+            "name": "string",
+            "description": "string"
+          }
+        },
+        "empNumber": 3266
+      }
+order: 1000

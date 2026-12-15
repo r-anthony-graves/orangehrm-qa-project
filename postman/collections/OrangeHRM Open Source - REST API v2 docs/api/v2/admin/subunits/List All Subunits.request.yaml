@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/subunits?depth=string&mode=list"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  depth: string
+  mode: list
+settings: {}
+examples: ./.resources/List All Subunits.resources/examples
+order: 2000

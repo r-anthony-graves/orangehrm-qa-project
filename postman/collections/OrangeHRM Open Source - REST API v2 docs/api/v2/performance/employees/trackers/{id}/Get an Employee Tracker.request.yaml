@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/performance/employees/trackers/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  id: "3265"
+settings: {}
+examples: ./.resources/Get an Employee Tracker.resources/examples
+order: 1000

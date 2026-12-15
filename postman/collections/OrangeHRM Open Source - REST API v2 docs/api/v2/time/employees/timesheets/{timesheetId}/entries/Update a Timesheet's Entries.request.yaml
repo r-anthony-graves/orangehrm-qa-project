@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/employees/timesheets/:timesheetId/entries"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  timesheetId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "countryCode": "string",
+      "province": "string",
+      "city": "string",
+      "address": "string",
+      "zipCode": "string",
+      "phone": "string",
+      "fax": "string",
+      "note": "string"
+    }
+settings: {}
+examples: ./.resources/Update a Timesheet's Entries.resources/examples
+order: 2000

@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/salary-components"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  empNumber: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "salaryComponent": "string",
+      "currencyId": "string",
+      "salaryAmount": "string",
+      "payGradeId": null,
+      "payFrequencyId": 6150,
+      "comment": null,
+      "addDirectDeposit": true,
+      "directDepositAccount": "string",
+      "directDepositAccountType": null,
+      "directDepositRoutingNumber": null,
+      "directDepositAmount": 119412878.37325223
+    }
+settings: {}
+examples: ./.resources/Add a Salary Component to an Employee.resources/examples
+order: 3000

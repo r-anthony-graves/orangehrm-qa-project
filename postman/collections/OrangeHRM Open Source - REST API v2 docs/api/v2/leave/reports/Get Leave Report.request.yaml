@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/reports?name=my_leave_entitlements_and_usage"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  name: my_leave_entitlements_and_usage
+settings: {}
+examples: ./.resources/Get Leave Report.resources/examples
+order: 2000

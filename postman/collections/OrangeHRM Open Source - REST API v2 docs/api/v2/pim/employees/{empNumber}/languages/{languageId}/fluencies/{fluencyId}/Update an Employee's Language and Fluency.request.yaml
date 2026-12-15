@@ -1,0 +1,29 @@
+$kind: http-request
+description: This endpoint allows you to update an employee's language and fluency.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/languages/:languageId/fluencies/:fluencyId"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+  - key: languageId
+    value: "3265"
+    description: Specify the numerical ID of the desired language
+  - key: fluencyId
+    value: "3265"
+    description: Specify the numerical ID of the desired fluency
+body:
+  type: json
+  content: |-
+    {
+      "competencyId": null,
+      "languageId": 221,
+      "fluencyId": null,
+      "comment": "string"
+    }
+settings: {}
+examples: ./.resources/Update an Employee's Language and Fluency.resources/examples
+order: 2000

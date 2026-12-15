@@ -1,0 +1,19 @@
+$kind: http-request
+description: This endpoint allows you to get one of an employee's attachments on a particular PIM screen.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/screen/:screen/attachments/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+  - key: screen
+    value: dependents
+    description: Specify the name of the desired PIM screen
+  - key: id
+    value: "3265"
+    description: Specify the numerical ID of the attachment
+settings: {}
+examples: ./.resources/Get an Employee's Attachment on a Screen.resources/examples
+order: 1000

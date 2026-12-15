@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/attendance/records/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "3265"
+    description: Attendance Record Id
+body:
+  type: json
+  content: |-
+    {
+      "punchInDate": "1993-09-02",
+      "punchInTime": "string",
+      "punchInOffset": 9338.917696409837,
+      "punchInTimezoneName": "string",
+      "punchOutDate": "2011-08-24",
+      "punchOutTime": "string",
+      "punchOutOffset": 8029.23090147977,
+      "punchOutTimezoneName": "string",
+      "punchOutNote": "string"
+    }
+settings: {}
+examples: ./.resources/Update an Attendance Record.resources/examples
+order: 2000

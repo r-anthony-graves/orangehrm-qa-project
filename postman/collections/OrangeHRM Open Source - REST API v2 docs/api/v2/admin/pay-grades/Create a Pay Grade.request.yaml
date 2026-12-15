@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/pay-grades"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "string"
+    }
+settings: {}
+examples: ./.resources/Create a Pay Grade.resources/examples
+order: 4000

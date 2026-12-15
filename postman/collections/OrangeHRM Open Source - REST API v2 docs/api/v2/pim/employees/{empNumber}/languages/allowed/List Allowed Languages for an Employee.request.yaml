@@ -1,0 +1,26 @@
+$kind: http-request
+description: This endpoint allows you to list allowed languages for an employee. It can be used before adding language fluency in order to check what language and which fluency in that language is available for adding..
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/languages/allowed?sortField=l.name&sortOrder=DESC&limit=50&offset=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: sortField
+    value: l.name
+    description: Sort the languages by their name
+  - key: sortOrder
+    value: DESC
+    description: Specify whether to sort in ascending or descending order
+  - key: limit
+    value: "50"
+    description: Limit the number of responses from the endpoint
+  - key: offset
+    value: "0"
+    description: Specify the starting point of the collection
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+settings: {}
+examples: ./.resources/List Allowed Languages for an Employee.resources/examples
+order: 1000

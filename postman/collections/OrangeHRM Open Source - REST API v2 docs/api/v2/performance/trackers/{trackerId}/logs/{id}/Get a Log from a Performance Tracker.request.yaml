@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/performance/trackers/:trackerId/logs/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  trackerId: "3265"
+  id: "3265"
+settings: {}
+examples: ./.resources/Get a Log from a Performance Tracker.resources/examples
+order: 1000

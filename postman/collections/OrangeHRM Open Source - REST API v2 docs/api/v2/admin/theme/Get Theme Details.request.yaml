@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/theme"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Get Theme Details.resources/examples
+order: 2000

@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/job-titles/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "title": "string",
+      "description": null,
+      "note": null,
+      "currentJobSpecification": null,
+      "specification": {
+        "name": "string",
+        "type": "string",
+        "base64": "string",
+        "size": 8106
+      }
+    }
+settings: {}
+examples: ./.resources/Update a Job Title.resources/examples
+order: 3000

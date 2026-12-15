@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/reports?name=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  name: string
+settings: {}
+examples: ./.resources/Get Time Reports.resources/examples
+order: 2000

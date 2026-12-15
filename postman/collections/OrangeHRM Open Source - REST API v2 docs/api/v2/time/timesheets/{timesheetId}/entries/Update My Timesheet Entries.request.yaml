@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/timesheets/:timesheetId/entries"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  timesheetId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "entries": {
+        "projectId": 9453,
+        "activityId": 2051,
+        "dates": {
+          "key_0": {
+            "duration": "string"
+          },
+          "key_1": {
+            "duration": "string"
+          }
+        }
+      }
+    }
+settings: {}
+examples: ./.resources/Update My Timesheet Entries.resources/examples
+order: 4000

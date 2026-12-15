@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/leave-entitlements/:id?model=default"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  model: default
+pathVariables:
+  id: "3265"
+settings: {}
+examples: ./.resources/Get a Leave Entitlement.resources/examples
+order: 2000

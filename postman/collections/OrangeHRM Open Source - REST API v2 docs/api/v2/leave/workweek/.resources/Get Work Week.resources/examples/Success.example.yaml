@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/leave/workweek?model=default"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    model: default
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "0": 837,
+          "1": 103,
+          "2": 5279,
+          "3": 9889,
+          "4": 7949,
+          "5": 664,
+          "6": 4448
+        },
+        "meta": {}
+      }
+order: 1000

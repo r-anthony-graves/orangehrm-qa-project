@@ -1,0 +1,26 @@
+$kind: http-request
+description: This endpoint allows you to list an employee's licenses.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/licenses?sortField=el.licenseIssuedDate&sortOrder=DESC&limit=50&offset=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: sortField
+    value: el.licenseIssuedDate
+    description: Sort the licenses by the issued date
+  - key: sortOrder
+    value: DESC
+    description: Specify whether to sort in ascending or descending order
+  - key: limit
+    value: "50"
+    description: Limit the number of responses from the endpoint
+  - key: offset
+    value: "0"
+    description: Specify the starting point of the collection
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: The employee number of the desired employee
+settings: {}
+examples: ./.resources/List an Employee's Licenses.resources/examples
+order: 3000

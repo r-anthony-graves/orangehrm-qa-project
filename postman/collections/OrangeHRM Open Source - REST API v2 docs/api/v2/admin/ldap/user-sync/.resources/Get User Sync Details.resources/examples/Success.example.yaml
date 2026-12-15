@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/admin/ldap/user-sync"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "syncStartedAt": {
+            "date": "1967-06-11",
+            "time": "23:02:38.275Z"
+          },
+          "syncFinishedAt": {
+            "date": "1991-07-27",
+            "time": "12:33:32.164Z"
+          },
+          "syncStatus": "string"
+        },
+        "meta": {}
+      }
+order: 1000

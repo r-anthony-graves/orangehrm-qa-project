@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/time-sheet-period"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "startDay": 5
+    }
+settings: {}
+examples: ./.resources/Update the Timesheet Period.resources/examples
+order: 2000

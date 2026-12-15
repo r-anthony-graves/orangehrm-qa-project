@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/work-experiences/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  empNumber: "3265"
+  id: "3265"
+settings: {}
+examples: ./.resources/Get an Employee's Work Experience Record.resources/examples
+order: 1000

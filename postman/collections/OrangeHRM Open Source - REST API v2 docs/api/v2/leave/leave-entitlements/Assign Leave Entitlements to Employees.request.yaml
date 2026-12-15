@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/leave-entitlements"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "entitlement": 747,
+      "toDate": 130.11676268968597,
+      "empNumber": 500,
+      "fromDate": 6818.151760203974,
+      "leaveTypeId": 3150,
+      "bulkAssign": true,
+      "locationId": 2369
+    }
+settings: {}
+examples: ./.resources/Assign Leave Entitlements to Employees.resources/examples
+order: 3000

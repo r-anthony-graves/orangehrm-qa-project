@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/performance/reviews/:reviewId/evaluation/employee"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  reviewId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "reviewers": [
+        {
+          "id": 6847,
+          "rating": 9610.970548866246,
+          "comment": "string"
+        },
+        {
+          "id": 4283,
+          "rating": 844.8805182008024,
+          "comment": "string"
+        }
+      ],
+      "complete": false,
+      "generalComment": "string"
+    }
+settings: {}
+examples: ./.resources/Update the Employee's Evaluation in a Review.resources/examples
+order: 2000

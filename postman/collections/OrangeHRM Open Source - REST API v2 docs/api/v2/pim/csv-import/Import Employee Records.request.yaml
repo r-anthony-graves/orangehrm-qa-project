@@ -1,0 +1,21 @@
+$kind: http-request
+description: This endpoint allows you to import employee records via a CSV file (in Base64 format).
+url: "{{baseUrl}}/api/v2/pim/csv-import"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "attachment": {
+        "name": "string",
+        "type": "string",
+        "base64": "string",
+        "size": 3524
+      }
+    }
+settings: {}
+examples: ./.resources/Import Employee Records.resources/examples
+order: 1000

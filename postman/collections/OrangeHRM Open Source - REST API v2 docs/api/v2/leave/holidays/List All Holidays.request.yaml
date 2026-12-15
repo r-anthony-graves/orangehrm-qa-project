@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/holidays?toDate=8580.717558147939&fromDate=8580.717558147939&sortField=holiday.date&sortOrder=DESC&limit=50&offset=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: toDate
+    value: "8580.717558147939"
+  - key: fromDate
+    value: "8580.717558147939"
+  - key: sortField
+    value: holiday.date
+  - key: sortOrder
+    value: DESC
+    description: Specify whether to sort in ascending or descending order
+  - key: limit
+    value: "50"
+    description: Limit the number of responses from the endpoint
+  - key: offset
+    value: "0"
+    description: Specify the starting point of the collection
+settings: {}
+examples: ./.resources/List All Holidays.resources/examples
+order: 2000

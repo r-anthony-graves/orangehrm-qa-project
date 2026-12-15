@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/performance/reviews/:reviewId/actions/allowed"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  reviewId: "3265"
+settings: {}
+examples: ./.resources/Get Allowed Actions for Review.resources/examples
+order: 1000

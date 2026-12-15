@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/work-shifts/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "hoursPerDay": "string",
+      "startTime": "string",
+      "endTime": "string",
+      "empNumbers": [
+        4967,
+        6364
+      ]
+    }
+settings: {}
+examples: ./.resources/Update a Work Shift.resources/examples
+order: 2000

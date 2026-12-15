@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/licenses/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  id: "3265"
+settings: {}
+examples: ./.resources/Get a License.resources/examples
+order: 1000

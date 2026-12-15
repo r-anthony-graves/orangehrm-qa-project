@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/admin/organization"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "name": "string",
+          "registrationNumber": "string",
+          "phone": "string",
+          "fax": "string",
+          "email": "string",
+          "country": "string",
+          "province": "string",
+          "city": "string",
+          "zipCode": "string",
+          "street1": "string",
+          "street2": "string",
+          "note": "string"
+        },
+        "meta": {}
+      }
+order: 1000

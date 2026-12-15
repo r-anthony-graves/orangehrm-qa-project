@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/project/:projectId/activities"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  projectId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "ids": [
+        9074,
+        263
+      ]
+    }
+settings: {}
+examples: ./.resources/Delete a Project's Activities.resources/examples
+order: 4000

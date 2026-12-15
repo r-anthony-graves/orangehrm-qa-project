@@ -1,0 +1,46 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/licenses"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    - key: empNumber
+      value: "3265"
+      description: Specify the employee number of the desired employee
+  body:
+    type: json
+    content: |-
+      {
+        "licenseNo": "string",
+        "licenseId": 8333,
+        "issuedDate": "1959-05-23",
+        "expiryDate": "1993-06-29"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "licenseNo": "string",
+          "issuedDate": "2010-10-19",
+          "expiryDate": "1975-08-19",
+          "license": {
+            "id": 9811,
+            "name": "string"
+          }
+        },
+        "empNumber": 3139
+      }
+order: 1000

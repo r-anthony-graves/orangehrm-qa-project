@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/leave-balance/leave-type/:leaveTypeId?empNumber=3265"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: empNumber
+    value: "3265"
+    description: Not needed if getting the leave balance of logged in user
+pathVariables:
+  leaveTypeId: "3265"
+settings: {}
+examples: ./.resources/Get Leave Balance for a Leave Type.resources/examples
+order: 1000

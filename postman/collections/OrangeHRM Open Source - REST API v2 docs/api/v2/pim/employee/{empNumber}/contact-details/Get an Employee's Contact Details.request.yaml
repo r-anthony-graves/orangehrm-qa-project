@@ -1,0 +1,13 @@
+$kind: http-request
+description: This endpoint allows you to retrieve an employee's contact details.
+url: "{{baseUrl}}/api/v2/pim/employee/:empNumber/contact-details"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+settings: {}
+examples: ./.resources/Get an Employee's Contact Details.resources/examples
+order: 1000

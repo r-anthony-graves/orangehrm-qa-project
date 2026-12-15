@@ -1,0 +1,21 @@
+$kind: http-request
+description: This endpoint allows you to update the custom field values for a particular employee.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/custom-fields"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+body:
+  type: json
+  content: |-
+    {
+      "custom1": "Field1",
+      "custom2": "Field2"
+    }
+settings: {}
+examples: ./.resources/Update an Employee's Custom Fields.resources/examples
+order: 2000

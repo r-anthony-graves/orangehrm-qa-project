@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/recruitment/candidates/:candidateId/job/offer"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  candidateId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "note": "string"
+    }
+settings: {}
+examples: ./.resources/Offer Job to Candidate.resources/examples
+order: 1000

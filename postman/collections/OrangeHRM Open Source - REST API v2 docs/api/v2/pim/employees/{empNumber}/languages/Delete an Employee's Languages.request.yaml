@@ -1,0 +1,29 @@
+$kind: http-request
+description: This endpoint allows you to delete an employee's language and fluency.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/languages"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: The employee number of the desired employee
+body:
+  type: json
+  content: |-
+    {
+      "": [
+        {
+          "languageId": 611,
+          "fluencyId": 9768
+        },
+        {
+          "languageId": 787,
+          "fluencyId": 633
+        }
+      ]
+    }
+settings: {}
+examples: ./.resources/Delete an Employee's Languages.resources/examples
+order: 5000

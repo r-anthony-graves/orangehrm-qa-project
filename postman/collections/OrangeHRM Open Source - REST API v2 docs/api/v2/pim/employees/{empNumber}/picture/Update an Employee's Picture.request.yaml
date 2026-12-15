@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/picture"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  empNumber: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "empPicture": {
+        "name": "string",
+        "type": "string",
+        "base64": "string",
+        "size": 8684
+      }
+    }
+settings: {}
+examples: ./.resources/Update an Employee's Picture.resources/examples
+order: 2000

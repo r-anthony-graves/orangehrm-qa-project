@@ -1,0 +1,19 @@
+$kind: http-request
+description: This endpoint allows you to delete employee's from the system. Note that this is different from terminating employees.
+url: "{{baseUrl}}/api/v2/pim/employees"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "ids": [
+        9074,
+        263
+      ]
+    }
+settings: {}
+examples: ./.resources/Delete Employees.resources/examples
+order: 5000

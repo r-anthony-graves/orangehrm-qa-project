@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/recruitment/candidate/:candidateId/attachment"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  candidateId: "3265"
+settings: {}
+examples: ./.resources/Get a Candidate's Attachment.resources/examples
+order: 1000

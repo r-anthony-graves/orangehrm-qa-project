@@ -1,0 +1,27 @@
+$kind: http-request
+description: This endpoint allows you to update one of an employee's emergency contacts.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/emergency-contacts/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: The numerical employee number of the desired employee
+  - key: id
+    value: "3265"
+    description: The numerical ID of the desired emergency contact
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "relationship": "string",
+      "homePhone": "string",
+      "officePhone": "string",
+      "mobilePhone": "string"
+    }
+settings: {}
+examples: ./.resources/Update an Employee's Emergency Contact.resources/examples
+order: 2000

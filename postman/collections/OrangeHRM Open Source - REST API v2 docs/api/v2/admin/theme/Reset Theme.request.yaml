@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/theme?userId=3265"
+method: DELETE
+headers:
+  Accept: application/json
+queryParams:
+  userId: "3265"
+settings: {}
+examples: ./.resources/Reset Theme.resources/examples
+order: 4000

@@ -1,0 +1,67 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/salary-components"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    empNumber: "3265"
+  body:
+    type: json
+    content: |-
+      {
+        "salaryComponent": "string",
+        "currencyId": "string",
+        "salaryAmount": "string",
+        "payGradeId": null,
+        "payFrequencyId": 6150,
+        "comment": null,
+        "addDirectDeposit": true,
+        "directDepositAccount": "string",
+        "directDepositAccountType": null,
+        "directDepositRoutingNumber": null,
+        "directDepositAmount": 119412878.37325223
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 9726,
+          "amount": 7792.708063712873,
+          "salaryName": "string",
+          "comment": "string",
+          "payPeriod": {
+            "id": 1877,
+            "name": "string"
+          },
+          "payGrade": {
+            "id": 6122,
+            "name": "string"
+          },
+          "currencyType": {
+            "id": 8094,
+            "name": "string"
+          },
+          "directDebit": {
+            "id": 591,
+            "routingNumber": "string",
+            "account": "string",
+            "amount": 3952.4232950902315,
+            "accountType": "string"
+          }
+        },
+        "empNumber": 7416
+      }
+order: 1000

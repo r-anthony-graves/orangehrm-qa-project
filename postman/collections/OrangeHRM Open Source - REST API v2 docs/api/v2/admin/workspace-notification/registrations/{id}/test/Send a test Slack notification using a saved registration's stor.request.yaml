@@ -1,0 +1,19 @@
+$kind: http-request
+name: Send a test Slack notification using a saved registration's stored webhook
+description: Used by the per-row 'Send test' action. Decrypts the stored webhook URL and posts the polished test message.
+url: "{{baseUrl}}/api/v2/admin/workspace-notification/registrations/:id/test"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "eventType": "BIRTHDAY"
+    }
+settings: {}
+examples: ./.resources/Send a test Slack notification using a saved registration's stor.resources/examples
+order: 1000

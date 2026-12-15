@@ -1,0 +1,81 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/dashboard/employees/leaves?sortField=leaveList.date&sortOrder=DESC&limit=50&offset=0"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: sortField
+      value: leaveList.date
+    - key: sortOrder
+      value: DESC
+      description: Specify whether to sort in ascending or descending order
+    - key: limit
+      value: "50"
+      description: Limit the number of responses from the endpoint
+    - key: offset
+      value: "0"
+      description: Specify the starting point of the collection
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": 7730,
+            "date": "2023-12-25",
+            "lengthHours": 7596.661644284541,
+            "employee": {
+              "empNumber": 4397,
+              "employeeId": "string",
+              "firstName": "string",
+              "lastName": "string",
+              "middleName": "string",
+              "terminationId": 2446
+            },
+            "duration": "string",
+            "endTime": "string",
+            "startTime": "string",
+            "leaveType": {
+              "id": 932,
+              "name": "string",
+              "deleted": true
+            }
+          },
+          {
+            "id": 262,
+            "date": "1954-12-25",
+            "lengthHours": 4975.979754383635,
+            "employee": {
+              "empNumber": 1614,
+              "employeeId": "string",
+              "firstName": "string",
+              "lastName": "string",
+              "middleName": "string",
+              "terminationId": 5054
+            },
+            "duration": "string",
+            "endTime": "string",
+            "startTime": "string",
+            "leaveType": {
+              "id": 6036,
+              "name": "string",
+              "deleted": false
+            }
+          }
+        ],
+        "meta": {
+          "total": 7236,
+          "leavePeriodDefined": false
+        }
+      }
+order: 1000

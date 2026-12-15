@@ -1,0 +1,102 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/claim/employees/requests?sortField=claimEvent.name&referenceId=string&status=CANCELLED&eventId=3265&empNumber=3265&fromDate=&toDate=&includeEmployees=currentAndPast&model=default&sortOrder=DESC&limit=50&offset=0"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: sortField
+      value: claimEvent.name
+    - key: referenceId
+      value: string
+    - key: status
+      value: CANCELLED
+    - key: eventId
+      value: "3265"
+    - key: empNumber
+      value: "3265"
+    - key: fromDate
+      value: ""
+    - key: toDate
+      value: ""
+    - key: includeEmployees
+      value: currentAndPast
+    - key: model
+      value: default
+    - key: sortOrder
+      value: DESC
+      description: Specify whether to sort in ascending or descending order
+    - key: limit
+      value: "50"
+      description: Limit the number of responses from the endpoint
+    - key: offset
+      value: "0"
+      description: Specify the starting point of the collection
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": 9456,
+            "referenceId": 1985,
+            "claimEvent": {
+              "id": 7923,
+              "name": "string"
+            },
+            "currencyType": {
+              "id": 5691,
+              "name": "string"
+            },
+            "description": "string",
+            "status": "PAID",
+            "employee": {
+              "empNumber": 3526,
+              "lastName": "string",
+              "firstName": "string",
+              "middleName": "string",
+              "employeeId": "string",
+              "terminationId": 280
+            },
+            "amount": 8170.596671343662,
+            "submittedDate": "1994-02-25"
+          },
+          {
+            "id": 4413,
+            "referenceId": 4000,
+            "claimEvent": {
+              "id": 4507,
+              "name": "string"
+            },
+            "currencyType": {
+              "id": 4687,
+              "name": "string"
+            },
+            "description": "string",
+            "status": "REJECTED",
+            "employee": {
+              "empNumber": 8278,
+              "lastName": "string",
+              "firstName": "string",
+              "middleName": "string",
+              "employeeId": "string",
+              "terminationId": 8134
+            },
+            "amount": 2849.0196029142644,
+            "submittedDate": "2009-04-21"
+          }
+        ],
+        "meta": {
+          "total": 8521
+        }
+      }
+order: 1000

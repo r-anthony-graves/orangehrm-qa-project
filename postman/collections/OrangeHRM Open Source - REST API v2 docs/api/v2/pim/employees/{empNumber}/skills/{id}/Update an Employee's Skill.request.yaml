@@ -1,0 +1,24 @@
+$kind: http-request
+description: This endpoint allows you to update an employee's skill.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/skills/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number for the desired employee
+  - key: id
+    value: "3265"
+    description: Specify the numerical ID of the desired employee skill
+body:
+  type: json
+  content: |-
+    {
+      "yearsOfExperience": 7084,
+      "comments": "string"
+    }
+settings: {}
+examples: ./.resources/Update an Employee's Skill.resources/examples
+order: 2000

@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/leave-requests/:leaveRequestId?model=detailed"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+queryParams:
+  model: detailed
+pathVariables:
+  leaveRequestId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "action": "APPROVE"
+    }
+settings: {}
+examples: ./.resources/Update my Leave Request.resources/examples
+order: 4000

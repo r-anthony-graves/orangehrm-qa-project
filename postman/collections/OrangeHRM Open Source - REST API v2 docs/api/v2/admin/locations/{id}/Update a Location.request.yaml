@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/locations/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "countryCode": "string",
+      "province": "string",
+      "city": "string",
+      "address": "string",
+      "zipCode": "string",
+      "phone": "string",
+      "fax": "string",
+      "note": "string"
+    }
+settings: {}
+examples: ./.resources/Update a Location.resources/examples
+order: 2000

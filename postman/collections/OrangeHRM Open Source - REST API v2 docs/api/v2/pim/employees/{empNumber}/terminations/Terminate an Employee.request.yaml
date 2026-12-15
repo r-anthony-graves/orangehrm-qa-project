@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/terminations"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  empNumber: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "terminationReasonId": 5033,
+      "date": "2024-08-22",
+      "note": "string"
+    }
+settings: {}
+examples: ./.resources/Terminate an Employee.resources/examples
+order: 2000

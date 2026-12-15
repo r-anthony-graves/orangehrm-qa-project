@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/project/:projectId/activities/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  projectId: "3265"
+  id: "3265"
+settings: {}
+examples: ./.resources/Get a Project's Activity.resources/examples
+order: 1000

@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/performance/reviews/:reviewId/evaluation/final"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  reviewId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "finalRating": "string",
+      "completedDate": 4344.982026458353,
+      "finalComment": "string",
+      "complete": "string"
+    }
+settings: {}
+examples: ./.resources/Finalize Performance Review.resources/examples
+order: 2000

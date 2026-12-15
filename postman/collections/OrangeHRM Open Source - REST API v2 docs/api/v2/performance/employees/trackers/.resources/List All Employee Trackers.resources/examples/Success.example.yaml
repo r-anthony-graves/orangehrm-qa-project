@@ -1,0 +1,64 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/performance/employees/trackers?empNumber=3265&sortField=employee.lastName&sortOrder=DESC&limit=50&offset=0"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: empNumber
+      value: "3265"
+    - key: sortField
+      value: employee.lastName
+    - key: sortOrder
+      value: DESC
+      description: Specify whether to sort in ascending or descending order
+    - key: limit
+      value: "50"
+      description: Limit the number of responses from the endpoint
+    - key: offset
+      value: "0"
+      description: Specify the starting point of the collection
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": 7147,
+            "title": "string",
+            "employee": {
+              "empNumber": 5359,
+              "lastName": "string",
+              "firstName": "string",
+              "terminationId": 334
+            },
+            "addedDate": 3518.250113352128,
+            "modifiedDate": 2794.0120857117213
+          },
+          {
+            "id": 1084,
+            "title": "string",
+            "employee": {
+              "empNumber": 2278,
+              "lastName": "string",
+              "firstName": "string",
+              "terminationId": 6252
+            },
+            "addedDate": 698.6771980516726,
+            "modifiedDate": 4379.509901229952
+          }
+        ],
+        "meta": {
+          "total": 927
+        }
+      }
+order: 1000

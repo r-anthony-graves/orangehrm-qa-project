@@ -1,0 +1,23 @@
+$kind: http-request
+description: This enpoint allows you to delete an employee's licenses.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/licenses"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+body:
+  type: json
+  content: |-
+    {
+      "ids": [
+        9074,
+        263
+      ]
+    }
+settings: {}
+examples: ./.resources/Delete an Employee's Licenses.resources/examples
+order: 5000

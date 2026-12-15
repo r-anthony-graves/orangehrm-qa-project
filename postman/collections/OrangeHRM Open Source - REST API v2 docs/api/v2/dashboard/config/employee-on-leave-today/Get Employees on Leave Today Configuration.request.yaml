@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/dashboard/config/employee-on-leave-today"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Get Employees on Leave Today Configuration.resources/examples
+order: 1000

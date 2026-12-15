@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/email-subscriptions/:emailSubscriptionId/subscribers/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  emailSubscriptionId: "3265"
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "email": "string"
+    }
+settings: {}
+examples: ./.resources/Update an Email Susbcriber.resources/examples
+order: 2000

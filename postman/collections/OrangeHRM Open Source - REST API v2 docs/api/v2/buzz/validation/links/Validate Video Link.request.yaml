@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/buzz/validation/links?link=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  link: string
+settings: {}
+examples: ./.resources/Validate Video Link.resources/examples
+order: 1000

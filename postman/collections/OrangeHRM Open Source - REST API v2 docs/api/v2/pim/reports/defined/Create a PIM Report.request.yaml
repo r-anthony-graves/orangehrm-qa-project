@@ -1,0 +1,32 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/reports/defined"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "include": "onlyCurrent",
+      "criteria": {
+        "": {
+          "x": "string",
+          "y": "string",
+          "operator": "string"
+        }
+      },
+      "fieldGroup": {
+        "": {
+          "fields": [
+            187,
+            2783
+          ],
+          "includeHeader": false
+        }
+      }
+    }
+settings: {}
+examples: ./.resources/Create a PIM Report.resources/examples
+order: 3000

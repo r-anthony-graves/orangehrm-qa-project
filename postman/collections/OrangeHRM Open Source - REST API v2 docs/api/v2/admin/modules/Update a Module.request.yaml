@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/modules"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "admin": true,
+      "pim": false,
+      "leave": true,
+      "time": true,
+      "recruitment": true,
+      "performance": false,
+      "maintenance": true,
+      "mobile": false,
+      "directory": false,
+      "claim": true,
+      "buzz": true
+    }
+settings: {}
+examples: ./.resources/Update a Module.resources/examples
+order: 2000

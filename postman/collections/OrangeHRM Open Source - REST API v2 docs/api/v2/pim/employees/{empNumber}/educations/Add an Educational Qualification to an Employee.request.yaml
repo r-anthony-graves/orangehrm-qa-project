@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/educations"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  empNumber: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "educationId": 4029,
+      "institute": "string",
+      "major": "string",
+      "year": 4617,
+      "score": "string",
+      "startDate": "2000-06-18",
+      "endDate": "2002-09-12"
+    }
+settings: {}
+examples: ./.resources/Add an Educational Qualification to an Employee.resources/examples
+order: 3000

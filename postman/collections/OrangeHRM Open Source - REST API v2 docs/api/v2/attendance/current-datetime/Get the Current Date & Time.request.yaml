@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/attendance/current-datetime"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Get the Current Date & Time.resources/examples
+order: 1000

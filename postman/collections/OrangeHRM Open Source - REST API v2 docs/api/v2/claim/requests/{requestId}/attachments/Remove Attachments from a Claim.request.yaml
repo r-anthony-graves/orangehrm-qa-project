@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/claim/requests/:requestId/attachments"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  requestId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "ids": [
+        6066,
+        6899
+      ]
+    }
+settings: {}
+examples: ./.resources/Remove Attachments from a Claim.resources/examples
+order: 4000

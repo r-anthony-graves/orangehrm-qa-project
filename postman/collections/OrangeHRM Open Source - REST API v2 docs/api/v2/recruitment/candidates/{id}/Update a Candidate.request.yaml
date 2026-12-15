@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/recruitment/candidates/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "firstName": "string",
+      "lastName": "string",
+      "email": "string",
+      "middleName": "string",
+      "contactNumber": "string",
+      "vacancyId": 455,
+      "keywords": "string",
+      "comment": "string",
+      "dateOfApplication": "1956-09-09",
+      "consentToKeepData": false
+    }
+settings: {}
+examples: ./.resources/Update a Candidate.resources/examples
+order: 2000

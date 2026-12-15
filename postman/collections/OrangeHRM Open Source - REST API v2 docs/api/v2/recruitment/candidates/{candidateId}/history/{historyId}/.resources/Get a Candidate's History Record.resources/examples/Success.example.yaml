@@ -1,0 +1,63 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/recruitment/candidates/:candidateId/history/:historyId"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    candidateId: "3265"
+    historyId: "3265"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 1708,
+          "action": {
+            "id": 2186,
+            "label": "string"
+          },
+          "candidate": {
+            "id": 6646,
+            "firstName": "string",
+            "middleName": "string",
+            "lastName": "string"
+          },
+          "vacancy": {
+            "id": 747,
+            "name": "string",
+            "hiringManger": {
+              "empNumber": 97,
+              "firstName": "string",
+              "middleName": "string",
+              "lastName": "string",
+              "terminationId": 3274
+            }
+          },
+          "performedBy": {
+            "empNumber": 5600,
+            "firstName": "string",
+            "middleName": "string",
+            "lastName": "string",
+            "terminationId": 9910
+          },
+          "interview": {
+            "id": 9805
+          },
+          "performedDate": "1973-06-26",
+          "note": "string"
+        },
+        "meta": {
+          "disabled": true
+        }
+      }
+order: 1000

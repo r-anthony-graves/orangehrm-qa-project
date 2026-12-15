@@ -1,0 +1,71 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/job-details"
+  method: PUT
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    empNumber: "3265"
+  body:
+    type: json
+    content: |-
+      {
+        "joinedDate": "2020-07-04",
+        "jobTitleId": 1744,
+        "empStatusId": 2635,
+        "jobCategoryId": 3160,
+        "subunitId": 5694,
+        "locationId": 8035
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "empNumber": 1444,
+          "joinedDate": "2009-05-18",
+          "jobTitle": {
+            "id": 7277,
+            "title": "string",
+            "isDeleted": false
+          },
+          "jobSpecificationAttachment": {
+            "id": 886,
+            "filename": "string"
+          },
+          "empStatus": {
+            "id": 830,
+            "name": "string"
+          },
+          "jobCategory": {
+            "id": 4465,
+            "name": "string"
+          },
+          "subunit": {
+            "id": 7128,
+            "name": "string",
+            "unitId": 194
+          },
+          "location": {
+            "id": 7734,
+            "name": "string"
+          },
+          "employeeTerminationRecord": {
+            "id": 4039,
+            "date": "1968-03-27"
+          }
+        },
+        "empNumber": 2514
+      }
+order: 1000

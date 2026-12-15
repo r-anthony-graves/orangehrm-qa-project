@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/pay-grades/:payGradeId/currencies/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  payGradeId: "3265"
+  id: string
+body:
+  type: json
+  content: |-
+    {
+      "maxSalary": 6067,
+      "minSalary": 6213
+    }
+settings: {}
+examples: ./.resources/Update a Pay Grade Currency.resources/examples
+order: 2000

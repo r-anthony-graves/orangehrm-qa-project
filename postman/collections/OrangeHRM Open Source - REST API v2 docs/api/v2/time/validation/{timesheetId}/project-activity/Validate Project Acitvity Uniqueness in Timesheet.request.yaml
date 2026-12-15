@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/validation/:timesheetId/project-activity?projectId=3265&activityId=3265"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  projectId: "3265"
+  activityId: "3265"
+pathVariables:
+  timesheetId: "3265"
+settings: {}
+examples: ./.resources/Validate Project Acitvity Uniqueness in Timesheet.resources/examples
+order: 1000

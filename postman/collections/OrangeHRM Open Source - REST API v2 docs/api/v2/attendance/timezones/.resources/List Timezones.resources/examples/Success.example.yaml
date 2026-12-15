@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/attendance/timezones?timezoneName=string"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: timezoneName
+      value: string
+      description: Get single timezone details by sending timezoneName
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "name": "string",
+            "label": "string",
+            "offset": "string"
+          },
+          {
+            "name": "string",
+            "label": "string",
+            "offset": "string"
+          }
+        ],
+        "meta": {
+          "total": 1651
+        }
+      }
+order: 1000

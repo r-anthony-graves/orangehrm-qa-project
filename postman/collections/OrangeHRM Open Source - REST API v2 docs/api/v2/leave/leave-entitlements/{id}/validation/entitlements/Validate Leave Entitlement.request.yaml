@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/leave-entitlements/:id/validation/entitlements?entitlement=3265"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  entitlement: "3265"
+pathVariables:
+  id: "3265"
+settings: {}
+examples: ./.resources/Validate Leave Entitlement.resources/examples
+order: 1000

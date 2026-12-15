@@ -1,0 +1,34 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/performance/manage/reviews?empNumber=3265&jobTitleId=3265&statusId=3265&reviewerEmpNumber=3265&fromDate=8580.717558147939&toDate=8580.717558147939&includeEmployees=currentAndPast&sortField=jobTitle.jobTitleName&sortOrder=DESC&limit=50&offset=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: empNumber
+    value: "3265"
+  - key: jobTitleId
+    value: "3265"
+  - key: statusId
+    value: "3265"
+  - key: reviewerEmpNumber
+    value: "3265"
+  - key: fromDate
+    value: "8580.717558147939"
+  - key: toDate
+    value: "8580.717558147939"
+  - key: includeEmployees
+    value: currentAndPast
+  - key: sortField
+    value: jobTitle.jobTitleName
+  - key: sortOrder
+    value: DESC
+    description: Specify whether to sort in ascending or descending order
+  - key: limit
+    value: "50"
+    description: Limit the number of responses from the endpoint
+  - key: offset
+    value: "0"
+    description: Specify the starting point of the collection
+settings: {}
+examples: ./.resources/List All Performance Reviews.resources/examples
+order: 2000

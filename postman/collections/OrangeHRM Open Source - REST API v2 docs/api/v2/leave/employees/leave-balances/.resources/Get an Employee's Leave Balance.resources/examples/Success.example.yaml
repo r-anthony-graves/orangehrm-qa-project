@@ -1,0 +1,74 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/leave/employees/leave-balances?empNumber=string&fromDate=2023-10-12&toDate=2023-10-12&sortField=leaveType.name&sortOrder=DESC&limit=50&offset=0"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: empNumber
+      value: string
+    - key: fromDate
+      value: 2023-10-12
+    - key: toDate
+      value: 2023-10-12
+    - key: sortField
+      value: leaveType.name
+    - key: sortOrder
+      value: DESC
+      description: Specify whether to sort in ascending or descending order
+    - key: limit
+      value: "50"
+      description: Limit the number of responses from the endpoint
+    - key: offset
+      value: "0"
+      description: Specify the starting point of the collection
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": 7088,
+            "usageBreakdown": null,
+            "leaveType": {
+              "id": 1851,
+              "name": "string",
+              "deleted": true
+            },
+            "fromDate": "1950-11-09",
+            "toDate": "1970-04-26"
+          },
+          {
+            "id": 5373,
+            "usageBreakdown": {
+              "entitlement": 28.060189375143096,
+              "used": 8344.845584630366,
+              "scheduled": 444.2986439319196,
+              "pending": 9548.045087514276,
+              "taken": 2783.38616145957,
+              "balance": 950.7811636855113
+            },
+            "leaveType": {
+              "id": 8008,
+              "name": "string",
+              "deleted": false
+            },
+            "fromDate": "1960-07-13",
+            "toDate": "1971-11-26"
+          }
+        ],
+        "meta": {
+          "total": 694,
+          "empNumber": 8596
+        }
+      }
+order: 1000

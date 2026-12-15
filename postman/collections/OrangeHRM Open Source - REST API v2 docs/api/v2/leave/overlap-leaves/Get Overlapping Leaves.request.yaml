@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/overlap-leaves?empNumber=3265&fromDate=2023-10-12&toDate=2023-10-12&duration[type]=full_day, half_day_afternoon&duration[fromTime]=14:47:19.162Z&duration[toTime]=14:47:19.162Z&endDuration[type]=half_day_morning&endDuration[fromTime]=14:47:19.162Z&endDuration[toTime]=14:47:19.162Z&partialOption=start_end"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  empNumber: "3265"
+  fromDate: 2023-10-12
+  toDate: 2023-10-12
+  duration[type]: full_day, half_day_afternoon
+  duration[fromTime]: 14:47:19.162Z
+  duration[toTime]: 14:47:19.162Z
+  endDuration[type]: half_day_morning
+  endDuration[fromTime]: 14:47:19.162Z
+  endDuration[toTime]: 14:47:19.162Z
+  partialOption: start_end
+settings: {}
+examples: ./.resources/Get Overlapping Leaves.resources/examples
+order: 1000

@@ -1,0 +1,59 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/pim/employees/count?name=string&nameOrId=string&employeeId=8082&jobTitleId=3265&subunitId=3265&empStatusId=3265&locationId=3265&includeEmployees=onlyCurrent"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: name
+      value: string
+      description: Specify the name of an employee
+    - key: nameOrId
+      value: string
+      description: Specify the name or employee ID of an employee
+    - key: employeeId
+      value: "8082"
+      description: Specify the employee ID of an employee
+    - key: jobTitleId
+      value: "3265"
+      description: Specify the numerical ID of a job title
+    - key: subunitId
+      value: "3265"
+      description: Specify the numerical ID of a subunit
+    - key: empStatusId
+      value: "3265"
+      description: Specify the numerical ID of an employee status
+    - key: locationId
+      value: "3265"
+      description: Specify the numerical ID of a location
+    - key: includeEmployees
+      value: onlyCurrent
+      description: Specify whether to search current employees, past employees or all employees
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "count": 9119
+        },
+        "meta": {
+          "name": "string",
+          "nameOrId": "string",
+          "employeeId": "string",
+          "includeEmployees": "string",
+          "empStatusId": 8959,
+          "jobTitleId": 7966,
+          "subunitIds": 8534,
+          "locationId": 58
+        }
+      }
+order: 1000

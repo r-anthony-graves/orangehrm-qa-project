@@ -1,0 +1,25 @@
+$kind: http-request
+description: This endpoint allows you to create an employee.
+url: "{{baseUrl}}/api/v2/pim/employees"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "firstName": "string",
+      "lastName": "string",
+      "middleName": "string",
+      "employeeId": "string",
+      "empPicture": {
+        "name": "string",
+        "type": "string",
+        "base64": "string",
+        "size": 8893
+      }
+    }
+settings: {}
+examples: ./.resources/Create an Employee.resources/examples
+order: 4000

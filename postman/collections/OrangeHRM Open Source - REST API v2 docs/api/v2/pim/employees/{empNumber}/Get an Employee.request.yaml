@@ -1,0 +1,17 @@
+$kind: http-request
+description: This endpoint allows you to retrieve details for a specific employee.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber?model=default"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: model
+    value: default
+    description: Specify whether the result should be default or detailed
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the numerical employee number of the desired employee
+settings: {}
+examples: ./.resources/Get an Employee.resources/examples
+order: 24000

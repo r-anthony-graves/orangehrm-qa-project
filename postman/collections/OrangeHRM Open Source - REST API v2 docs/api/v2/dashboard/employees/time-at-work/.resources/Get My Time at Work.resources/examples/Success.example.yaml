@@ -1,0 +1,91 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/dashboard/employees/time-at-work?currentDate=string&currentTime=string&timezoneOffset=8580.717558147939&empNumber=3265"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    currentDate: string
+    currentTime: string
+    timezoneOffset: "8580.717558147939"
+    empNumber: "3265"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "workDay": {
+              "id": "1",
+              "day": "Mon",
+              "date": "2002-02-06"
+            },
+            "totalTime": {
+              "hours": 4182,
+              "minutes": 6008
+            }
+          },
+          {
+            "workDay": {
+              "id": "1",
+              "day": "Mon",
+              "date": "1960-09-18"
+            },
+            "totalTime": {
+              "hours": 7437,
+              "minutes": 8358
+            }
+          }
+        ],
+        "meta": {
+          "lastAction": {
+            "state": "string",
+            "utcDate": "2007-07-03",
+            "utcTime": true,
+            "userDate": "1982-10-26",
+            "userTime": "string",
+            "timezoneOffset": false
+          },
+          "currentDay": {
+            "currentDay": {
+              "date": "2006-10-14",
+              "label": "string"
+            },
+            "totalTime": {
+              "hours": 7976,
+              "minutes": 4307
+            }
+          },
+          "currentWeek": {
+            "startDate": {
+              "date": "1994-06-19",
+              "label": "string"
+            },
+            "endDate": {
+              "date": "1981-03-06",
+              "label": "string"
+            },
+            "totalTime": {
+              "hours": 2017,
+              "minutes": 1230
+            }
+          },
+          "currentUser": {
+            "empNumber": 1759,
+            "firstName": "string",
+            "lastName": "string",
+            "middleName": "string",
+            "terminationId": 2093
+          }
+        }
+      }
+order: 1000

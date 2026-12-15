@@ -1,0 +1,47 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/ldap-test-connection"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "hostname": "string",
+      "port": 5318,
+      "encryption": "none",
+      "ldapImplementation": "OpenLDAP",
+      "bindAnonymously": true,
+      "bindUserDN": "string",
+      "bindUserPassword": "string",
+      "userLookupSettings": [
+        {
+          "baseDN": "string",
+          "searchScope": "one",
+          "userNameAttribute": "string",
+          "userSearchFilter": "string",
+          "userUniqueIdAttribute": "string",
+          "employeeSelectorMapping": {}
+        },
+        {
+          "baseDN": "string",
+          "searchScope": "one",
+          "userNameAttribute": "string",
+          "userSearchFilter": "string",
+          "userUniqueIdAttribute": "string",
+          "employeeSelectorMapping": {}
+        }
+      ],
+      "dataMapping": {
+        "firstName": "string",
+        "middleName": "string",
+        "lastName": "string",
+        "userStatus": "string",
+        "workEmail": "string",
+        "employeeId": "string"
+      }
+    }
+settings: {}
+examples: ./.resources/Test LDAP Connection.resources/examples
+order: 1000

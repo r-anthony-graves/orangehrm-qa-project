@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/email-configuration"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "mailType": "string",
+      "sentAs": "string",
+      "smtpHost": "string",
+      "smtpPort": 5900,
+      "smtpUsername": "string",
+      "smtpPassword": "string",
+      "smtpAuthType": "string",
+      "smtpSecurityType": "string",
+      "testEmailAddress": "string"
+    }
+settings: {}
+examples: ./.resources/Update Email Configuration.resources/examples
+order: 2000

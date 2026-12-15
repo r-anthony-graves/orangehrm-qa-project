@@ -1,0 +1,79 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/pim/employees?name=string&nameOrId=string&employeeId=8082&jobTitleId=3265&subunitId=3265&empStatusId=3265&includeEmployees=NaN&model=default&sortField=employee.empNumber&sortOrder=DESC&limit=50&offset=0"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: name
+      value: string
+      description: Specify an employee name
+    - key: nameOrId
+      value: string
+      description: Specify an employee name or employee ID
+    - key: employeeId
+      value: "8082"
+      description: Specify an employee ID
+    - key: jobTitleId
+      value: "3265"
+      description: Specify a job title ID
+    - key: subunitId
+      value: "3265"
+      description: Specify a subunit ID
+    - key: empStatusId
+      value: "3265"
+      description: Specify an employee status ID
+    - key: includeEmployees
+      value: NaN
+      description: Specify whether to search current employees, past employees or all employees
+    - key: model
+      value: default
+      description: Specify whether the result should be default or detailed
+    - key: sortField
+      value: employee.empNumber
+      description: Sort the employee list by last name, first name, middle name, employee number, employee ID, job title name, employee status name, subunit name or supervisor's first name
+    - key: sortOrder
+      value: DESC
+      description: Specify whether to sort in ascending or descending order
+    - key: limit
+      value: "50"
+      description: Limit the number of responses from the endpoint
+    - key: offset
+      value: "0"
+      description: Specify the starting point of the collection
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "empNumber": 4145,
+            "lastName": "string",
+            "firstName": "string",
+            "middleName": "string",
+            "employeeId": "string",
+            "terminationId": 6440
+          },
+          {
+            "empNumber": 9623,
+            "lastName": "string",
+            "firstName": "string",
+            "middleName": "string",
+            "employeeId": "string",
+            "terminationId": 4785
+          }
+        ],
+        "meta": {
+          "total": 2381
+        }
+      }
+order: 1000

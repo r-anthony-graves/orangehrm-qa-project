@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/employment-statuses"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "string"
+    }
+settings: {}
+examples: ./.resources/Create an Employment Status.resources/examples
+order: 3000

@@ -1,0 +1,41 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/time/employees/:empNumber/timesheets"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    empNumber: "3265"
+  body:
+    type: json
+    content: |-
+      {
+        "date": "1949-12-10"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 5881,
+          "status": {
+            "id": 323,
+            "name": "string"
+          },
+          "startDate": "1982-07-01",
+          "endDate": "1994-05-06"
+        },
+        "meta": {}
+      }
+order: 1000

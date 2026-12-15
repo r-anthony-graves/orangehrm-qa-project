@@ -1,0 +1,19 @@
+$kind: http-request
+description: This endpoint allows you to get a particular employee's fluency for a particular language.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/languages/:languageId/fluencies/:fluencyId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+  - key: languageId
+    value: "3265"
+    description: Specify the numerical ID of the desired language
+  - key: fluencyId
+    value: "3265"
+    description: Specify the numerical ID of the desired fluency
+settings: {}
+examples: ./.resources/Get an Employee's Language and Fluency.resources/examples
+order: 1000

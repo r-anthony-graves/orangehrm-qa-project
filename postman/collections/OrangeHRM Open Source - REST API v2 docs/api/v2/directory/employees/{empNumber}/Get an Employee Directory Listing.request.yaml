@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/directory/employees/:empNumber?model=default"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  model: default
+pathVariables:
+  empNumber: "3265"
+settings: {}
+examples: ./.resources/Get an Employee Directory Listing.resources/examples
+order: 1000

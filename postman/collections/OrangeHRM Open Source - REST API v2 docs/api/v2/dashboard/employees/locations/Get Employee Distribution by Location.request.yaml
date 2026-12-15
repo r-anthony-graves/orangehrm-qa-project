@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/dashboard/employees/locations"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Get Employee Distribution by Location.resources/examples
+order: 1000

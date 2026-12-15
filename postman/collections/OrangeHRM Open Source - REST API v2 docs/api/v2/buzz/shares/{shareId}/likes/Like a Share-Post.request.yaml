@@ -1,0 +1,11 @@
+$kind: http-request
+name: Like a Share/Post
+url: "{{baseUrl}}/api/v2/buzz/shares/:shareId/likes"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  shareId: "3265"
+settings: {}
+examples: ./.resources/Like a Share-Post.resources/examples
+order: 2000

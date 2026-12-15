@@ -1,0 +1,19 @@
+$kind: http-request
+description: This endpoint allows you to delete PIM custom fields.
+url: "{{baseUrl}}/api/v2/pim/custom-fields"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "ids": [
+        9074,
+        263
+      ]
+    }
+settings: {}
+examples: ./.resources/Delete Custom Fields.resources/examples
+order: 4000

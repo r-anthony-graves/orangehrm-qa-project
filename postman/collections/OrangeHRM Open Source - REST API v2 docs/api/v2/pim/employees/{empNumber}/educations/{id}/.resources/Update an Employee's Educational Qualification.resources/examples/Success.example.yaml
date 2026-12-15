@@ -1,0 +1,52 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/educations/:id"
+  method: PUT
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    empNumber: "3265"
+    id: "3265"
+  body:
+    type: json
+    content: |-
+      {
+        "educationId": 4029,
+        "institute": "string",
+        "major": "string",
+        "year": 4617,
+        "score": "string",
+        "startDate": "2000-06-18",
+        "endDate": "2002-09-12"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 4181,
+          "institute": "string",
+          "major": "string",
+          "year": 8633,
+          "score": "string",
+          "startDate": "1998-12-31",
+          "endDate": "1993-12-10",
+          "education": {
+            "id": 2544,
+            "name": "string"
+          }
+        },
+        "empNumber": 2236
+      }
+order: 1000

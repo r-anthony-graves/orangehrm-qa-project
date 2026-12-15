@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/performance/config/trackers/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "trackerName": "string",
+      "empNumber": 727,
+      "reviewers": [
+        9011,
+        4218
+      ]
+    }
+settings: {}
+examples: ./.resources/Update a Performance Tracker.resources/examples
+order: 2000

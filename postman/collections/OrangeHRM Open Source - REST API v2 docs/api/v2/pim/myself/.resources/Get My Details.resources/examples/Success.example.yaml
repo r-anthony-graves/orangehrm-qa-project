@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/pim/myself?model=default"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: model
+      value: default
+      description: Specify whether the model should be default, my info or detailed.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "empNumber": 9334,
+          "lastName": "string",
+          "firstName": "string",
+          "middleName": "string",
+          "employeeId": "string",
+          "terminationId": 4363
+        }
+      }
+order: 1000

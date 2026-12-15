@@ -1,0 +1,32 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/personal-details"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  empNumber: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "lastName": "string",
+      "firstName": "string",
+      "middleName": "string",
+      "employeeId": "string",
+      "otherId": "string",
+      "drivingLicenseNo": "string",
+      "drivingLicenseExpiredDate": "1959-01-27",
+      "ssnNumber": "string",
+      "sinNumber": "string",
+      "gender": 8151,
+      "maritalStatus": "string",
+      "birthday": "2012-04-05",
+      "nationalityId": 631,
+      "nickname": "string",
+      "smoker": true,
+      "militaryService": "string"
+    }
+settings: {}
+examples: ./.resources/Update an Employee's Personal Details.resources/examples
+order: 2000

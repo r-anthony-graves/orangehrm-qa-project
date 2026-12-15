@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/maintenance/candidates/purge"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "vacancyId": 988
+    }
+settings: {}
+examples: ./.resources/Purge Candidate.resources/examples
+order: 1000

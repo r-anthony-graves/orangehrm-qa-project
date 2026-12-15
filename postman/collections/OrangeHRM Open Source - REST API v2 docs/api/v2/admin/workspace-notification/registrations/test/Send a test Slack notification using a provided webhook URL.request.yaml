@@ -1,0 +1,18 @@
+$kind: http-request
+description: Used by the 'Send test' button on the configuration form when entering a brand-new webhook. Posts a polished test message to the URL and reports success/failure.
+url: "{{baseUrl}}/api/v2/admin/workspace-notification/registrations/test"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "eventType": "LEAVE_TODAY",
+      "webhookUrl": "https://hooks.slack.com/services/T../B../secret",
+      "provider": "slack"
+    }
+settings: {}
+examples: ./.resources/Send a test Slack notification using a provided webhook URL.resources/examples
+order: 1000

@@ -1,0 +1,29 @@
+$kind: http-request
+description: This endpoint allows you to upload an attachment for a particular employee on a particular PIM screen.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/screen/:screen/attachments"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+  - key: screen
+    value: dependents
+    description: Specify the name of the desired PIM screen
+body:
+  type: json
+  content: |-
+    {
+      "description": "string",
+      "attachment": {
+        "name": "string",
+        "type": "string",
+        "base64": "string",
+        "size": 8470
+      }
+    }
+settings: {}
+examples: ./.resources/Add an Attachment to an Employee on a Screen.resources/examples
+order: 3000

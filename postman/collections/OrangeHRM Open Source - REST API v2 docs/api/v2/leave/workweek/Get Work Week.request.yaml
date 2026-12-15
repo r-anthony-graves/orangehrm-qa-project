@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/workweek?model=default"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  model: default
+settings: {}
+examples: ./.resources/Get Work Week.resources/examples
+order: 1000

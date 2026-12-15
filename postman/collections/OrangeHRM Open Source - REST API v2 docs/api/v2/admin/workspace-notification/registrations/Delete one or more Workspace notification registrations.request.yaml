@@ -1,0 +1,19 @@
+$kind: http-request
+description: Bulk delete by ids. Cascades to ohrm_workspace_notification_log entries.
+url: "{{baseUrl}}/api/v2/admin/workspace-notification/registrations"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "ids": [
+        1,
+        3
+      ]
+    }
+settings: {}
+examples: ./.resources/Delete one or more Workspace notification registrations.resources/examples
+order: 5000

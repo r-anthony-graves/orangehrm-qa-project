@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/leave-types/eligible?empNumber=3265&includeAllocated=false"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  empNumber: "3265"
+  includeAllocated: "false"
+settings: {}
+examples: ./.resources/Get My Eligible Leave Types.resources/examples
+order: 1000

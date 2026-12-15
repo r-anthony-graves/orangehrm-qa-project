@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/employees/leave-requests/:leaveRequestId?model=default"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  model: default
+pathVariables:
+  leaveRequestId: "3265"
+settings: {}
+examples: ./.resources/Get a Leave Request.resources/examples
+order: 1000

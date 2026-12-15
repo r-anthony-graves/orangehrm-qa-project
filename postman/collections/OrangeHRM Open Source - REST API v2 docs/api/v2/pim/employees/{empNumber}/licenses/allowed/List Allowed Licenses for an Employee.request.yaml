@@ -1,0 +1,26 @@
+$kind: http-request
+description: This endpoint allows you to get allowed licenses for an employee. It can be used before adding licenses to an employee in order to get a list of the records available for adding.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/licenses/allowed?sortField=l.name&sortOrder=DESC&limit=50&offset=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: sortField
+    value: l.name
+    description: Sort the licenses by their name
+  - key: sortOrder
+    value: DESC
+    description: Specify whether to sort in ascending or descending order
+  - key: limit
+    value: "50"
+    description: Limit the number of responses from the endpoint
+  - key: offset
+    value: "0"
+    description: Specify the starting point of the collection
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+settings: {}
+examples: ./.resources/List Allowed Licenses for an Employee.resources/examples
+order: 1000

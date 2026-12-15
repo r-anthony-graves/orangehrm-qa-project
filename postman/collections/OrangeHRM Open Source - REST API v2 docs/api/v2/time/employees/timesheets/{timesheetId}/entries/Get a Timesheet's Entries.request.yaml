@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/employees/timesheets/:timesheetId/entries"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  timesheetId: "3265"
+settings: {}
+examples: ./.resources/Get a Timesheet's Entries.resources/examples
+order: 1000

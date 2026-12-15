@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/reports/data?name=string&projectId=string&limit=3265&fromDate=2023-10-12&toDate=2023-10-12"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  name: string
+  projectId: string
+  limit: "3265"
+  fromDate: 2023-10-12
+  toDate: 2023-10-12
+settings: {}
+examples: ./.resources/Get Time Report Data.resources/examples
+order: 1000

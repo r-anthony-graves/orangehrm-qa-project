@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/i18n/languages/:languageId/translations/bulk"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  languageId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "data": [
+        {
+          "langStringId": 8633,
+          "translatedValue": "string"
+        },
+        {
+          "langStringId": 382,
+          "translatedValue": "string"
+        }
+      ]
+    }
+settings: {}
+examples: ./.resources/Bulk Update I18N Translations.resources/examples
+order: 1000

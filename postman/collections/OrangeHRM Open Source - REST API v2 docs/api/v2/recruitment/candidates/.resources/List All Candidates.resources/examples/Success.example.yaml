@@ -1,0 +1,74 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/recruitment/candidates?sortField=hiringManager.lastName&candidateId=3265&jobTitleId=3265&vacancyId=3265&hiringManagerId=3265&status=HIRED&fromDate=2023-10-12&toDate=2023-10-12&keywords=string&methodOfApplication=3265&candidateName=string&model=default&sortOrder=DESC&limit=50&offset=0"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: sortField
+      value: hiringManager.lastName
+    - key: candidateId
+      value: "3265"
+    - key: jobTitleId
+      value: "3265"
+    - key: vacancyId
+      value: "3265"
+    - key: hiringManagerId
+      value: "3265"
+    - key: status
+      value: HIRED
+    - key: fromDate
+      value: 2023-10-12
+    - key: toDate
+      value: 2023-10-12
+    - key: keywords
+      value: string
+    - key: methodOfApplication
+      value: "3265"
+    - key: candidateName
+      value: string
+    - key: model
+      value: default
+    - key: sortOrder
+      value: DESC
+      description: Specify whether to sort in ascending or descending order
+    - key: limit
+      value: "50"
+      description: Limit the number of responses from the endpoint
+    - key: offset
+      value: "0"
+      description: Specify the starting point of the collection
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": 4703,
+            "firstName": "string",
+            "middleName": "string",
+            "lastName": "string",
+            "email": "string"
+          },
+          {
+            "id": 7280,
+            "firstName": "string",
+            "middleName": "string",
+            "lastName": "string",
+            "email": "string"
+          }
+        ],
+        "meta": {
+          "total": 4463
+        }
+      }
+order: 1000

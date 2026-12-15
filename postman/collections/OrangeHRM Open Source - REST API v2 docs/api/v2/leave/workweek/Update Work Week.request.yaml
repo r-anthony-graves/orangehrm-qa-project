@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/workweek?model=default"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+queryParams:
+  model: default
+body:
+  type: json
+  content: |-
+    {
+      "monday": 4904,
+      "tuesday": 3862,
+      "wednesday": 8610,
+      "thursday": 3875,
+      "friday": 4098,
+      "saturday": 9837,
+      "sunday": 1180
+    }
+settings: {}
+examples: ./.resources/Update Work Week.resources/examples
+order: 2000

@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/projects/:toProjectId/activities/copy/:fromProjectId"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  toProjectId: "3265"
+  fromProjectId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "activityIds": [
+        2234,
+        7340
+      ]
+    }
+settings: {}
+examples: ./.resources/Copy Activities From One Project.resources/examples
+order: 2000

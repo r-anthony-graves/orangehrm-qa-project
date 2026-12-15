@@ -1,0 +1,32 @@
+$kind: http-request
+description: This endpoint allows you to update an employee's attachment on a particular PIM screen.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/screen/:screen/attachments/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+  - key: screen
+    value: dependents
+    description: Specify the name of the desired PIM screen
+  - key: id
+    value: "3265"
+    description: Specify the numerical ID of the attachment
+body:
+  type: json
+  content: |-
+    {
+      "description": "string",
+      "attachment": {
+        "name": "string",
+        "type": "string",
+        "base64": "string",
+        "size": 8470
+      }
+    }
+settings: {}
+examples: ./.resources/Update an Employee's Attachment on a Screen.resources/examples
+order: 2000

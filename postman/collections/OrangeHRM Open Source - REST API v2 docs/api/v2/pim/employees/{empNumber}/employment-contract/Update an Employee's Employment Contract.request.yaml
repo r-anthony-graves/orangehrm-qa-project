@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/employment-contract"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  empNumber: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "startDate": "2019-10-07",
+      "endDate": "1990-06-21",
+      "currentContractAttachment": "replaceCurrent",
+      "contractAttachment": {
+        "name": "string",
+        "type": "string",
+        "base64": "string",
+        "size": 3672
+      }
+    }
+settings: {}
+examples: ./.resources/Update an Employee's Employment Contract.resources/examples
+order: 2000

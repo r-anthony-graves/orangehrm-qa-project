@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/optional-field"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Get Optional Field Configuration.resources/examples
+order: 1000

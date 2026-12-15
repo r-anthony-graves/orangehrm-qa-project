@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/claim/requests/:requestId/expenses/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  requestId: "3265"
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "expenseTypeId": 3550,
+      "date": "2008-06-08",
+      "amount": 6589142144.575737,
+      "note": "string"
+    }
+settings: {}
+examples: ./.resources/Update an Expense from a Claim.resources/examples
+order: 2000

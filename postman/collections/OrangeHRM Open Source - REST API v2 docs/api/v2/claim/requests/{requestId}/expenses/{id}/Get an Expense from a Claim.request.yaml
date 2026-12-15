@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/claim/requests/:requestId/expenses/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  requestId: "3265"
+  id: "3265"
+settings: {}
+examples: ./.resources/Get an Expense from a Claim.resources/examples
+order: 1000

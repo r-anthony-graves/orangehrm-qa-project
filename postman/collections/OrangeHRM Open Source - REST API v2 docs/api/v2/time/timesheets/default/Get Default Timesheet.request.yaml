@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/timesheets/default?date=2023-10-12&empNumber=3265"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  date: 2023-10-12
+  empNumber: "3265"
+settings: {}
+examples: ./.resources/Get Default Timesheet.resources/examples
+order: 1000

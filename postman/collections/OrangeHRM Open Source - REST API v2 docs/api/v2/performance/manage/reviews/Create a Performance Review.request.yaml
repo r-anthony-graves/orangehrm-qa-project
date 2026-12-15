@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/performance/manage/reviews"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "empNumber": 9505,
+      "reviewerEmpNumber": 9617,
+      "startDate": 9156.135193694052,
+      "endDate": 8200.9963513175,
+      "dueDate": 4857.633807488698,
+      "activate": true
+    }
+settings: {}
+examples: ./.resources/Create a Performance Review.resources/examples
+order: 3000

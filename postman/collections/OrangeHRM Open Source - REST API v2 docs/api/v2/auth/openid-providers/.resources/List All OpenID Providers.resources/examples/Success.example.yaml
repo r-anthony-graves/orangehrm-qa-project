@@ -1,0 +1,60 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/auth/openid-providers?sortField=provider.status&status=true&name=string&sortOrder=DESC&limit=50&offset=0"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: sortField
+      value: provider.status
+    - key: status
+      value: "true"
+    - key: name
+      value: string
+    - key: sortOrder
+      value: DESC
+      description: Specify whether to sort in ascending or descending order
+    - key: limit
+      value: "50"
+      description: Limit the number of responses from the endpoint
+    - key: offset
+      value: "0"
+      description: Specify the starting point of the collection
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": 8253,
+            "providerName": "string",
+            "providerUrl": "string",
+            "status": false,
+            "clientId": "string",
+            "requireVerifiedEmail": true,
+            "requireMatchingSubject": true
+          },
+          {
+            "id": 1901,
+            "providerName": "string",
+            "providerUrl": "string",
+            "status": false,
+            "clientId": "string",
+            "requireVerifiedEmail": false,
+            "requireMatchingSubject": true
+          }
+        ],
+        "meta": {
+          "total": 7565
+        }
+      }
+order: 1000

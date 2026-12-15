@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/projects/:id?model=default"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  model: default
+pathVariables:
+  id: "3265"
+settings: {}
+examples: ./.resources/Get a Project.resources/examples
+order: 1000

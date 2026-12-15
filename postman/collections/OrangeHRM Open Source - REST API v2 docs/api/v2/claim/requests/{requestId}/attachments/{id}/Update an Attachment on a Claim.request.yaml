@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/claim/requests/:requestId/attachments/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  requestId: "3265"
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "description": "string",
+      "attachment": {
+        "name": "string",
+        "type": "string",
+        "base64": "string",
+        "size": 2537
+      }
+    }
+settings: {}
+examples: ./.resources/Update an Attachment on a Claim.resources/examples
+order: 2000

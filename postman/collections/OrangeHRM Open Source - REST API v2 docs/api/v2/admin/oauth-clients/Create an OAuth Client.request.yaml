@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/oauth-clients"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "redirectUri": "string",
+      "enabled": true
+    }
+settings: {}
+examples: ./.resources/Create an OAuth Client.resources/examples
+order: 2000

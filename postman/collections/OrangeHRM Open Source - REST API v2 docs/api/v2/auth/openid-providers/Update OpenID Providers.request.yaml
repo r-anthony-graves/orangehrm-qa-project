@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/auth/openid-providers"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "ids": [
+        9074,
+        263
+      ]
+    }
+settings: {}
+examples: ./.resources/Update OpenID Providers.resources/examples
+order: 4000

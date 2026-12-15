@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/core/validation/unique?value=string&entityName=Nationality&attributeName=userName&entityId=3265&matchByField=emailNotification&matchByValue=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  value: string
+  entityName: Nationality
+  attributeName: userName
+  entityId: "3265"
+  matchByField: emailNotification
+  matchByValue: string
+settings: {}
+examples: ./.resources/Validate Uniqueness.resources/examples
+order: 1000

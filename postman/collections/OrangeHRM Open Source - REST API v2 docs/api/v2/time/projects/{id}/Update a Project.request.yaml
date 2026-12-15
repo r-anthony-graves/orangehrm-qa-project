@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/projects/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "customerId": 8986,
+      "name": "string",
+      "description": "string",
+      "projectAdminsEmpNumbers": [
+        5725,
+        9637
+      ]
+    }
+settings: {}
+examples: ./.resources/Update a Project.resources/examples
+order: 2000

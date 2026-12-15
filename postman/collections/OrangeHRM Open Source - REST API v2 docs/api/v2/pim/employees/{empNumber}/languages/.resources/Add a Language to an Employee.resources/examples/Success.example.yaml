@@ -1,0 +1,52 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/languages"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    - key: empNumber
+      value: "3265"
+      description: Specify the employee number of the desired employee
+  body:
+    type: json
+    content: |-
+      {
+        "languageId": 2813,
+        "fluencyId": null,
+        "competencyId": null,
+        "comment": "string"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "language": {
+            "id": 1037,
+            "name": "string"
+          },
+          "fluency": {
+            "id": 1498,
+            "name": "string"
+          },
+          "competency": {
+            "id": 1661,
+            "name": "string"
+          },
+          "comment": "string"
+        },
+        "empNumber": 6367
+      }
+order: 1000

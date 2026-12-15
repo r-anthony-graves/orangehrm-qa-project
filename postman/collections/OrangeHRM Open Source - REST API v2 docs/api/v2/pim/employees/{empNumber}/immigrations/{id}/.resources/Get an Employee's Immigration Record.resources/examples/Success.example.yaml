@@ -1,0 +1,41 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/immigrations/:id"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    empNumber: "3265"
+    id: "3265"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 8581,
+          "number": "string",
+          "issuedDate": "1948-02-24",
+          "expiryDate": "2000-03-12",
+          "type": "string",
+          "status": "string",
+          "reviewDate": "1995-12-18",
+          "country": {
+            "code": "string",
+            "name": "string"
+          },
+          "comment": "string"
+        },
+        "meta": {
+          "empNumber": 4508
+        }
+      }
+order: 1000

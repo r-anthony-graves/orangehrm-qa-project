@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/validation/customer-name?customerId=3265&customerName=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  customerId: "3265"
+  customerName: string
+settings: {}
+examples: ./.resources/Validate Customer Name Uniqueness.resources/examples
+order: 1000

@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/buzz/shares"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "shareId": 5839,
+      "text": "string"
+    }
+settings: {}
+examples: ./.resources/Share a Post.resources/examples
+order: 3000

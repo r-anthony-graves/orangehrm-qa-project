@@ -1,0 +1,58 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/recruitment/candidates/:candidateId/interviews/:interviewId/fail"
+  method: PUT
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    candidateId: "3265"
+    interviewId: "3265"
+  body:
+    type: json
+    content: |-
+      {
+        "note": "string"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 9289,
+          "candidate": {
+            "id": 6142,
+            "firstName": "string",
+            "middleName": "string",
+            "lastName": "string"
+          },
+          "vacancy": {
+            "id": 1136,
+            "name": "string",
+            "hiringManager": {
+              "empNumber": "string",
+              "firstName": "string",
+              "middleName": "string",
+              "lastName": "string",
+              "terminationId": 1558
+            }
+          },
+          "note": "string",
+          "action": {
+            "id": 9691,
+            "label": "string"
+          }
+        },
+        "meta": {}
+      }
+order: 1000

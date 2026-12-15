@@ -1,0 +1,26 @@
+$kind: http-request
+description: This endpoint allows you to update an employee's license.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/licenses/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+  - key: id
+    value: "3265"
+    description: Specify the numerical ID of the employee license
+body:
+  type: json
+  content: |-
+    {
+      "licenseNo": "string",
+      "licenseId": 781,
+      "issuedDate": "2009-01-16",
+      "expiryDate": "2002-07-27"
+    }
+settings: {}
+examples: ./.resources/Update an Employee's License.resources/examples
+order: 2000

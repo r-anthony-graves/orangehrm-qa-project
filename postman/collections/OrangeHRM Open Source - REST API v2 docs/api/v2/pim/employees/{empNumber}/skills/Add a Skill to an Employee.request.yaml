@@ -1,0 +1,22 @@
+$kind: http-request
+description: This endpoint allows you to create a skill for a particular employee.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/skills"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee.
+body:
+  type: json
+  content: |-
+    {
+      "skillId": 9978,
+      "yearsOfExperience": 3791,
+      "comments": "string"
+    }
+settings: {}
+examples: ./.resources/Add a Skill to an Employee.resources/examples
+order: 4000

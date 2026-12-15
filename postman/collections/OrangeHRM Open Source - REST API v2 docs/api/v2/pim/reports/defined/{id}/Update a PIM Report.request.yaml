@@ -1,0 +1,34 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/reports/defined/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "include": "onlyCurrent",
+      "criteria": {
+        "": {
+          "x": "string",
+          "y": "string",
+          "operator": "string"
+        }
+      },
+      "fieldGroup": {
+        "": {
+          "fields": [
+            786,
+            8215
+          ],
+          "includeHeader": true
+        }
+      }
+    }
+settings: {}
+examples: ./.resources/Update a PIM Report.resources/examples
+order: 1000

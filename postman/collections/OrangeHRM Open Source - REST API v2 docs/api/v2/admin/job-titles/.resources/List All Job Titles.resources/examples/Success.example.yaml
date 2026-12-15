@@ -1,0 +1,64 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/admin/job-titles?activeOnly=true&sortField=jt.jobTitleName&sortOrder=DESC&limit=50&offset=0"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: activeOnly
+      value: "true"
+    - key: sortField
+      value: jt.jobTitleName
+    - key: sortOrder
+      value: DESC
+      description: Specify whether to sort in ascending or descending order
+    - key: limit
+      value: "50"
+      description: Limit the number of responses from the endpoint
+    - key: offset
+      value: "0"
+      description: Specify the starting point of the collection
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": 9192,
+            "title": "string",
+            "description": "string",
+            "note": "string",
+            "jobSpecification": {
+              "id": 9813,
+              "filename": "string",
+              "fileType": "string",
+              "fileSize": 172
+            }
+          },
+          {
+            "id": 6918,
+            "title": "string",
+            "description": "string",
+            "note": "string",
+            "jobSpecification": {
+              "id": 4921,
+              "filename": "string",
+              "fileType": "string",
+              "fileSize": 1260
+            }
+          }
+        ],
+        "meta": {
+          "total": 8910
+        }
+      }
+order: 1000

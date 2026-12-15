@@ -1,0 +1,9 @@
+$kind: http-request
+description: Returns the global enable flag and the supported event-type identifiers. Admin role only.
+url: "{{baseUrl}}/api/v2/admin/workspace-notification/config"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Get Workspace notification config.resources/examples
+order: 1000

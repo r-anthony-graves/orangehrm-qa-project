@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/attendance/timezones?timezoneName=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: timezoneName
+    value: string
+    description: Get single timezone details by sending timezoneName
+settings: {}
+examples: ./.resources/List Timezones.resources/examples
+order: 1000

@@ -1,0 +1,37 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/performance/employees/trackers/:id"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    id: "3265"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 4431,
+          "trackerName": "string",
+          "addedDate": 3546.1813788114773,
+          "modifiedDate": 9818.921573980917,
+          "status": 2454,
+          "employee": {
+            "empNumber": 4951,
+            "lastName": "string",
+            "firstName": "string",
+            "terminationId": 2677
+          }
+        },
+        "meta": {}
+      }
+order: 1000

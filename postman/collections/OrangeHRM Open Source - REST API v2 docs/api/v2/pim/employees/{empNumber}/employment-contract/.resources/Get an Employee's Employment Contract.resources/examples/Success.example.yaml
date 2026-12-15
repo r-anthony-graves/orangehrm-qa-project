@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/employment-contract"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    empNumber: "3265"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "startDate": "1961-05-12",
+          "endDate": "1984-02-18",
+          "contractAttachment": {
+            "id": 3274,
+            "filename": "string",
+            "size": 8828,
+            "fileType": "string",
+            "attachedBy": "string",
+            "attachedByName": "string",
+            "attachedTime": "12:01:10.442Z",
+            "attachedDate": "2011-04-19"
+          }
+        },
+        "meta": {
+          "empNumber": 1758
+        }
+      }
+order: 1000

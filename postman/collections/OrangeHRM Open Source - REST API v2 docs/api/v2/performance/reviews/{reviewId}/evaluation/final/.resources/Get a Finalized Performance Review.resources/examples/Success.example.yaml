@@ -1,0 +1,46 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/performance/reviews/:reviewId/evaluation/final"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    reviewId: "3265"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 7089,
+          "jobTitle": {
+            "id": 3279,
+            "name": "string",
+            "deleted": true
+          },
+          "subunit": {
+            "id": 3364,
+            "name": "string"
+          },
+          "reviewPeriodStart": 7527.088973308613,
+          "reviewPeriodEnd": 3486.1775640083315,
+          "dueDate": 4587.230415654491,
+          "overallStatus": {
+            "statusId": 5841,
+            "statusName": "string"
+          },
+          "finalRating": 2902.4079109700606,
+          "finalComment": "string",
+          "completedDate": 9348.394879460373
+        },
+        "meta": {}
+      }
+order: 1000

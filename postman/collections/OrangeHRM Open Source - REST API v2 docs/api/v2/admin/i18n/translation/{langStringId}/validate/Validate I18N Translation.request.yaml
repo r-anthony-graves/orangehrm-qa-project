@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/i18n/translation/:langStringId/validate?translation=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  translation: string
+pathVariables:
+  langStringId: "3265"
+settings: {}
+examples: ./.resources/Validate I18N Translation.resources/examples
+order: 1000

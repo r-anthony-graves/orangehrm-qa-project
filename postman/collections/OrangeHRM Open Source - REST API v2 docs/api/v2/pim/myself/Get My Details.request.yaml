@@ -1,0 +1,13 @@
+$kind: http-request
+description: This endpoint allows you to get employee details for the currently logged in employee. In other words, get the details of the employee making this request.
+url: "{{baseUrl}}/api/v2/pim/myself?model=default"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: model
+    value: default
+    description: Specify whether the model should be default, my info or detailed.
+settings: {}
+examples: ./.resources/Get My Details.resources/examples
+order: 1000

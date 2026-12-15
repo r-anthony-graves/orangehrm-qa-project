@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/recruitment/candidates/status"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/List All Statuses.resources/examples
+order: 1000

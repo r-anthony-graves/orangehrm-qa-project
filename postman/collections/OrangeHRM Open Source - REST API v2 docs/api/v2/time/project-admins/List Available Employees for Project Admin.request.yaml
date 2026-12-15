@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/project-admins?includeEmployees=NaN&name=string&nameOrId=string&sortField=employee.empNumber&sortOrder=DESC&limit=50&offset=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: includeEmployees
+    value: NaN
+  - key: name
+    value: string
+  - key: nameOrId
+    value: string
+  - key: sortField
+    value: employee.empNumber
+  - key: sortOrder
+    value: DESC
+    description: Specify whether to sort in ascending or descending order
+  - key: limit
+    value: "50"
+    description: Limit the number of responses from the endpoint
+  - key: offset
+    value: "0"
+    description: Specify the starting point of the collection
+settings: {}
+examples: ./.resources/List Available Employees for Project Admin.resources/examples
+order: 1000

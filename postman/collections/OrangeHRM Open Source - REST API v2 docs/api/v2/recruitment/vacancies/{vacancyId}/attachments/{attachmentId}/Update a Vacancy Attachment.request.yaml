@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/recruitment/vacancies/:vacancyId/attachments/:attachmentId"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  vacancyId: "3265"
+  attachmentId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "currentAttachment": "string",
+      "attachment": {
+        "name": "string",
+        "type": "string",
+        "base64": "string",
+        "size": 2472
+      },
+      "vacancyId": 9696,
+      "comment": "string",
+      "attachmentType": 2443
+    }
+settings: {}
+examples: ./.resources/Update a Vacancy Attachment.resources/examples
+order: 1000

@@ -1,0 +1,23 @@
+$kind: http-request
+description: This endpoint allows you to add a dependent to an employee.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/dependents"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "relationshipType": "child",
+      "relationship": "string",
+      "dateOfBirth": "1975-06-15"
+    }
+settings: {}
+examples: ./.resources/Add a Dependent to an Employee.resources/examples
+order: 3000

@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/admin/i18n/translation/:langStringId/validate?translation=string"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    translation: string
+  pathVariables:
+    langStringId: "3265"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "valid": false,
+          "code": "select_placeholder_mismatch",
+          "message": "string"
+        }
+      }
+order: 1000

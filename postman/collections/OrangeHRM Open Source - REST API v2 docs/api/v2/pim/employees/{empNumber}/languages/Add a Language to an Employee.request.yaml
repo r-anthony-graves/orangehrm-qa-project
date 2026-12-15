@@ -1,0 +1,23 @@
+$kind: http-request
+description: This endpoint allows you to add a language and fluency to an employee.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/languages"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+body:
+  type: json
+  content: |-
+    {
+      "languageId": 2813,
+      "fluencyId": null,
+      "competencyId": null,
+      "comment": "string"
+    }
+settings: {}
+examples: ./.resources/Add a Language to an Employee.resources/examples
+order: 4000

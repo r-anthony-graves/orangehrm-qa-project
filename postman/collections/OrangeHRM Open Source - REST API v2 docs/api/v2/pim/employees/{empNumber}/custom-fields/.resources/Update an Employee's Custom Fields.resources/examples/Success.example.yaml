@@ -1,0 +1,57 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/custom-fields"
+  method: PUT
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    - key: empNumber
+      value: "3265"
+      description: Specify the employee number of the desired employee
+  body:
+    type: json
+    content: |-
+      {
+        "custom1": "Field1",
+        "custom2": "Field2"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "key_0": 2034,
+          "key_1": true
+        },
+        "meta": {
+          "empNumber": 9199,
+          "fields": [
+            {
+              "id": 7290,
+              "fieldName": "string",
+              "fieldType": "string",
+              "extraData": "string",
+              "screen": "string"
+            },
+            {
+              "id": 9123,
+              "fieldName": "string",
+              "fieldType": "string",
+              "extraData": "string",
+              "screen": "string"
+            }
+          ]
+        }
+      }
+order: 1000

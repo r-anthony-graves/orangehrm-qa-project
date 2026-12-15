@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/pim/employees"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  body:
+    type: json
+    content: |-
+      {
+        "firstName": "string",
+        "lastName": "string",
+        "middleName": "string",
+        "employeeId": "string",
+        "empPicture": {
+          "name": "string",
+          "type": "string",
+          "base64": "string",
+          "size": 8893
+        }
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "status": "400",
+          "message": "Logged in User Not Allowed to Create an Employee"
+        }
+      }
+order: 2000

@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/claim/requests/:requestId/expenses"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  requestId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "expenseTypeId": 8912,
+      "amount": 8104857339.441073,
+      "requestId": 4721,
+      "date": "1987-08-04",
+      "note": "string"
+    }
+settings: {}
+examples: ./.resources/Add an Expense to a Claim.resources/examples
+order: 3000

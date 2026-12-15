@@ -1,0 +1,73 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/recruitment/candidate/:candidateId/interview/:interviewId"
+  method: PUT
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    candidateId: "3265"
+    interviewId: "3265"
+  body:
+    type: json
+    content: |-
+      {
+        "interviewName": "string",
+        "interviewDate": "1951-12-26",
+        "interviewerEmpNumbers": [
+          9854,
+          4293
+        ],
+        "interviewTime": "20:00:54.280Z",
+        "note": "string"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 5749,
+          "name": "string",
+          "candidate": {
+            "id": 1168,
+            "firstName": "string",
+            "middleName": "string",
+            "lastName": "string"
+          },
+          "vacancy": {
+            "id": 9002,
+            "name": "string"
+          },
+          "interviewers": [
+            {
+              "empNumber": 6510,
+              "lastName": "string",
+              "firstName": "string",
+              "middleName": "string",
+              "terminationId": 4922
+            },
+            {
+              "empNumber": 6011,
+              "lastName": "string",
+              "firstName": "string",
+              "middleName": "string",
+              "terminationId": 449
+            }
+          ],
+          "interviewDate": "2016-10-06",
+          "interviewTime": "20:23:24.081Z",
+          "note": "string"
+        },
+        "meta": {}
+      }
+order: 1000

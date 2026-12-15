@@ -1,0 +1,29 @@
+$kind: http-request
+name: Update a Workspace notification registration (partial update supported)
+description: "All body fields are optional. A PUT containing only `{\"active\": true}` toggles the row's active flag without touching anything else. Omitting `webhookUrl` keeps the stored encrypted value."
+url: "{{baseUrl}}/api/v2/admin/workspace-notification/registrations/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "eventType": "BIRTHDAY",
+      "provider": "slack",
+      "webhookUrl": "string",
+      "channelLabel": "string",
+      "subunitIds": [
+        9127,
+        2349
+      ],
+      "timezone": "string",
+      "dailySendTime": "09:00",
+      "active": false
+    }
+settings: {}
+examples: ./.resources/Update a Workspace notification registration (partial update sup.resources/examples
+order: 3000

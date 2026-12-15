@@ -1,0 +1,46 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/subordinates"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    empNumber: "3265"
+  body:
+    type: json
+    content: |-
+      {
+        "empNumber": 5538,
+        "reportingMethodId": 7235
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "subordinate": {
+            "empNumber": 3005,
+            "firstName": "string",
+            "lastName": "string",
+            "middleName": "string",
+            "terminationId": 3882
+          },
+          "reportingMethod": {
+            "id": 5838,
+            "name": "string"
+          }
+        },
+        "meta": {}
+      }
+order: 1000

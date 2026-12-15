@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/locations"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "countryCode": "string",
+      "province": "string",
+      "city": "string",
+      "address": "string",
+      "zipCode": "string",
+      "phone": "string",
+      "fax": "string",
+      "note": "string"
+    }
+settings: {}
+examples: ./.resources/Create a Location.resources/examples
+order: 3000

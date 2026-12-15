@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/i18n/languages/:languageId/import"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  languageId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "attachment": {
+        "name": "string",
+        "type": "string",
+        "base64": "string",
+        "size": 3524
+      }
+    }
+settings: {}
+examples: ./.resources/Import I18N language.resources/examples
+order: 1000

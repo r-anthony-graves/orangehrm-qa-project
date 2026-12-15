@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/attendance/records/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "3265"
+    description: Attendance Record Id
+settings: {}
+examples: ./.resources/List an Attendance Record.resources/examples
+order: 1000

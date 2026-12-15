@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/claim/employees/:empNumber/requests/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+  - key: id
+    value: "3265"
+    description: Claim Request Id
+settings: {}
+examples: ./.resources/Get an Employee's Claim Request.resources/examples
+order: 1000

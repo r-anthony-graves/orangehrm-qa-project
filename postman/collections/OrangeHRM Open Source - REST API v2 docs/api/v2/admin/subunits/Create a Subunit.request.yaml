@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/subunits"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "parentId": 2474,
+      "description": "string",
+      "unitId": "string"
+    }
+settings: {}
+examples: ./.resources/Create a Subunit.resources/examples
+order: 3000

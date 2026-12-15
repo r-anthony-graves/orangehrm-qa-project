@@ -1,0 +1,26 @@
+$kind: http-request
+description: This endpoint allows you to update an employee's tax exemption details.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/tax-exemption"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the numerical employee number of the desired employee
+body:
+  type: json
+  content: |-
+    {
+      "federalStatus": "string",
+      "federalExemptions": 5975,
+      "taxStateCode": "string",
+      "stateStatus": "string",
+      "stateExemptions": 281,
+      "unemploymentStateCode": "string",
+      "workStateCode": "string"
+    }
+settings: {}
+examples: ./.resources/Update an Employee's US Tax Exemption Details.resources/examples
+order: 2000

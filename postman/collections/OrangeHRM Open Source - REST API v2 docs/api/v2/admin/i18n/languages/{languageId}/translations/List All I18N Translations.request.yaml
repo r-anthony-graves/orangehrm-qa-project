@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/i18n/languages/:languageId/translations?sourceText=string&translatedText=string&groupId=3365&onlyTranslated=true&sortField=langString.value&sortOrder=DESC&limit=50&offset=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: sourceText
+    value: string
+  - key: translatedText
+    value: string
+  - key: groupId
+    value: "3365"
+  - key: onlyTranslated
+    value: "true"
+  - key: sortField
+    value: langString.value
+  - key: sortOrder
+    value: DESC
+    description: Specify whether to sort in ascending or descending order
+  - key: limit
+    value: "50"
+    description: Limit the number of responses from the endpoint
+  - key: offset
+    value: "0"
+    description: Specify the starting point of the collection
+pathVariables:
+  languageId: "5085"
+settings: {}
+examples: ./.resources/List All I18N Translations.resources/examples
+order: 3000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/employees/:empNumber/leave-entitlements?leaveTypeId=3265&fromDate=8580.717558147939&toDate=8580.717558147939&entitlement=3265"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  leaveTypeId: "3265"
+  fromDate: "8580.717558147939"
+  toDate: "8580.717558147939"
+  entitlement: "3265"
+pathVariables:
+  empNumber: "3265"
+settings: {}
+examples: ./.resources/Get an Employee's Leave Entitlement.resources/examples
+order: 1000

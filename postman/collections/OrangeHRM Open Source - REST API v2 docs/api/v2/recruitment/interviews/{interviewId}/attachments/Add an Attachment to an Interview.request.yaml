@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/recruitment/interviews/:interviewId/attachments"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  interviewId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "attachment": {
+        "name": "string",
+        "type": "string",
+        "base64": "string",
+        "size": 3807
+      },
+      "comment": "string"
+    }
+settings: {}
+examples: ./.resources/Add an Attachment to an Interview.resources/examples
+order: 3000

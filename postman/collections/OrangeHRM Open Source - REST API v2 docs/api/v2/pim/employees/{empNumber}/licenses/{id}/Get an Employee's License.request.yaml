@@ -1,0 +1,16 @@
+$kind: http-request
+description: This endpoint allows you to get one of an employee's licenses.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/licenses/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+  - key: id
+    value: "3265"
+    description: Specify the numerical ID of the desired license
+settings: {}
+examples: ./.resources/Get an Employee's License.resources/examples
+order: 1000

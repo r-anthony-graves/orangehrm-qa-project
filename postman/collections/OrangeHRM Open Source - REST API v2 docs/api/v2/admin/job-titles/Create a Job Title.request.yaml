@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/job-titles"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "string",
+      "description": null,
+      "note": null,
+      "specification": {
+        "name": "string",
+        "type": "string",
+        "base64": "string",
+        "size": 3517
+      }
+    }
+settings: {}
+examples: ./.resources/Create a Job Title.resources/examples
+order: 3000

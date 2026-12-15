@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/skills"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: "null"
+settings: {}
+examples: ./.resources/Create a Skill.resources/examples
+order: 3000

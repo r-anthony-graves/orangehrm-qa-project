@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/leave-entitlements/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "entitlement": 9796,
+      "fromDate": 1141.272430402681,
+      "toDate": 4546.589470948988
+    }
+settings: {}
+examples: ./.resources/Update a Leave Entitlement.resources/examples
+order: 3000

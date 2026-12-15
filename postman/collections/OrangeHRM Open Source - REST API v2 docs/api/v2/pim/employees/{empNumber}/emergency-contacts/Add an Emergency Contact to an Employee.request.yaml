@@ -1,0 +1,24 @@
+$kind: http-request
+description: The endpoint allows you to add an emergency contact for a particular employee.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/emergency-contacts"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: The numerical employee number of the desired employee
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "relationship": "string",
+      "homePhone": "string",
+      "officePhone": "string",
+      "mobilePhone": "string"
+    }
+settings: {}
+examples: ./.resources/Add an Emergency Contact to an Employee.resources/examples
+order: 3000

@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/time/validation/:timesheetId/project-activity?projectId=3265&activityId=3265"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    projectId: "3265"
+    activityId: "3265"
+  pathVariables:
+    timesheetId: "3265"
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "status": "404",
+          "message": "Record Not Found"
+        }
+      }
+order: 2000

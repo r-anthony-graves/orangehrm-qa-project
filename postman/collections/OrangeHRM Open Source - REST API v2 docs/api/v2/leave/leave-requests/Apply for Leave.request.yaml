@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/leave-requests?model=detailed"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+queryParams:
+  model: detailed
+body:
+  type: json
+  content: |-
+    {
+      "duration": {
+        "type": "specify_time",
+        "fromTime": 2115.310780818336,
+        "toTime": 1653.0718533027855
+      },
+      "fromDate": "string",
+      "toDate": "string",
+      "leaveTypeId": 1692,
+      "comment": "string",
+      "endDuration": {
+        "type": "half_day_afternoon",
+        "fromTime": 2019.3554351131004,
+        "toTime": 7763.261917219026
+      },
+      "partialOption": "start"
+    }
+settings: {}
+examples: ./.resources/Apply for Leave.resources/examples
+order: 3000

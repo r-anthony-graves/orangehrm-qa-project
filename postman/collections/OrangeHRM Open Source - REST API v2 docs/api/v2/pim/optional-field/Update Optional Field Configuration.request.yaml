@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/optional-field"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "pimShowDeprecatedFields": true,
+      "showSSN": true,
+      "showSIN": false,
+      "showTaxExemptions": true
+    }
+settings: {}
+examples: ./.resources/Update Optional Field Configuration.resources/examples
+order: 2000

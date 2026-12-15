@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/customers/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "description": "string"
+    }
+settings: {}
+examples: ./.resources/Update a Customer.resources/examples
+order: 2000

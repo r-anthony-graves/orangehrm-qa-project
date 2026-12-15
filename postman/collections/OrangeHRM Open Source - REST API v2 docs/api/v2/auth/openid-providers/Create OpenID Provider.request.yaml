@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/auth/openid-providers"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "url": "string",
+      "clientId": "string",
+      "clientSecret": "string",
+      "status": false,
+      "requireVerifiedEmail": false,
+      "requireMatchingSubject": true
+    }
+settings: {}
+examples: ./.resources/Create OpenID Provider.resources/examples
+order: 3000

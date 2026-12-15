@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/auth/openid-providers?sortField=provider.status&status=true&name=string&sortOrder=DESC&limit=50&offset=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: sortField
+    value: provider.status
+  - key: status
+    value: "true"
+  - key: name
+    value: string
+  - key: sortOrder
+    value: DESC
+    description: Specify whether to sort in ascending or descending order
+  - key: limit
+    value: "50"
+    description: Limit the number of responses from the endpoint
+  - key: offset
+    value: "0"
+    description: Specify the starting point of the collection
+settings: {}
+examples: ./.resources/List All OpenID Providers.resources/examples
+order: 2000

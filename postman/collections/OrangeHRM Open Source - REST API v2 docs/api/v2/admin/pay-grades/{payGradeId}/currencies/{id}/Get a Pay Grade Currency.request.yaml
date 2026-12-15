@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/pay-grades/:payGradeId/currencies/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  payGradeId: "3265"
+  id: "3265"
+settings: {}
+examples: ./.resources/Get a Pay Grade Currency.resources/examples
+order: 1000

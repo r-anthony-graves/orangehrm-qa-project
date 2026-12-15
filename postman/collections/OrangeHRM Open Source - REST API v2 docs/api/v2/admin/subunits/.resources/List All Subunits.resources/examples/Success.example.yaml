@@ -1,0 +1,47 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/admin/subunits?depth=string&mode=list"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    depth: string
+    mode: list
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": 4654,
+            "name": "string",
+            "unitId": "string",
+            "description": "string",
+            "level": 741,
+            "left": 4316,
+            "right": 6979
+          },
+          {
+            "id": 7216,
+            "name": "string",
+            "unitId": "string",
+            "description": "string",
+            "level": 5865,
+            "left": 8773,
+            "right": 5132
+          }
+        ],
+        "meta": {
+          "total": 4862
+        }
+      }
+order: 1000

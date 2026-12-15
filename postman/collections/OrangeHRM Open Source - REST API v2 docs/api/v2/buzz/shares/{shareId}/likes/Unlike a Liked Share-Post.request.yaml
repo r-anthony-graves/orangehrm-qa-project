@@ -1,0 +1,11 @@
+$kind: http-request
+name: Unlike a Liked Share/Post
+url: "{{baseUrl}}/api/v2/buzz/shares/:shareId/likes"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  shareId: "3265"
+settings: {}
+examples: ./.resources/Unlike a Liked Share-Post.resources/examples
+order: 3000

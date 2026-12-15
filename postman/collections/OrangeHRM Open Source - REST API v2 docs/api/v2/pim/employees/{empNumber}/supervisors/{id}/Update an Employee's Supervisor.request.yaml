@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/supervisors/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  empNumber: "3265"
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "reportingMethodId": 6120
+    }
+settings: {}
+examples: ./.resources/Update an Employee's Supervisor.resources/examples
+order: 2000

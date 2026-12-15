@@ -1,0 +1,26 @@
+$kind: http-request
+description: This endpoint allows you to delete an employee's attachment on a particular PIM screen.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/screen/:screen/attachments"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+  - key: screen
+    value: dependents
+    description: Specify the name of the desired PIM screen
+body:
+  type: json
+  content: |-
+    {
+      "ids": [
+        9074,
+        263
+      ]
+    }
+settings: {}
+examples: ./.resources/Delete an Employee's Attachments on a Screen.resources/examples
+order: 4000

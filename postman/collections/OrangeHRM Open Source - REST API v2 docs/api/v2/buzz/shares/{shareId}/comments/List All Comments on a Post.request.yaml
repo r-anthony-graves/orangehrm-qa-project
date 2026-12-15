@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/buzz/shares/:shareId/comments?model=default&sortField=comment.createdAtUtc&sortOrder=DESC&limit=50&offset=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: model
+    value: default
+  - key: sortField
+    value: comment.createdAtUtc
+  - key: sortOrder
+    value: DESC
+    description: Specify whether to sort in ascending or descending order
+  - key: limit
+    value: "50"
+    description: Limit the number of responses from the endpoint
+  - key: offset
+    value: "0"
+    description: Specify the starting point of the collection
+pathVariables:
+  shareId: "3265"
+settings: {}
+examples: ./.resources/List All Comments on a Post.resources/examples
+order: 2000

@@ -1,0 +1,68 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/ldap-config"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "userLookupSettings": [
+        {
+          "baseDN": "string",
+          "searchScope": "sub",
+          "userNameAttribute": "string",
+          "userSearchFilter": "string",
+          "userUniqueIdAttribute": "string",
+          "employeeSelectorMapping": [
+            {
+              "field": "employeeId,workEmail,drivingLicenseNo,otherId,otherEmail,ssnNumber,sinNumber",
+              "attributeName": "string"
+            },
+            {
+              "field": "employeeId,workEmail,drivingLicenseNo,otherId,otherEmail,ssnNumber,sinNumber",
+              "attributeName": "string"
+            }
+          ]
+        },
+        {
+          "baseDN": "string",
+          "searchScope": "one",
+          "userNameAttribute": "string",
+          "userSearchFilter": "string",
+          "userUniqueIdAttribute": "string",
+          "employeeSelectorMapping": [
+            {
+              "field": "employeeId,workEmail,drivingLicenseNo,otherId,otherEmail,ssnNumber,sinNumber",
+              "attributeName": "string"
+            },
+            {
+              "field": "employeeId,workEmail,drivingLicenseNo,otherId,otherEmail,ssnNumber,sinNumber",
+              "attributeName": "string"
+            }
+          ]
+        }
+      ],
+      "dataMapping": {
+        "firstName": "string",
+        "middleName": "string",
+        "lastName": "string",
+        "userStatus": "string",
+        "workEmail": "string",
+        "employeeId": "string"
+      },
+      "mergeLDAPUsersWithExistingSystemUsers": true,
+      "syncInterval": "string",
+      "enable": true,
+      "hostname": "string",
+      "port": 8878,
+      "encryption": "none",
+      "ldapImplementation": "OpenLDAP",
+      "bindAnonymously": true,
+      "bindUserDN": "string",
+      "bindUserPassword": "string"
+    }
+settings: {}
+examples: ./.resources/Update LDAP Configuration.resources/examples
+order: 2000

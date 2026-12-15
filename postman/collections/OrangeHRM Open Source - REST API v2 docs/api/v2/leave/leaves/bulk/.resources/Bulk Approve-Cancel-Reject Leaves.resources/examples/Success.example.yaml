@@ -1,0 +1,61 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/leave/leaves/bulk"
+  method: PUT
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  body:
+    type: json
+    content: |-
+      {
+        "leaveId": 6768,
+        "action": "string"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 5310,
+          "date": "1972-06-19",
+          "lengthHours": 6551.390384029001,
+          "lengthDays": 9628.47066885396,
+          "status": {
+            "id": 2908,
+            "name": "string"
+          },
+          "leaveRequest": {
+            "id": 2646
+          },
+          "leaveType": {
+            "id": 1375,
+            "name": "string",
+            "deleted": true
+          },
+          "startTime": "17:55:03.467Z",
+          "endTime": "23:53:29.282Z",
+          "durationType": {
+            "id": 555,
+            "type": "string"
+          },
+          "lastComment": {
+            "id": 2386,
+            "comment": "string",
+            "date": "1951-03-23",
+            "time": "20:24:10.426Z"
+          }
+        },
+        "meta": {}
+      }
+order: 1000

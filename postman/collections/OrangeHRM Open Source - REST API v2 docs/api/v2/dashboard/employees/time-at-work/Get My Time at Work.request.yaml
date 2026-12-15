@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/dashboard/employees/time-at-work?currentDate=string&currentTime=string&timezoneOffset=8580.717558147939&empNumber=3265"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  currentDate: string
+  currentTime: string
+  timezoneOffset: "8580.717558147939"
+  empNumber: "3265"
+settings: {}
+examples: ./.resources/Get My Time at Work.resources/examples
+order: 1000

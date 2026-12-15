@@ -1,0 +1,56 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/time/projects?projectId=3265&onlyAllowed=true&customerId=3265&name=string&empNumber=3265&customerOrProjectName=string&excludeProjectIds=6475&model=default&sortOrder=DESC&limit=50&offset=0"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: projectId
+      value: "3265"
+    - key: onlyAllowed
+      value: "true"
+    - key: customerId
+      value: "3265"
+    - key: name
+      value: string
+    - key: empNumber
+      value: "3265"
+    - key: customerOrProjectName
+      value: string
+    - key: excludeProjectIds
+      value: "6475"
+    - key: model
+      value: default
+    - key: sortOrder
+      value: DESC
+      description: Specify whether to sort in ascending or descending order
+    - key: limit
+      value: "50"
+      description: Limit the number of responses from the endpoint
+    - key: offset
+      value: "0"
+      description: Specify the starting point of the collection
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 353,
+          "name": "string",
+          "description": "string",
+          "deleted": false
+        },
+        "meta": {
+          "total": 6189
+        }
+      }
+order: 1000

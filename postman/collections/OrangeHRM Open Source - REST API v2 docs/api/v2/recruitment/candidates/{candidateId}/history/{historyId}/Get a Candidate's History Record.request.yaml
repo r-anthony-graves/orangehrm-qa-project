@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/recruitment/candidates/:candidateId/history/:historyId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  candidateId: "3265"
+  historyId: "3265"
+settings: {}
+examples: ./.resources/Get a Candidate's History Record.resources/examples
+order: 1000

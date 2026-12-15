@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/attendance/punch-out/overlaps?empNumber=3265&timezoneOffset=8580.717558147939&date=2023-10-12&time=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  empNumber: "3265"
+  timezoneOffset: "8580.717558147939"
+  date: 2023-10-12
+  time: string
+settings: {}
+examples: ./.resources/Check Punch Out Overlap.resources/examples
+order: 1000

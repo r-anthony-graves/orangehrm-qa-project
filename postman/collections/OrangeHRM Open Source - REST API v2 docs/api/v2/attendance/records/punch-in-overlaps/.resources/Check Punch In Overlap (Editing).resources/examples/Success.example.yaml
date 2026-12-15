@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/attendance/records/punch-in-overlaps?recordId=3265&punchInTimezoneOffset=8580.717558147939&punchInDate=2023-10-12&punchInTime=string&punchOutTimezoneOffset=8580.717558147939&punchOutDate=2023-10-12&punchOutTime=string"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    recordId: "3265"
+    punchInTimezoneOffset: "8580.717558147939"
+    punchInDate: 2023-10-12
+    punchInTime: string
+    punchOutTimezoneOffset: "8580.717558147939"
+    punchOutDate: 2023-10-12
+    punchOutTime: string
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "valid": false
+        },
+        "meta": {}
+      }
+order: 1000

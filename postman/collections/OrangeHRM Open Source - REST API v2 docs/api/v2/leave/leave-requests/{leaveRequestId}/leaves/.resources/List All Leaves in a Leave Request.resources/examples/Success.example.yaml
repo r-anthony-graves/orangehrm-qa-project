@@ -1,0 +1,74 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/leave/leave-requests/:leaveRequestId/leaves?sortOrder=DESC&limit=50&offset=0"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: sortOrder
+      value: DESC
+      description: Specify whether to sort in ascending or descending order
+    - key: limit
+      value: "50"
+      description: Limit the number of responses from the endpoint
+    - key: offset
+      value: "0"
+      description: Specify the starting point of the collection
+  pathVariables:
+    leaveRequestId: "3265"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 6153,
+          "dates": {
+            "fromDate": "1948-09-11",
+            "toDate": "1963-04-21",
+            "durationType": {
+              "id": 3282,
+              "type": "string"
+            },
+            "startTime": "08:56:56.220Z"
+          },
+          "endTime": "23:02:23.320Z",
+          "lengthHours": 6583,
+          "leaveBalance": {},
+          "leaveStatus": {},
+          "allowedActions": {},
+          "leaveType": {
+            "id": 4763,
+            "name": "string",
+            "deleted": true
+          },
+          "lastComment": {
+            "id": 7309,
+            "comment": "string",
+            "date": "2021-12-26",
+            "time": "07:01:28.523Z"
+          }
+        },
+        "meta": {
+          "total": 1138,
+          "employee": {
+            "empNumber": 4892,
+            "firstName": "string",
+            "lastName": "string",
+            "middleName": "string",
+            "employeeId": "string",
+            "terminationId": 999
+          },
+          "startDate": "2004-07-03",
+          "endDate": "1991-11-24"
+        }
+      }
+order: 1000

@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/salary-components/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  empNumber: "3265"
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "salaryComponent": "string",
+      "currencyId": "string",
+      "salaryAmount": "string",
+      "payGradeId": null,
+      "payFrequencyId": null,
+      "comment": "string",
+      "addDirectDeposit": true
+    }
+settings: {}
+examples: ./.resources/Update an Employee's Salary Component.resources/examples
+order: 2000

@@ -1,0 +1,52 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/memberships"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    empNumber: "3265"
+  body:
+    type: json
+    content: |-
+      {
+        "membershipId": 2521,
+        "subscriptionFee": 3846.9307081156944,
+        "subscriptionPaidBy": "string",
+        "currencyTypeId": "string",
+        "subscriptionCommenceDate": "2014-01-16",
+        "subscriptionRenewalDate": "2023-05-24"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 3078,
+          "membership": {
+            "id": 3590,
+            "name": "string"
+          },
+          "subscriptionFee": 494.7658995239346,
+          "subscriptionPaidBy": "string",
+          "currencyType": {
+            "id": 7540,
+            "name": "string"
+          },
+          "subscriptionCommenceDate": "1976-01-04",
+          "subscriptionRenewalDate": "1991-12-22"
+        },
+        "empNumber": 9217
+      }
+order: 1000

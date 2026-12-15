@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/validation/activity-name/:id?activityId=3265&activityName=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  activityId: "3265"
+  activityName: string
+pathVariables:
+  id: "3265"
+settings: {}
+examples: ./.resources/Validate Project Activity Name Uniqueness.resources/examples
+order: 1000

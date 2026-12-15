@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/users/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "username": "string",
+      "password": "string",
+      "status": false,
+      "userRoleId": 4264,
+      "empNumber": 3987
+    }
+settings: {}
+examples: ./.resources/Update a User.resources/examples
+order: 2000

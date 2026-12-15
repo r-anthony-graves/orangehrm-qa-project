@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/organization"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "registrationNumber": "string",
+      "taxId": "string",
+      "phone": "string",
+      "fax": "string",
+      "email": "string",
+      "country": "string",
+      "province": "string",
+      "city": "string",
+      "zipCode": "string",
+      "street1": "string",
+      "street2": "string",
+      "note": "string"
+    }
+settings: {}
+examples: ./.resources/Update Organization Details.resources/examples
+order: 2000

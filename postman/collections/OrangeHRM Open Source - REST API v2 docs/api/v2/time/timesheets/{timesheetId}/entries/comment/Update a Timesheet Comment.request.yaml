@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/timesheets/:timesheetId/entries/comment"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  timesheetId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "projectId": 1041,
+      "date": "1965-03-29",
+      "activityId": 3156,
+      "comment": "string"
+    }
+settings: {}
+examples: ./.resources/Update a Timesheet Comment.resources/examples
+order: 1000

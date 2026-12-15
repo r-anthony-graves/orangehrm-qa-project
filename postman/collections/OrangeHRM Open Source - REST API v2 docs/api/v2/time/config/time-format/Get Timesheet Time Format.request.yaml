@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/time/config/time-format"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Get Timesheet Time Format.resources/examples
+order: 1000

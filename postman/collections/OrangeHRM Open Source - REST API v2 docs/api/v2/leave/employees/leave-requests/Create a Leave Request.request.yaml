@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/employees/leave-requests?model=default"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+queryParams:
+  model: default
+body:
+  type: json
+  content: |-
+    {
+      "empNumber": 2367,
+      "leaveTypeId": 2132,
+      "fromDate": "1948-03-03",
+      "toDate": "1979-07-11",
+      "duration": {
+        "type": "specify_time"
+      },
+      "comment": "string",
+      "partialOption": "none, all, start, end, start_end"
+    }
+settings: {}
+examples: ./.resources/Create a Leave Request.resources/examples
+order: 4000

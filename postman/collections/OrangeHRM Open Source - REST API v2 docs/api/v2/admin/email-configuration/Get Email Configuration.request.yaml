@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/admin/email-configuration"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Get Email Configuration.resources/examples
+order: 1000

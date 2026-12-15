@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/claim/events"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "description": "string",
+      "status": false
+    }
+settings: {}
+examples: ./.resources/Create a Claim Event.resources/examples
+order: 3000

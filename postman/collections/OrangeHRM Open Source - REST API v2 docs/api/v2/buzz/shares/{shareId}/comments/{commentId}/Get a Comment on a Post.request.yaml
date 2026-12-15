@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/buzz/shares/:shareId/comments/:commentId?model=default"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  model: default
+pathVariables:
+  shareId: "3265"
+  commentId: "3265"
+settings: {}
+examples: ./.resources/Get a Comment on a Post.resources/examples
+order: 1000

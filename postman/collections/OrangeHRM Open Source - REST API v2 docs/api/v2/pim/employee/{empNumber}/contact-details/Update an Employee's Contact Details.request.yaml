@@ -1,0 +1,30 @@
+$kind: http-request
+description: This endpoint allows you to update an employee's contact details. Note that the work email field should be updated in order to send out notifications regarding Leaves.
+url: "{{baseUrl}}/api/v2/pim/employee/:empNumber/contact-details"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+body:
+  type: json
+  content: |-
+    {
+      "street1": "string",
+      "street2": "string",
+      "city": "string",
+      "province": "string",
+      "zipCode": "string",
+      "countryCode": "string",
+      "homeTelephone": "string",
+      "workTelephone": "string",
+      "mobile": "string",
+      "workEmail": "string",
+      "otherEmail": "string"
+    }
+settings: {}
+examples: ./.resources/Update an Employee's Contact Details.resources/examples
+order: 2000

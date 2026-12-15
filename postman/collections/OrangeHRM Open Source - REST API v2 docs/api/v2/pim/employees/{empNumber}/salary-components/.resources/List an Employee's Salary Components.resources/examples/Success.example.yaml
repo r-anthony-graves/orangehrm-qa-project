@@ -1,0 +1,64 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/salary-components?sortField=es.salaryName&sortOrder=DESC&limit=50&offset=0"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: sortField
+      value: es.salaryName
+    - key: sortOrder
+      value: DESC
+      description: Specify whether to sort in ascending or descending order
+    - key: limit
+      value: "50"
+      description: Limit the number of responses from the endpoint
+    - key: offset
+      value: "0"
+      description: Specify the starting point of the collection
+  pathVariables:
+    empNumber: "3265"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 4034,
+          "amount": 8336.102639603198,
+          "salaryName": "string",
+          "comment": "string",
+          "payPeriod": {
+            "id": 4421,
+            "name": "string"
+          },
+          "payGrade": {
+            "id": 7983,
+            "name": "string"
+          },
+          "currencyType": {
+            "id": 8230,
+            "name": "string"
+          },
+          "directDebit": {
+            "id": 9135,
+            "routingNumber": "string",
+            "account": "string",
+            "amount": 3477.7106892162037,
+            "accountType": "string"
+          }
+        },
+        "meta": {
+          "total": 3727,
+          "empNumber": 6939
+        }
+      }
+order: 1000

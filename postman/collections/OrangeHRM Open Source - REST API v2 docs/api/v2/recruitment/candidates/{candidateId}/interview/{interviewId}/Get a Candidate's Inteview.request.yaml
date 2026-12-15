@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/recruitment/candidates/:candidateId/interview/:interviewId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  candidateId: "3265"
+  interviewId: "3265"
+settings: {}
+examples: ./.resources/Get a Candidate's Inteview.resources/examples
+order: 1000

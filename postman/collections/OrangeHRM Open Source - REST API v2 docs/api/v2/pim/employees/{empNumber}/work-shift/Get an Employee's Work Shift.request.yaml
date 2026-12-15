@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/work-shift"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  empNumber: "3265"
+settings: {}
+examples: ./.resources/Get an Employee's Work Shift.resources/examples
+order: 1000

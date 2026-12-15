@@ -1,0 +1,108 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/leave/leave-entitlements?empNumber=3265&leaveTypeId=3265&fromDate=string&toDate=string&leaveTypeDeleted=true&sortField=entitlement.fromDate&sortOrder=DESC&limit=50&offset=0&model=default"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    - key: empNumber
+      value: "3265"
+    - key: leaveTypeId
+      value: "3265"
+    - key: fromDate
+      value: string
+    - key: toDate
+      value: string
+    - key: leaveTypeDeleted
+      value: "true"
+    - key: sortField
+      value: entitlement.fromDate
+    - key: sortOrder
+      value: DESC
+      description: Specify whether to sort in ascending or descending order
+    - key: limit
+      value: "50"
+      description: Limit the number of responses from the endpoint
+    - key: offset
+      value: "0"
+      description: Specify the starting point of the collection
+    - key: model
+      value: default
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": 1557,
+            "employee": {
+              "empNumber": 3509,
+              "firstName": "string",
+              "lastName": "string",
+              "middleName": "string",
+              "employeeId": "string",
+              "terminationId": 9277
+            },
+            "entitlement": 8881,
+            "daysUsed": 90,
+            "leaveType": {
+              "id": 1630,
+              "name": "string",
+              "deleted": true
+            },
+            "fromDate": 1872.149881410793,
+            "toDate": 5562.969171951801,
+            "creditedDate": 4378.71645797245,
+            "entitlementType": {
+              "id": 1941,
+              "name": "string"
+            },
+            "deleted": false,
+            "deletable": true
+          },
+          {
+            "id": 5753,
+            "employee": {
+              "empNumber": 1475,
+              "firstName": "string",
+              "lastName": "string",
+              "middleName": "string",
+              "employeeId": "string",
+              "terminationId": 2551
+            },
+            "entitlement": 8116,
+            "daysUsed": 5360,
+            "leaveType": {
+              "id": 3273,
+              "name": "string",
+              "deleted": true
+            },
+            "fromDate": 4158.901222081194,
+            "toDate": 7768.384754807354,
+            "creditedDate": 857.3037537655803,
+            "entitlementType": {
+              "id": 763,
+              "name": "string"
+            },
+            "deleted": false,
+            "deletable": true
+          }
+        ],
+        "meta": {
+          "total": 7242.729128907139,
+          "sum": 9264.225901680395,
+          "fromDate": "string",
+          "toDate": "string",
+          "empNumber": 5643
+        }
+      }
+order: 1000

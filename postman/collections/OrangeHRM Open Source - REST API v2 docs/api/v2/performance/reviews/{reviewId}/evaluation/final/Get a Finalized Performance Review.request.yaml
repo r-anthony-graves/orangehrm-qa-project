@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/performance/reviews/:reviewId/evaluation/final"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  reviewId: "3265"
+settings: {}
+examples: ./.resources/Get a Finalized Performance Review.resources/examples
+order: 1000

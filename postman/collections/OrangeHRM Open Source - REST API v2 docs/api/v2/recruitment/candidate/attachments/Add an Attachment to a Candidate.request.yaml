@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/recruitment/candidate/attachments"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "candidateId": 8218,
+      "attachment": {
+        "name": "string",
+        "type": "string",
+        "base64": "string",
+        "size": 5110
+      }
+    }
+settings: {}
+examples: ./.resources/Add an Attachment to a Candidate.resources/examples
+order: 1000

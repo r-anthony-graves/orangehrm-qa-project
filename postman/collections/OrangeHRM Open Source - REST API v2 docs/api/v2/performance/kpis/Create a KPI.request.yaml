@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/performance/kpis"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "string",
+      "jobTitleId": 6852,
+      "minRating": 5836,
+      "maxRating": 2051,
+      "isDefault": false
+    }
+settings: {}
+examples: ./.resources/Create a KPI.resources/examples
+order: 3000

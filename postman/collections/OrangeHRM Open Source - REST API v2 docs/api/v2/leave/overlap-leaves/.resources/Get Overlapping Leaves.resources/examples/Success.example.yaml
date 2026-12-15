@@ -1,0 +1,39 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/leave/overlap-leaves?empNumber=3265&fromDate=2023-10-12&toDate=2023-10-12&duration[type]=full_day, half_day_afternoon&duration[fromTime]=14:47:19.162Z&duration[toTime]=14:47:19.162Z&endDuration[type]=half_day_morning&endDuration[fromTime]=14:47:19.162Z&endDuration[toTime]=14:47:19.162Z&partialOption=start_end"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  queryParams:
+    empNumber: "3265"
+    fromDate: 2023-10-12
+    toDate: 2023-10-12
+    duration[type]: full_day, half_day_afternoon
+    duration[fromTime]: 14:47:19.162Z
+    duration[toTime]: 14:47:19.162Z
+    endDuration[type]: half_day_morning
+    endDuration[fromTime]: 14:47:19.162Z
+    endDuration[toTime]: 14:47:19.162Z
+    partialOption: start_end
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "value": "<Error: Could not resolve allOf schema"
+        },
+        "meta": {
+          "empNumber": 1728,
+          "isWorkShiftLengthExceeded": true
+        }
+      }
+order: 1000

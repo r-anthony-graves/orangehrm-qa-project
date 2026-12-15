@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/work-experiences/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  empNumber: "3265"
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "jobTitle": "string",
+      "company": "string",
+      "fromDate": "2012-01-02",
+      "toDate": "1990-10-09",
+      "comment": "string"
+    }
+settings: {}
+examples: ./.resources/Update an Employee's Work Experiece Record.resources/examples
+order: 2000

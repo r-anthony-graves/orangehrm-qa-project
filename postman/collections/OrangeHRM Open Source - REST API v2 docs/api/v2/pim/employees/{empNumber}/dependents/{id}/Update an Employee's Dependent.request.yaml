@@ -1,0 +1,26 @@
+$kind: http-request
+description: This endpoint allows you to update an employee's dependent.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/dependents/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+  - key: id
+    value: "3265"
+    description: Specify the numerical ID of the desired dependent
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "relationshipType": "other",
+      "relationship": "string",
+      "dateOfBirth": "1952-07-22"
+    }
+settings: {}
+examples: ./.resources/Update an Employee's Dependent.resources/examples
+order: 2000

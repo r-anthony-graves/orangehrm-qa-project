@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/employment-contract"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  empNumber: "3265"
+settings: {}
+examples: ./.resources/Get an Employee's Employment Contract.resources/examples
+order: 1000

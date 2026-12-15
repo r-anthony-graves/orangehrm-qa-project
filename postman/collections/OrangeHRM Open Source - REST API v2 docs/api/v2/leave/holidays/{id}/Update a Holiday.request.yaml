@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/holidays/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "date": "2017-11-16",
+      "length": 0,
+      "name": "string",
+      "recurring": true
+    }
+settings: {}
+examples: ./.resources/Update a Holiday.resources/examples
+order: 2000

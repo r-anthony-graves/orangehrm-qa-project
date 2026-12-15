@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/claim/requests/:requestId/attachments"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  requestId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "attachment": {
+        "name": "string",
+        "type": "string",
+        "base64": "string",
+        "size": 3657
+      },
+      "description": "string"
+    }
+settings: {}
+examples: ./.resources/Add Attachments to a Claim.resources/examples
+order: 3000

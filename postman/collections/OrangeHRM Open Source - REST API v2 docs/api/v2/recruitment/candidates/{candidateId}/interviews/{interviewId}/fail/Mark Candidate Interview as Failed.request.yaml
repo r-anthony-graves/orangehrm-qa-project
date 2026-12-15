@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/recruitment/candidates/:candidateId/interviews/:interviewId/fail"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  candidateId: "3265"
+  interviewId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "note": "string"
+    }
+settings: {}
+examples: ./.resources/Mark Candidate Interview as Failed.resources/examples
+order: 1000

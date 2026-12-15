@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/mobile/menus"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/List Mobile Menu Items.resources/examples
+order: 1000

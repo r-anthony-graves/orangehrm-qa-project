@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/buzz/shares/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "text": "string"
+    }
+settings: {}
+examples: ./.resources/Edit a Share.resources/examples
+order: 1000

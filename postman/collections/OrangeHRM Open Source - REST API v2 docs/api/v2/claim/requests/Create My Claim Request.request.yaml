@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/claim/requests"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "claimEventId": 8373,
+      "currencyId": "string",
+      "remarks": "string"
+    }
+settings: {}
+examples: ./.resources/Create My Claim Request.resources/examples
+order: 4000

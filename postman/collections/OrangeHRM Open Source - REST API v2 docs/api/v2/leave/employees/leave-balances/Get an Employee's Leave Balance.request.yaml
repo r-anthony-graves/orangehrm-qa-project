@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/employees/leave-balances?empNumber=string&fromDate=2023-10-12&toDate=2023-10-12&sortField=leaveType.name&sortOrder=DESC&limit=50&offset=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: empNumber
+    value: string
+  - key: fromDate
+    value: 2023-10-12
+  - key: toDate
+    value: 2023-10-12
+  - key: sortField
+    value: leaveType.name
+  - key: sortOrder
+    value: DESC
+    description: Specify whether to sort in ascending or descending order
+  - key: limit
+    value: "50"
+    description: Limit the number of responses from the endpoint
+  - key: offset
+    value: "0"
+    description: Specify the starting point of the collection
+settings: {}
+examples: ./.resources/Get an Employee's Leave Balance.resources/examples
+order: 1000

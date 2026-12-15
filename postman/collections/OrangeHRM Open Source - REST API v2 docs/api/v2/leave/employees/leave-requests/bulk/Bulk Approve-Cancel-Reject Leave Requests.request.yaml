@@ -1,0 +1,17 @@
+$kind: http-request
+name: Bulk Approve/Cancel/Reject Leave Requests
+url: "{{baseUrl}}/api/v2/leave/employees/leave-requests/bulk"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "leaveRequestId": 8715,
+      "action": "string"
+    }
+settings: {}
+examples: ./.resources/Bulk Approve-Cancel-Reject Leave Requests.resources/examples
+order: 1000

@@ -1,0 +1,32 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/leave/leave-entitlements?empNumber=3265&leaveTypeId=3265&fromDate=string&toDate=string&leaveTypeDeleted=true&sortField=entitlement.fromDate&sortOrder=DESC&limit=50&offset=0&model=default"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: empNumber
+    value: "3265"
+  - key: leaveTypeId
+    value: "3265"
+  - key: fromDate
+    value: string
+  - key: toDate
+    value: string
+  - key: leaveTypeDeleted
+    value: "true"
+  - key: sortField
+    value: entitlement.fromDate
+  - key: sortOrder
+    value: DESC
+    description: Specify whether to sort in ascending or descending order
+  - key: limit
+    value: "50"
+    description: Limit the number of responses from the endpoint
+  - key: offset
+    value: "0"
+    description: Specify the starting point of the collection
+  - key: model
+    value: default
+settings: {}
+examples: ./.resources/List All Leave Entitlements.resources/examples
+order: 2000

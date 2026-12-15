@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/attendance/configs"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "canUserChangeCurrentTime": true,
+      "canUserModifyAttendance": false,
+      "canSupervisorModifyAttendance": false
+    }
+settings: {}
+examples: ./.resources/Update Attendance Configuration.resources/examples
+order: 2000

@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/recruitment/candidate/:candidateId/interview/:interviewId"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  candidateId: "3265"
+  interviewId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "interviewName": "string",
+      "interviewDate": "1951-12-26",
+      "interviewerEmpNumbers": [
+        9854,
+        4293
+      ],
+      "interviewTime": "20:00:54.280Z",
+      "note": "string"
+    }
+settings: {}
+examples: ./.resources/Update a Candidate's Interview.resources/examples
+order: 1000

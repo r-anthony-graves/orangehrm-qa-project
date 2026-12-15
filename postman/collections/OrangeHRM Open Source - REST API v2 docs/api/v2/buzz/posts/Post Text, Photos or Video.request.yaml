@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/buzz/posts"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "text": "string",
+      "type": "string"
+    }
+settings: {}
+examples: ./.resources/Post Text, Photos or Video.resources/examples
+order: 2000

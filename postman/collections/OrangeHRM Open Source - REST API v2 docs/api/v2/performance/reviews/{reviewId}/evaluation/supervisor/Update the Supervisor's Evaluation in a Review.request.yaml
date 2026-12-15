@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/performance/reviews/:reviewId/evaluation/supervisor"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  reviewId: "3265"
+body:
+  type: json
+  content: |-
+    {
+      "reviewers": [
+        {
+          "id": 735,
+          "rating": 9172.542598391476,
+          "comment": "string"
+        },
+        {
+          "id": 4875,
+          "rating": 3063.5622249005423,
+          "comment": "string"
+        }
+      ],
+      "generalComment": "string"
+    }
+settings: {}
+examples: ./.resources/Update the Supervisor's Evaluation in a Review.resources/examples
+order: 2000

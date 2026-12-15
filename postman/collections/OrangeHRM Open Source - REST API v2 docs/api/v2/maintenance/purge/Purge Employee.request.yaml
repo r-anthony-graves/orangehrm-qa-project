@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/maintenance/purge"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "empNumber": 3227
+    }
+settings: {}
+examples: ./.resources/Purge Employee.resources/examples
+order: 1000

@@ -1,0 +1,35 @@
+$kind: http-request
+description: This endpoint allows you to list all the dependents for a particular employee.
+url: "{{baseUrl}}/api/v2/pim/employees/:empNumber/dependents?name=string&relationshipType=child&relationshipType=other&sortField=d.relationshipType&sortOrder=DESC&limit=50&offset=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: name
+    value: string
+    description: Specify the name of the dependent
+  - key: relationshipType
+    value: child
+    description: Specify the relationship type between the employee and the dependent
+  - key: relationshipType
+    value: other
+    description: Specify the relationship type between the employee and the dependent
+  - key: sortField
+    value: d.relationshipType
+    description: Sort the dependents by name or relationship type.
+  - key: sortOrder
+    value: DESC
+    description: Specify whether to sort in ascending or descending order
+  - key: limit
+    value: "50"
+    description: Limit the number of responses from the endpoint
+  - key: offset
+    value: "0"
+    description: Specify the starting point of the collection
+pathVariables:
+  - key: empNumber
+    value: "3265"
+    description: Specify the employee number of the desired employee
+settings: {}
+examples: ./.resources/List an Employee's Dependents.resources/examples
+order: 2000
