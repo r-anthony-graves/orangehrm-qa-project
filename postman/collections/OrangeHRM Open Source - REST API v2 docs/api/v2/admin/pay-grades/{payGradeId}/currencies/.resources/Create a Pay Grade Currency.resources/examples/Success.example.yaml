@@ -16,7 +16,7 @@ request:
     type: json
     content: |-
       {
-        "currencyId": "string",
+        "currencyId": "USD",
         "maxSalary": 9989,
         "minSalary": 7033
       }

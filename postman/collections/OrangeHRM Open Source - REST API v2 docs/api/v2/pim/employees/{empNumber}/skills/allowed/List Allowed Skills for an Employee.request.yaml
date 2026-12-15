@@ -22,5 +22,16 @@ pathVariables:
     value: "3265"
     description: Specify the employee number of the desired employee
 settings: {}
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200 (documented success response)", () => pm.response.to.have.status(200));
+      pm.test("Response is JSON", () => pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json"));
+      pm.test("Body has the documented keys: data, meta", () => {
+        const body = pm.response.json();
+        ["data", "meta"].forEach(k => pm.expect(body).to.have.property(k));
+      });
+      pm.test("data is an array", () => pm.expect(pm.response.json().data).to.be.an("array"));
 examples: ./.resources/List Allowed Skills for an Employee.resources/examples
 order: 1000

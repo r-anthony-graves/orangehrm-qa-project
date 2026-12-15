@@ -22,7 +22,7 @@ request:
         "expiryDate": "1967-06-18",
         "status": "string",
         "reviewDate": "1972-07-17",
-        "countryCode": "string",
+        "countryCode": "US",
         "comment": "string",
         "additionalProperties": true
       }

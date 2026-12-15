@@ -14,10 +14,21 @@ body:
       "membershipId": 2521,
       "subscriptionFee": 3846.9307081156944,
       "subscriptionPaidBy": "string",
-      "currencyTypeId": "string",
+      "currencyTypeId": "USD",
       "subscriptionCommenceDate": "2014-01-16",
       "subscriptionRenewalDate": "2023-05-24"
     }
 settings: {}
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200 (documented success response)", () => pm.response.to.have.status(200));
+      pm.test("Response is JSON", () => pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json"));
+      pm.test("Body has the documented keys: data, empNumber", () => {
+        const body = pm.response.json();
+        ["data", "empNumber"].forEach(k => pm.expect(body).to.have.property(k));
+      });
+      pm.test("data is an object", () => pm.expect(pm.response.json().data).to.be.an("object"));
 examples: ./.resources/Update an Employee's Membership.resources/examples
 order: 2000

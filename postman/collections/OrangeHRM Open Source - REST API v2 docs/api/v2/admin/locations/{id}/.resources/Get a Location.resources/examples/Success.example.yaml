@@ -23,7 +23,7 @@ response:
           "id": 2704,
           "name": "string",
           "country": {
-            "countryCode": "string",
+            "countryCode": "US",
             "name": "string",
             "countryName": "string"
           },

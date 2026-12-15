@@ -17,7 +17,7 @@ request:
     content: |-
       {
         "salaryComponent": "string",
-        "currencyId": "string",
+        "currencyId": "USD",
         "salaryAmount": "string",
         "payGradeId": null,
         "payFrequencyId": 6150,

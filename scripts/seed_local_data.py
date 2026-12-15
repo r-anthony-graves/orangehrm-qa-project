@@ -44,6 +44,12 @@ LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "[::1]"}
 # Local-only test credential for seeded accounts; override with SEED_USER_PASSWORD.
 DEFAULT_SEED_PASSWORD = "Seed#Test2026x"
 
+# OAuth2 client used by the Postman collections in postman/collections (Authorization Code + PKCE).
+# Public client (no secret to commit). The server generates the clientId; it is logged on every run
+# and must be pasted into postman/environments/OrangeHRM Local.environment.yaml (`clientId`).
+OAUTH_CLIENT_NAME = "OrangeHRM QA - Postman collections"
+OAUTH_REDIRECT_URI = "https://oauth.pstmn.io/v1/callback"
+
 # Stock OrangeHRM role ids (ohrm_user_role): 1 = Admin, 2 = ESS.
 ROLE_ADMIN, ROLE_ESS = 1, 2
 
@@ -448,6 +454,28 @@ def seed_admin_profile(c: Client, ids: dict[str, dict[str, int]], emp_numbers: d
         log.info("set supervisor of admin employee %s to %s", ADMIN_EMP_ID, p["supervisor"])
 
 
+def seed_oauth_client(c: Client) -> str:
+    """Ensure the Postman OAuth2 client exists (public, PKCE); return its non-secret clientId.
+
+    `confidential` must be sent explicitly: the API treats an omitted value as confidential, which would
+    make the token endpoint demand a client secret that the Postman collections do not have."""
+    payload = {"name": OAUTH_CLIENT_NAME, "redirectUri": OAUTH_REDIRECT_URI, "enabled": True, "confidential": False}
+    found = find_by_name(c.get("admin/oauth-clients", limit=100)["data"], OAUTH_CLIENT_NAME)
+    if found is None:
+        created = c.post("admin/oauth-clients", payload)["data"]
+        stats["oauth client: created"] += 1
+        client_id = str(created["clientId"])
+    else:
+        client_id = str(found["clientId"])
+        if found.get("confidential") or not found.get("enabled") or found.get("redirectUri") != OAUTH_REDIRECT_URI:
+            c.put(f"admin/oauth-clients/{found['id']}", payload)
+            stats["oauth client: updated"] += 1
+        else:
+            stats["oauth client: existing"] += 1
+    log.info("OAuth clientId for Postman: %s  (redirect URI %s)", client_id, OAUTH_REDIRECT_URI)
+    return client_id
+
+
 def seed_users(c: Client, emp_numbers: dict[str, int], password: str) -> None:
     existing = c.get("admin/users", limit=500)["data"]
     for u in USERS:
@@ -665,6 +693,7 @@ def main() -> int:
             emp_numbers = seed_employees(c, ids)
             seed_admin_profile(c, ids, emp_numbers)
             seed_users(c, emp_numbers, seed_pw)
+            seed_oauth_client(c)
             seed_leave(c, emp_numbers, base_url, pw, seed_pw)
             seed_time(c, emp_numbers)
             seed_recruitment(c, ids, emp_numbers)

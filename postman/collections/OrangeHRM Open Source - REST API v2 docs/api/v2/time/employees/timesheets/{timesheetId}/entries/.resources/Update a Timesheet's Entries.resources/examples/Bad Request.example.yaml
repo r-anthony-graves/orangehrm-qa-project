@@ -17,7 +17,7 @@ request:
     content: |-
       {
         "name": "string",
-        "countryCode": "string",
+        "countryCode": "US",
         "province": "string",
         "city": "string",
         "address": "string",

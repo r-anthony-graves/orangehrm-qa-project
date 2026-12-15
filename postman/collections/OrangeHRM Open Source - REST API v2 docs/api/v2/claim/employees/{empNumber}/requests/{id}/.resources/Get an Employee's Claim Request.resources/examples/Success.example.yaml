@@ -33,7 +33,7 @@ response:
             "isDeleted": false
           },
           "currency": {
-            "currencyId": "string",
+            "currencyId": "USD",
             "name": "string"
           },
           "description": "string",

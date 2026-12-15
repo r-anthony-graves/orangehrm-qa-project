@@ -15,7 +15,7 @@ request:
     content: |-
       {
         "claimEventId": 8373,
-        "currencyId": "string",
+        "currencyId": "USD",
         "remarks": "string"
       }
 response:
@@ -37,7 +37,7 @@ response:
             "isDeleted": false
           },
           "currency": {
-            "currencyId": "string",
+            "currencyId": "USD",
             "name": "string"
           },
           "description": "string",

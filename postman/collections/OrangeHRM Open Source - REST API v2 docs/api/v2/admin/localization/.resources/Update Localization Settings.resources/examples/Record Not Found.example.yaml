@@ -1,6 +1,6 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/api/v2/admin/localization}"
+  url: "{{baseUrl}}/api/v2/admin/localization"
   method: PUT
   headers:
     - key: Content-Type
@@ -14,22 +14,21 @@ request:
     type: json
     content: |-
       {
-        "dateFormat": "en_US,nl",
-        "language": "m-d-Y,m-Y-d"
+        "dateFormat": "m-d-Y",
+        "language": "en_US"
       }
 response:
-  statusCode: 200
-  statusText: OK
+  statusCode: 404
+  statusText: Not Found
   headers:
     Content-Type: application/json
   body:
     type: json
     content: |-
       {
-        "data": {
-          "id": 1116,
-          "name": "string"
-        },
-        "meta": {}
+        "error": {
+          "status": "404",
+          "message": "Record Not Found"
+        }
       }
-order: 1000
+order: 2000

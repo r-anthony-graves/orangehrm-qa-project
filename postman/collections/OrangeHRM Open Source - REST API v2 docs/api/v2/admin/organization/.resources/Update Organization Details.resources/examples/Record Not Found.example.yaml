@@ -20,7 +20,7 @@ request:
         "phone": "string",
         "fax": "string",
         "email": "string",
-        "country": "string",
+        "country": "USA",
         "province": "string",
         "city": "string",
         "zipCode": "string",

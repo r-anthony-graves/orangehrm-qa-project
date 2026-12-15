@@ -23,6 +23,7 @@ orangehrm-pycharm-qa-project/
 ├── pages/                      # Page Object Model files
 ├── tests/                      # Pytest test files
 │   └── api/                    # API tests (no browser): auth, contract, validation, CRUD, roles
+├── postman/                    # Postman REST API reference collection, OpenAPI specs, local environment ({{clientId}})
 ├── utils/                      # Screenshot/helper functions
 ├── artifacts/                  # Automation outputs
 │   ├── screenshots/

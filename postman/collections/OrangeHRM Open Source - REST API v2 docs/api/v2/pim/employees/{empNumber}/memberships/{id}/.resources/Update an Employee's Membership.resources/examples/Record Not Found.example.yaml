@@ -20,7 +20,7 @@ request:
         "membershipId": 2521,
         "subscriptionFee": 3846.9307081156944,
         "subscriptionPaidBy": "string",
-        "currencyTypeId": "string",
+        "currencyTypeId": "USD",
         "subscriptionCommenceDate": "2014-01-16",
         "subscriptionRenewalDate": "2023-05-24"
       }

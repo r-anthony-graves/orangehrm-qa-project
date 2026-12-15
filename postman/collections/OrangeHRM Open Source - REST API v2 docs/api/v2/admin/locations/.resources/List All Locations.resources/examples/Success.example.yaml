@@ -40,7 +40,7 @@ response:
             "id": 3444,
             "name": "string",
             "country": {
-              "countryCode": "string",
+              "countryCode": "US",
               "name": "string",
               "countryName": "string"
             },
@@ -57,7 +57,7 @@ response:
             "id": 1628,
             "name": "string",
             "country": {
-              "countryCode": "string",
+              "countryCode": "US",
               "name": "string",
               "countryName": "string"
             },

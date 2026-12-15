@@ -27,7 +27,7 @@ response:
           "city": "string",
           "province": "string",
           "zipCode": "string",
-          "countryCode": "string",
+          "countryCode": "US",
           "homeTelephone": "string",
           "workTelephone": "string",
           "mobile": "string",

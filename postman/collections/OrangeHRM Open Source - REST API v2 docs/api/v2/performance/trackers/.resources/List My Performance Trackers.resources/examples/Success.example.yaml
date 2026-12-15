@@ -1,6 +1,6 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/api/v2/performance/trackers}?sortField=employee.empNumber&sortOrder=DESC&limit=50&offset=0"
+  url: "{{baseUrl}}/api/v2/performance/trackers?sortField=employee.empNumber&sortOrder=DESC&limit=50&offset=0"
   method: GET
   headers:
     - key: Accept

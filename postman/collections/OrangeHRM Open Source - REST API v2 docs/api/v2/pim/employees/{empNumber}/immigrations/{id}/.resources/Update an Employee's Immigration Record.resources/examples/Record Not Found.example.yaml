@@ -23,7 +23,7 @@ request:
         "expiryDate": "1953-02-18",
         "status": "string",
         "reviewDate": "2002-10-10",
-        "countryCode": "string",
+        "countryCode": "US",
         "comment": "string",
         "additionalProperties": true
       }

@@ -2593,9 +2593,7 @@
             }
           }
         }
-      }
-    },
-    "/api/v2/admin/localization}": {
+      },
       "put": {
         "tags": [
           "Admin/Localization"
@@ -2613,11 +2611,11 @@
                 "properties": {
                   "dateFormat": {
                     "type": "string",
-                    "example": "en_US,nl"
+                    "example": "m-d-Y"
                   },
                   "language": {
                     "type": "string",
-                    "example": "m-d-Y,m-Y-d"
+                    "example": "en_US"
                   }
                 },
                 "type": "object"
@@ -2631,15 +2629,25 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "properties": {
                     "data": {
-                      "$ref": "#/components/schemas/Admin-MembershipModel"
+                      "type": "object",
+                      "properties": {
+                        "language": {
+                          "type": "string",
+                          "example": "en_US"
+                        },
+                        "dateFormat": {
+                          "type": "string",
+                          "example": "m-d-Y"
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object"
                     }
-                  },
-                  "type": "object"
+                  }
                 }
               }
             }
@@ -2720,7 +2728,9 @@
                     "type": "string"
                   },
                   "countryCode": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "US",
+                    "description": "ISO 3166-1 alpha-2 code. United States is US (ISO3 USA)."
                   },
                   "province": {
                     "type": "string"
@@ -2880,7 +2890,9 @@
                     "type": "string"
                   },
                   "countryCode": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "US",
+                    "description": "ISO 3166-1 alpha-2 code. United States is US (ISO3 USA)."
                   },
                   "province": {
                     "type": "string"
@@ -5861,11 +5873,8 @@
             "application/json": {
               "schema": {
                 "required": [
-                  "date",
-                  "name",
-                  "time",
-                  "timezoneOffset",
-                  "timezoneName"
+                  "punchInDate",
+                  "punchInTime"
                 ],
                 "properties": {
                   "punchInDate": {
@@ -5879,7 +5888,8 @@
                     "type": "number"
                   },
                   "punchInTimezoneName": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "America/New_York"
                   },
                   "punchOutDate": {
                     "type": "string",
@@ -6127,7 +6137,6 @@
               "schema": {
                 "required": [
                   "date",
-                  "name",
                   "time",
                   "timezoneOffset",
                   "timezoneName"
@@ -6141,10 +6150,12 @@
                     "type": "string"
                   },
                   "timezoneOffset": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "-05:00"
                   },
                   "timezoneName": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "America/New_York"
                   },
                   "note": {
                     "type": "string"
@@ -6198,7 +6209,6 @@
               "schema": {
                 "required": [
                   "date",
-                  "name",
                   "time",
                   "timezoneOffset",
                   "timezoneName"
@@ -6212,10 +6222,12 @@
                     "type": "string"
                   },
                   "timezoneOffset": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "-05:00"
                   },
                   "timezoneName": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "America/New_York"
                   },
                   "note": {
                     "type": "string"
@@ -8947,10 +8959,21 @@
               "schema": {
                 "properties": {
                   "action": {
-                    "type": "string"
+                    "type": "string",
+                    "enum": [
+                      "SUBMIT",
+                      "APPROVE",
+                      "PAY",
+                      "CANCEL",
+                      "REJECT"
+                    ],
+                    "example": "SUBMIT"
                   }
                 },
-                "type": "object"
+                "type": "object",
+                "required": [
+                  "action"
+                ]
               }
             }
           }
@@ -8985,8 +9008,8 @@
         "tags": [
           "Claim/Requests"
         ],
-        "summary": "List an Employee's Claim Requests",
-        "operationId": "list-an-employees-claim-requests",
+        "summary": "Create an Employee's Claim Request",
+        "operationId": "create-an-employees-claim-request",
         "parameters": [
           {
             "name": "empNumber",
@@ -9003,14 +9026,15 @@
               "schema": {
                 "required": [
                   "claimEventId",
-                  "currency"
+                  "currencyId"
                 ],
                 "properties": {
                   "claimEventId": {
                     "type": "integer"
                   },
                   "currencyId": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "USD"
                   },
                   "remarks": {
                     "type": "string"
@@ -9415,14 +9439,16 @@
               "schema": {
                 "required": [
                   "claimEventId",
-                  "currency"
+                  "currencyId"
                 ],
                 "properties": {
                   "claimEventId": {
                     "type": "integer"
                   },
                   "currencyId": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "USD",
+                    "description": "Currency id. United States Dollar is USD."
                   },
                   "remarks": {
                     "type": "string"
@@ -11406,15 +11432,36 @@
           "content": {
             "application/json": {
               "schema": {
+                "type": "object",
+                "required": [
+                  "data"
+                ],
                 "properties": {
-                  "leaveId": {
-                    "type": "integer"
-                  },
-                  "action": {
-                    "type": "string"
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "leaveId",
+                        "action"
+                      ],
+                      "properties": {
+                        "leaveId": {
+                          "type": "integer"
+                        },
+                        "action": {
+                          "type": "string",
+                          "enum": [
+                            "APPROVE",
+                            "REJECT",
+                            "CANCEL"
+                          ],
+                          "example": "APPROVE"
+                        }
+                      }
+                    }
                   }
-                },
-                "type": "object"
+                }
               }
             }
           }
@@ -11533,15 +11580,36 @@
           "content": {
             "application/json": {
               "schema": {
+                "type": "object",
+                "required": [
+                  "data"
+                ],
                 "properties": {
-                  "leaveRequestId": {
-                    "type": "integer"
-                  },
-                  "action": {
-                    "type": "string"
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "leaveRequestId",
+                        "action"
+                      ],
+                      "properties": {
+                        "leaveRequestId": {
+                          "type": "integer"
+                        },
+                        "action": {
+                          "type": "string",
+                          "enum": [
+                            "APPROVE",
+                            "REJECT",
+                            "CANCEL"
+                          ],
+                          "example": "APPROVE"
+                        }
+                      }
+                    }
                   }
-                },
-                "type": "object"
+                }
               }
             }
           }
@@ -12316,7 +12384,11 @@
                   "partialOption": {
                     "type": "string",
                     "enum": [
-                      "none, all, start, end, start_end"
+                      "none",
+                      "all",
+                      "start",
+                      "end",
+                      "start_end"
                     ]
                   },
                   "duration": {
@@ -13257,24 +13329,28 @@
             "application/json": {
               "schema": {
                 "required": [
+                  "leaveTypeId",
                   "entitlement",
-                  "subunitId",
-                  "toDate",
-                  "integer"
+                  "fromDate",
+                  "toDate"
                 ],
                 "properties": {
                   "empNumber": {
-                    "description": "If not buk assign this is require",
+                    "description": "Required unless bulkAssign is true.",
                     "type": "integer"
                   },
                   "entitlement": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "fromDate": {
-                    "type": "number"
+                    "type": "string",
+                    "format": "date",
+                    "example": "2026-01-01"
                   },
                   "toDate": {
-                    "type": "number"
+                    "type": "string",
+                    "format": "date",
+                    "example": "2026-12-31"
                   },
                   "leaveTypeId": {
                     "type": "integer"
@@ -13284,6 +13360,10 @@
                   },
                   "locationId": {
                     "type": "integer"
+                  },
+                  "subunitId": {
+                    "type": "integer",
+                    "description": "Optional filter when bulkAssign is true."
                   }
                 },
                 "type": "object"
@@ -15267,8 +15347,8 @@
         "tags": [
           "OpenIDConnect/openid-providers"
         ],
-        "summary": "Update OpenID Providers",
-        "operationId": "update-openid-provider",
+        "summary": "Delete OpenID Providers",
+        "operationId": "delete-openid-providers",
         "requestBody": {
           "$ref": "#/components/requestBodies/DeleteRequestBody"
         },
@@ -15980,69 +16060,6 @@
                       "type": "array",
                       "items": {
                         "$ref": "#/components/schemas/Performance-DetailedPerformanceReviewModel"
-                      }
-                    },
-                    "meta": {
-                      "properties": {
-                        "total": {
-                          "type": "integer"
-                        }
-                      },
-                      "type": "object"
-                    }
-                  },
-                  "type": "object"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v2/performance/trackers}": {
-      "get": {
-        "tags": [
-          "Performance/Trackers"
-        ],
-        "summary": "List My Performance Trackers",
-        "operationId": "list-my-performance-trackers",
-        "parameters": [
-          {
-            "name": "sortField",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "performanceTracker.trackerName",
-                "performanceTracker.addedDate",
-                "employee.empNumber",
-                "employee.lastName",
-                "performanceTracker.modifiedDate"
-              ]
-            }
-          },
-          {
-            "$ref": "#/components/parameters/sortOrder"
-          },
-          {
-            "$ref": "#/components/parameters/limit"
-          },
-          {
-            "$ref": "#/components/parameters/offset"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "data": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/Performance-PerformanceTrackerModel"
                       }
                     },
                     "meta": {
@@ -19739,7 +19756,8 @@
                   "countryCode": {
                     "description": "Specify the employee's country code",
                     "type": "string",
-                    "maxLength": 100
+                    "maxLength": 100,
+                    "example": "US"
                   },
                   "homeTelephone": {
                     "description": "Specify the employee's home telephone number",
@@ -20897,7 +20915,9 @@
                   },
                   "countryCode": {
                     "type": "string",
-                    "maxLength": 100
+                    "maxLength": 100,
+                    "example": "US",
+                    "description": "ISO 3166-1 alpha-2 code. United States is US (ISO3 USA)."
                   },
                   "comment": {
                     "type": "string",
@@ -21072,7 +21092,9 @@
                   },
                   "countryCode": {
                     "type": "string",
-                    "maxLength": 100
+                    "maxLength": 100,
+                    "example": "US",
+                    "description": "ISO 3166-1 alpha-2 code. United States is US (ISO3 USA)."
                   },
                   "comment": {
                     "type": "string",
@@ -26907,79 +26929,6 @@
         }
       }
     },
-    "/api/v2/recruitment/interviwers": {
-      "get": {
-        "tags": [
-          "Recruitment/Employee List"
-        ],
-        "summary": "List Employees Available for Interviewing",
-        "operationId": "list-employees-available-for-interviewing",
-        "parameters": [
-          {
-            "name": "sortField",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "employee.lastName",
-                "employee.firstName",
-                "employee.middleName",
-                "employee.empNumber",
-                "employee.employeeId",
-                "jobTitle.jobTitleName",
-                "empStatus.name",
-                "subunit.name",
-                "supervisor.firstName"
-              ]
-            }
-          },
-          {
-            "name": "nameOrId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "maxLength": 100
-            }
-          },
-          {
-            "$ref": "#/components/parameters/sortOrder"
-          },
-          {
-            "$ref": "#/components/parameters/limit"
-          },
-          {
-            "$ref": "#/components/parameters/offset"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "data": {
-                      "$ref": "#/components/schemas/Pim-EmployeeModel"
-                    },
-                    "meta": {
-                      "properties": {
-                        "total": {
-                          "type": "integer"
-                        }
-                      },
-                      "type": "object"
-                    }
-                  },
-                  "type": "object"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/v2/recruitment/hiring-managers": {
       "get": {
         "tags": [
@@ -28726,40 +28675,71 @@
           "content": {
             "application/json": {
               "schema": {
+                "type": "object",
                 "required": [
-                  "name",
-                  "countryCode"
+                  "entries"
                 ],
                 "properties": {
-                  "name": {
-                    "type": "string"
+                  "entries": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "projectId",
+                        "activityId",
+                        "dates"
+                      ],
+                      "properties": {
+                        "projectId": {
+                          "type": "integer"
+                        },
+                        "activityId": {
+                          "type": "integer"
+                        },
+                        "dates": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "object",
+                            "required": [
+                              "duration"
+                            ],
+                            "properties": {
+                              "duration": {
+                                "type": "string",
+                                "example": "08:00",
+                                "description": "HH:mm, less than 24:00. The date key must fall inside the timesheet period."
+                              }
+                            }
+                          },
+                          "example": {
+                            "2026-12-15": {
+                              "duration": "08:00"
+                            }
+                          }
+                        }
+                      }
+                    }
                   },
-                  "countryCode": {
-                    "type": "string"
-                  },
-                  "province": {
-                    "type": "string"
-                  },
-                  "city": {
-                    "type": "string"
-                  },
-                  "address": {
-                    "type": "string"
-                  },
-                  "zipCode": {
-                    "type": "string"
-                  },
-                  "phone": {
-                    "type": "string"
-                  },
-                  "fax": {
-                    "type": "string"
-                  },
-                  "note": {
-                    "type": "string"
+                  "deletedEntries": {
+                    "type": "array",
+                    "description": "Optional. Each item removes one project activity row.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "projectId",
+                        "activityId"
+                      ],
+                      "properties": {
+                        "projectId": {
+                          "type": "integer"
+                        },
+                        "activityId": {
+                          "type": "integer"
+                        }
+                      }
+                    }
                   }
-                },
-                "type": "object"
+                }
               }
             }
           }
@@ -29045,35 +29025,71 @@
           "content": {
             "application/json": {
               "schema": {
+                "type": "object",
+                "required": [
+                  "entries"
+                ],
                 "properties": {
                   "entries": {
-                    "required": [
-                      "projectId",
-                      "activityId"
-                    ],
-                    "properties": {
-                      "projectId": {
-                        "type": "integer"
-                      },
-                      "activityId": {
-                        "type": "integer"
-                      },
-                      "dates": {
-                        "type": "object",
-                        "additionalProperties": {
-                          "properties": {
-                            "duration": {
-                              "type": "string"
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "projectId",
+                        "activityId",
+                        "dates"
+                      ],
+                      "properties": {
+                        "projectId": {
+                          "type": "integer"
+                        },
+                        "activityId": {
+                          "type": "integer"
+                        },
+                        "dates": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "object",
+                            "required": [
+                              "duration"
+                            ],
+                            "properties": {
+                              "duration": {
+                                "type": "string",
+                                "example": "08:00",
+                                "description": "HH:mm, less than 24:00. The date key must fall inside the timesheet period."
+                              }
                             }
                           },
-                          "type": "object"
+                          "example": {
+                            "2026-12-15": {
+                              "duration": "08:00"
+                            }
+                          }
                         }
                       }
-                    },
-                    "type": "object"
+                    }
+                  },
+                  "deletedEntries": {
+                    "type": "array",
+                    "description": "Optional. Each item removes one project activity row.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "projectId",
+                        "activityId"
+                      ],
+                      "properties": {
+                        "projectId": {
+                          "type": "integer"
+                        },
+                        "activityId": {
+                          "type": "integer"
+                        }
+                      }
+                    }
                   }
-                },
-                "type": "object"
+                }
               }
             }
           }
@@ -30865,7 +30881,7 @@
                   },
                   "timezone": {
                     "type": "string",
-                    "example": "Asia/Colombo"
+                    "example": "America/New_York"
                   },
                   "dailySendTime": {
                     "description": "HH:mm in the registration's timezone.",
@@ -31244,6 +31260,142 @@
           }
         }
       }
+    },
+    "/api/v2/performance/trackers": {
+      "get": {
+        "tags": [
+          "Performance/Trackers"
+        ],
+        "summary": "List My Performance Trackers",
+        "operationId": "list-my-performance-trackers",
+        "parameters": [
+          {
+            "name": "sortField",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "performanceTracker.trackerName",
+                "performanceTracker.addedDate",
+                "employee.empNumber",
+                "employee.lastName",
+                "performanceTracker.modifiedDate"
+              ]
+            }
+          },
+          {
+            "$ref": "#/components/parameters/sortOrder"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/offset"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Performance-PerformanceTrackerModel"
+                      }
+                    },
+                    "meta": {
+                      "properties": {
+                        "total": {
+                          "type": "integer"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/recruitment/interviewers": {
+      "get": {
+        "tags": [
+          "Recruitment/Employee List"
+        ],
+        "summary": "List Employees Available for Interviewing",
+        "operationId": "list-employees-available-for-interviewing",
+        "parameters": [
+          {
+            "name": "sortField",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "employee.lastName",
+                "employee.firstName",
+                "employee.middleName",
+                "employee.empNumber",
+                "employee.employeeId",
+                "jobTitle.jobTitleName",
+                "empStatus.name",
+                "subunit.name",
+                "supervisor.firstName"
+              ]
+            }
+          },
+          {
+            "name": "nameOrId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          {
+            "$ref": "#/components/parameters/sortOrder"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/offset"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Pim-EmployeeModel"
+                    },
+                    "meta": {
+                      "properties": {
+                        "total": {
+                          "type": "integer"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -31506,13 +31658,17 @@
           "country": {
             "properties": {
               "countryCode": {
-                "type": "string"
+                "type": "string",
+                "example": "US",
+                "description": "ISO 3166-1 alpha-2. United States is US."
               },
               "name": {
-                "type": "string"
+                "type": "string",
+                "example": "UNITED STATES"
               },
               "countryName": {
-                "type": "string"
+                "type": "string",
+                "example": "United States"
               }
             },
             "type": "object"
@@ -31584,7 +31740,9 @@
             "type": "string"
           },
           "country": {
-            "type": "string"
+            "type": "string",
+            "example": "USA",
+            "description": "Free-text country. USA is the United States."
           },
           "province": {
             "type": "string"
@@ -31618,10 +31776,12 @@
           "currencyType": {
             "properties": {
               "id": {
-                "type": "string"
+                "type": "string",
+                "example": "USD"
               },
               "name": {
-                "type": "string"
+                "type": "string",
+                "example": "United States Dollar"
               }
             },
             "type": "object"
@@ -31642,10 +31802,12 @@
             "items": {
               "properties": {
                 "id": {
-                  "type": "string"
+                  "type": "string",
+                  "example": "USD"
                 },
                 "name": {
-                  "type": "string"
+                  "type": "string",
+                  "example": "United States Dollar"
                 }
               },
               "type": "object"
@@ -38022,7 +38184,7 @@
           },
           "timezone": {
             "type": "string",
-            "example": "Asia/Colombo"
+            "example": "America/New_York"
           },
           "dailySendTime": {
             "type": "string",
