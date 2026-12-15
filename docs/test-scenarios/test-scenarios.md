@@ -70,6 +70,7 @@ This file contains high-level test scenarios derived from the OrangeHRM QA Portf
 | TS-LEAVE-004 | REQ-5.2 | Verify eligible user can submit a leave request | High | Functional |
 | TS-LEAVE-005 | REQ-5.3 | Verify leave type is required | High | Validation |
 | TS-LEAVE-006 | REQ-5.3 | Verify leave date is required | High | Validation |
+| TS-LEAVE-007 | REQ-5.4 | Verify supervisor can approve a direct report's leave request | High | End-to-end |
 
 ---
 
@@ -148,8 +149,8 @@ This file contains high-level test scenarios derived from the OrangeHRM QA Portf
 
 | Priority | Count |
 |---|---:|
-| High | 30 |
-| Medium | 29 |
+| High | 34 |
+| Medium | 25 |
 | Low | 3 |
 
 ## Notes

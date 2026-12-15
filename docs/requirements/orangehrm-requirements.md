@@ -240,6 +240,21 @@ The system shall require mandatory fields before submitting a leave request.
 
 ---
 
+## Requirement 5.4: Approve Leave Request
+
+**Requirement:**
+The system shall allow a supervisor to approve a leave request submitted by a direct report.
+
+**Acceptance Criteria:**
+
+* A submitted request starts as **Pending Approval**.
+* The supervisor sees the direct report's pending request in the Leave List.
+* The supervisor can approve it, and the system confirms the update.
+* The approved request leaves the pending queue.
+* The employee sees the request as **Scheduled** (approved future leave).
+
+---
+
 # Epic 6: Recruitment Module
 
 ## Requirement 6.1: View Recruitment Candidates

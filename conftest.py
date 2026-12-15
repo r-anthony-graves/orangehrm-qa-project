@@ -1,21 +1,27 @@
 import base64
+import importlib.util
 import logging
 import os
+import sys
+import uuid
 from pathlib import Path
 from datetime import datetime
 
 import pytest
 from dotenv import load_dotenv
+from playwright.sync_api import Playwright
 
 from pages.dashboard_page import DashboardPage
 from pages.login_page import LoginPage
 from utils import screenshot_helper
+from utils.api_client import ApiLoginError, is_local, open_session
 
 
 logger = logging.getLogger(__name__)
 
 load_dotenv()
 
+SEED_SCRIPT = Path(__file__).resolve().parent / "scripts" / "seed_local_data.py"
 SCREENSHOT_DIR = Path("artifacts/screenshots")
 SCREENSHOT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -54,6 +60,41 @@ def mock_data():
         },
         "navigation_modules": ["Admin", "PIM", "Leave", "Time", "Recruitment", "My Info"],
     }
+
+
+@pytest.fixture(scope="session")
+def local_only(base_url: str) -> None:
+    """Skip unless the target is a local instance: guards every mutating test."""
+    if not is_local(base_url):
+        pytest.skip(f"tests that write data or need seeded roles run only against a local OrangeHRM (BASE_URL is {base_url})")
+
+
+@pytest.fixture(scope="session")
+def seed_password() -> str:
+    """Password of the seeded accounts: SEED_USER_PASSWORD, else the seed script's local default."""
+    configured = os.getenv("SEED_USER_PASSWORD")
+    if configured:
+        return configured
+    spec = importlib.util.spec_from_file_location("seed_local_data", SEED_SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module  # @dataclass resolves its module via sys.modules while executing
+    spec.loader.exec_module(module)  # safe: the script only acts under ``if __name__ == "__main__"``
+    return module.DEFAULT_SEED_PASSWORD
+
+
+@pytest.fixture(scope="session")
+def seed_loaded(local_only: None, playwright: Playwright, base_url: str, seed_password: str) -> None:
+    """Skip role tests, with a clear reason, when the seed data has not been loaded."""
+    try:
+        open_session(playwright, base_url, "seed.admin", seed_password).dispose()
+    except ApiLoginError:
+        pytest.skip("seed accounts not found: run `python scripts/seed_local_data.py` first")
+
+
+@pytest.fixture
+def unique_suffix() -> str:
+    """Short unique token so parallel/repeated runs never collide on names or ids."""
+    return uuid.uuid4().hex[:7]
 
 
 def _login_via_ui(new_context, valid_admin):

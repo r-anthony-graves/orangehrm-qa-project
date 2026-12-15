@@ -548,6 +548,76 @@ _Not Run_
 
 ---
 
+## TC-LEAVE-004: Submit a Leave Request
+
+| Field | Details |
+|---|---|
+| Requirement ID | REQ-5.2 |
+| Scenario ID | TS-LEAVE-004 |
+| Priority | High |
+| Test Type | End-to-end |
+| Preconditions | Local OrangeHRM with seed data; `seed.ess4` reports to `seed.supervisor` and has Annual Leave entitlement |
+| Test Data | Annual Leave, one free weekday at least three weeks ahead, unique comment |
+| Screenshot Required | Yes |
+| Automated In | `tests/test_leave_workflow.py` |
+
+### Test Steps
+
+1. Sign in as the employee.
+2. Open Leave > Apply.
+3. Select Annual Leave, the date and a comment.
+4. Click Apply.
+5. Open My Leave and filter by the date.
+
+### Expected Result
+
+A success message is shown and the request is listed as Pending Approval.
+
+### Actual Result
+
+Matched the expected result on the local seeded instance (2026-12-15).
+
+### Status
+
+_Pass_
+
+---
+
+## TC-LEAVE-005: Supervisor Approves a Leave Request
+
+| Field | Details |
+|---|---|
+| Requirement ID | REQ-5.4 |
+| Scenario ID | TS-LEAVE-007 |
+| Priority | High |
+| Test Type | End-to-end |
+| Preconditions | Local OrangeHRM with seed data; `seed.ess4` reports to `seed.supervisor` and has Annual Leave entitlement; TC-LEAVE-004 has been completed |
+| Test Data | The pending request from TC-LEAVE-004 |
+| Screenshot Required | Yes |
+| Automated In | `tests/test_leave_workflow.py` |
+
+### Test Steps
+
+1. Sign in as the supervisor in a separate session.
+2. Open Leave > Leave List and filter by the date.
+3. Confirm the request shows the employee's name and click Approve.
+4. Search again.
+5. As the employee, open My Leave and filter by the date.
+
+### Expected Result
+
+The request leaves the supervisor's pending queue and the employee sees it as Scheduled. The test cancels the request afterwards, which restores the leave balance.
+
+### Actual Result
+
+Matched the expected result on the local seeded instance (2026-12-15).
+
+### Status
+
+_Pass_
+
+---
+
 # Epic 6: Recruitment Module
 
 ## TC-REC-001: Verify Recruitment Module Opens

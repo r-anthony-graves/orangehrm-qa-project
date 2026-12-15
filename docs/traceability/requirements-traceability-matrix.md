@@ -39,9 +39,10 @@ Last automated run: 2026-06-25 — 18/18 automated tests passed (`python -m pyte
 | REQ-5.1 | View Leave Module | Epic 5 Leave Management | High | TS-LEAVE-001 | TC-LEAVE-001 | Screenshot | Pass |
 | REQ-5.1 | Leave Options Visible | Epic 5 Leave Management | Medium | TS-LEAVE-002 | TC-LEAVE-001 | Screenshot | Pass |
 | REQ-5.2 | Apply for Leave | Epic 5 Leave Management | High | TS-LEAVE-003 | TC-LEAVE-003 | Screenshot | Pass |
-| REQ-5.2 | Submit Leave Request | Epic 5 Leave Management | High | TS-LEAVE-004 | Future TC-LEAVE-004 | Screenshot | Deferred |
+| REQ-5.2 | Submit Leave Request | Epic 5 Leave Management | High | TS-LEAVE-004 | TC-LEAVE-004 | Screenshot | Pass |
 | REQ-5.3 | Required Leave Fields | Epic 5 Leave Management | High | TS-LEAVE-005 | TC-LEAVE-002 | Screenshot | Pass |
 | REQ-5.3 | Required Leave Date | Epic 5 Leave Management | High | TS-LEAVE-006 | TC-LEAVE-002 | Screenshot | Pass |
+| REQ-5.4 | Approve Leave Request | Epic 5 Leave Management | High | TS-LEAVE-007 | TC-LEAVE-005 | Screenshot | Pass |
 | REQ-6.1 | View Recruitment Candidates | Epic 6 Recruitment | Medium | TS-REC-001 | TC-REC-001 | Screenshot | Pass |
 | REQ-6.1 | Candidate Records Page Loads | Epic 6 Recruitment | Medium | TS-REC-002 | TC-REC-001 | Screenshot | Pass |
 | REQ-6.1 | Search/Filter Candidates | Epic 6 Recruitment | Medium | TS-REC-003 | Future TC-REC-003 | Screenshot | Deferred |
@@ -72,6 +73,8 @@ Last automated run: 2026-06-25 — 18/18 automated tests passed (`python -m pyte
 | REQ-11.4 | Data Lifecycle and Integrity | Epic 11 REST API | Medium | TS-API-004 | TC-API-013 to TC-API-015 | Test report | Pass |
 | REQ-11.5 | Role-Based API Access | Epic 11 REST API | High | TS-API-005 | TC-API-016 to TC-API-023 | Test report | Pass |
 
+Leave workflow (TC-LEAVE-004/005), last run 2026-12-15: passed against a local instance with seed data; skipped (local-only) against the public demo.
+
 API suite (Epic 11), last run 2026-12-15: 68/68 passed against a local instance with seed data; 22 passed and 46 skipped (local-only) against the public demo. Run with `python -m pytest -m api`.
 
 ---
@@ -80,10 +83,10 @@ API suite (Epic 11), last run 2026-12-15: 68/68 passed against a local instance 
 
 | Coverage Area | Count |
 |---|---:|
-| Requirements Covered | 27 |
+| Requirements Covered | 31 |
 | Test Scenarios Mapped | 62 |
-| Detailed Test Cases Created | 51 |
-| Future Test Cases Identified | 7 |
+| Detailed Test Cases Created | 48 |
+| Future Test Cases Identified | 12 |
 | Screenshot Evidence Required | Yes |
 
 ---
