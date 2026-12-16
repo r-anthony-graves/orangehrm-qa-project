@@ -46,7 +46,8 @@ def test_invalid_filter_date_is_rejected(logged_in_page):
     logged_in_page.get_by_role("textbox", name="From").fill("not-a-date")
     rec.field("Keywords").locator("input").click()  # blur to trigger validation
 
-    expect(logged_in_page.get_by_text("Should be a valid date in yyyy-mm-dd format").first).to_be_visible()
+    # The format in the message follows the site's localization setting, which anyone can change on the demo.
+    expect(logged_in_page.get_by_text(re.compile(r"Should be a valid date in .+ format")).first).to_be_visible()
     take_requirement_screenshot(logged_in_page, "REQ-8.2", "TC-VAL-002", "invalid_date_validation")
 
 
