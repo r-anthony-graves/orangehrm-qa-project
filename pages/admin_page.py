@@ -22,10 +22,18 @@ class AdminPage(BasePage):
         self.field(label).locator(".oxd-select-text").click()
         self.page.get_by_role("option", name=option, exact=True).click()
 
-    def pick_employee(self, name: str):
-        """Type into the Employee Name autocomplete and choose the first suggestion."""
-        self.field("Employee Name").locator("input").fill(name)
-        self.page.get_by_role("option").first.click()
+    def pick_employee(self, first_name: str, last_name: str):
+        """Type into the Employee Name autocomplete and click the suggestion for this employee.
+
+        The suggestions are fetched while typing, so keys are typed one by one and the matching
+        option is waited for. Without clicking an option the field stays "Invalid".
+        """
+        box = self.field("Employee Name").locator("input")
+        box.click()
+        box.press_sequentially(first_name, delay=50)
+        option = self.page.get_by_role("option").filter(has_text=first_name).filter(has_text=last_name).first
+        option.click()
+        expect(self.field("Employee Name").get_by_text("Invalid")).to_have_count(0)
 
     # --- list ---
     def search_username(self, username: str):

@@ -75,14 +75,13 @@ def test_add_user_password_mismatch_is_rejected(logged_in_page, mock_data):
 def test_create_system_user_then_find_it(logged_in_page, api_admin, cleanup, unique_suffix):
     """TC-ADMIN-006: a user created through the form is saved and can be found (REQ-4.2)."""
     employee = get_json(api_admin, "pim/employees", limit=1)["data"][0]
-    employee_name = employee["firstName"]
-    username = f"e2e.{unique_suffix}"
+        username = f"e2e.{unique_suffix}"
     password = f"E2e-{unique_suffix}-Pw1!"
     admin = AdminPage(logged_in_page)
     admin.open_add_user()
 
     admin.select_option("User Role", "ESS")
-    admin.pick_employee(employee_name)
+    admin.pick_employee(employee["firstName"], employee["lastName"])
     admin.select_option("Status", "Enabled")
     admin.fill_text("Username", username)
     admin.fill_passwords(password, password)
