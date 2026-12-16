@@ -1,17 +1,61 @@
 # Postman Collections
 
-Two Postman collections, each one JSON file (Collection v2.1) under `postman/collections/`. Import them into Postman;
+Three Postman collections, each one JSON file (Collection v2.1) under `postman/collections/`. Import them into Postman;
 Local View does not open them in place.
 
-* `OrangeHRM - User Stories`: scenario tests, one folder per user story (next section).
+* `OrangeHRM - API Suite`: a short ordered run, from sign-in to teardown (next section).
+* `OrangeHRM - User Stories`: scenario tests, one folder per user story.
 * `OrangeHRM Open Source - REST API v2 docs`: the REST API v2 reference, 490 requests, one per operation in
-  `postman/specs/orangehrm-v2.json` (checked 2026-12-15), each with an expected-result test. The sections after the next
-  one describe this collection.
+  `postman/specs/orangehrm-v2.json` (checked 2026-12-15), each with an expected-result test. The sections from
+  [What each request asserts](#what-each-request-asserts) onwards describe this collection.
 
 Exhaustive role coverage lives in the pytest suite (`tests/api/`, see [run-options.md](run-options.md)).
 
-> **Local stack only.** Both collections contain `POST`, `PUT` and `DELETE` requests. Do not run them
+> **Local stack only.** All three collections contain `POST`, `PUT` and `DELETE` requests. Do not run them
 > against the public demo or any instance whose data you need.
+
+## API suite
+
+`postman/collections/OrangeHRM - API Suite.postman_collection.json` has 49 requests in 7 folders. Run the whole
+collection from top to bottom: each folder relies on the session left by the one before it.
+
+| Folder | What it checks | Story |
+|--------|----------------|-------|
+| 01 Environment and Auth | Variables are set, anonymous calls are refused, `seed.admin` can sign in | US-API-001 |
+| 02 Smoke | Four read-only lists return data | - |
+| 03 Response Contract | Response structure, JSON header, paging and error format | US-API-002 |
+| 04 Data Lifecycle | Create, read, update and delete one job title | US-API-004 |
+| 05 Input Validation | Bad input is rejected; includes the two known defects | US-API-003 |
+| 06 Role-Based Access | Supervisor and employee get 403 on admin endpoints | US-API-005 |
+| 07 Runner and Teardown | Signing out closes the session | - |
+
+**To run it,** follow the steps for the [user story collection](#user-story-collection), but import this file and run the
+whole collection.
+
+**Expect exactly two failures,** both documented OrangeHRM defects. Their names start with `KNOWN BUG`:
+
+| Check | Expected | Actual |
+|-------|----------|--------|
+| [BUG-ORANGEHRM-001](../bug-reports/BUG-ORANGEHRM-001-nonexistent-employee-returns-422-instead-of-404.md): an employee that doesn't exist | 404 | 422 |
+| [BUG-ORANGEHRM-002](../bug-reports/BUG-ORANGEHRM-002-malformed-json-body-silently-treated-as-empty.md): a malformed JSON body | 400 | 422, because the body is treated as empty |
+
+Any other failure is new. The pytest suite marks the same defects as expected failures, so it stays green; Postman has no
+equivalent, so they show as red here.
+
+To run it from a terminal with [Newman](https://github.com/postmanlabs/newman) (not tested here):
+
+```powershell
+newman run "postman/collections/OrangeHRM - API Suite.postman_collection.json" `
+  -e "postman/environments/OrangeHRM Local.postman_environment.json" `
+  --env-var "seedPassword=$env:SEED_USER_PASSWORD"
+```
+
+Set `SEED_USER_PASSWORD` in that window first, to the password the seed script used.
+
+**Verified 2026-12-16** against local OrangeHRM 5.9.1 with a small stand-in runner that sends the requests in order with
+one cookie jar and executes the `pm.test` scripts in Node. Two runs gave the same result: 99 assertions, 97 passed and
+the 2 known defects failed. No test job titles were left behind. With a wrong password it failed, and pointed at the
+public demo it sent no requests. **Not verified:** the Postman app's import and Collection Runner, and Newman.
 
 ## User story collection
 
