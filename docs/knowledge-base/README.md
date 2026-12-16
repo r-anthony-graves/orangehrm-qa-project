@@ -6,7 +6,7 @@ The application under test is [OrangeHRM](https://www.orangehrm.com/), an open-s
 
 ## Results at a glance
 
-54 tests produce 100 results, because some tests run once for each of several inputs. Last full run: **December 16, 2026**, on Windows 11.
+161 tests produce 484 results, because some tests run once for each of several inputs. Last full run: **December 16, 2026**, on Windows 11.
 
 | Tests | Public demo | Local OrangeHRM 5.9.1 |
 |---|---|---|
@@ -14,11 +14,13 @@ The application under test is [OrangeHRM](https://www.orangehrm.com/), an open-s
 | Browser, Firefox | 26 passed, 5 skipped | 31 passed |
 | Browser, WebKit | 26 passed, 5 skipped | 31 passed |
 | API | 21 passed, 47 skipped, 1 expected failure | 67 passed, 2 expected failures |
+| Full-site browser tests, Chromium | Not run there (they change data) | 381 passed, 3 expected failures |
 
-- **Expected failures** are two real OrangeHRM defects this project found and documented. See the [case studies](case-studies.md).
+- **Expected failures** are five real OrangeHRM defects this project found and documented. See the [bug reports](../bug-reports/README.md) and [case studies](case-studies.md).
+- **Full-site tests** cover all 12 OrangeHRM modules. They were run in Chromium only.
 - **Skipped** tests create data or need prepared accounts, so they never run against the shared public demo. They all run locally.
 
-A separate full run against the demo later the same day gave the same results in Chromium: 47 passed, 52 skipped and 1 expected failure, in 72 seconds.
+A separate full run against the demo later the same day, before the full-site tests were added, gave the same results in Chromium: 47 passed, 52 skipped and 1 expected failure, in 72 seconds.
 
 New to test reports? Start with [how to read the results](reading-results.md).
 
@@ -32,6 +34,8 @@ New to test reports? Start with [how to read the results](reading-results.md).
 | If you want to see | Read |
 |---|---|
 | Real defects found, and how a misleading test failure was diagnosed | [Case studies](case-studies.md) |
+| Every module covered, screen by screen | [Site-wide checks](site-wide-checks.md) |
+| A business process tested across three users | [A performance review from start to finish](claims-and-performance.md#a-performance-review-from-start-to-finish) |
 | A business process tested across two users | [Employee applies for leave, supervisor approves](employees-and-leave.md#supervisor-approves-an-employees-leave-request) |
 | Access control tested for seven roles | [API roles and permissions](api-roles.md) |
 | A full create, read, update and delete cycle that proves each step | [Employee lifecycle](api-validation-and-data.md#employee-full-lifecycle) |
@@ -44,6 +48,14 @@ New to test reports? Start with [how to read the results](reading-results.md).
 | [Admin users](admin-users.md) | 5 | Searching for and creating system users |
 | [Employees and leave](employees-and-leave.md) | 3 | Editing personal details, the leave approval workflow |
 | [Recruitment](recruitment.md) | 5 | Candidate search, validation, adding candidates |
+| [Site-wide checks, sign-in and dashboard](site-wide-checks.md) | 12 | Every screen opens, dashboard, menus, screen access |
+| [Employee records](employee-records.md) | 25 | Adding, searching and importing employees, profile sections |
+| [Shared lists and settings](shared-lists-and-settings.md) | 21 | 23 lists, user accounts, organization and system settings |
+| [Leave management](leave-management.md) | 11 | Rejecting, cancelling and assigning leave, entitlements |
+| [Time and attendance](time-and-attendance.md) | 11 | Timesheets, projects, reports, attendance |
+| [Claims and performance](claims-and-performance.md) | 11 | Expense claims, performance reviews, trackers |
+| [Hiring process](hiring-process.md) | 7 | Vacancies, hiring steps, public applications |
+| [Directory, Buzz and Maintenance](directory-buzz-maintenance.md) | 9 | Employee directory, news feed, purging personal data |
 | [Requirement evidence](requirement-evidence.md) | 8 | Screenshots that back up each requirement |
 | [API access and response format](api-access-and-format.md) | 8 | Authentication, response structure, paging, filtering |
 | [API validation and data](api-validation-and-data.md) | 9 | Bad input, business rules, data lifecycles |
@@ -61,7 +73,10 @@ Each entry also names the test function, the manual test case (`TC-...`) and the
 
 ## What isn't covered
 
-- **Saving a new employee through the browser form.** The form and its required fields are checked, and employee creation is covered through the API.
+- **Anything that needs another system.** Sending email, signing in through LDAP or another provider, and team-chat notifications need servers the local setup doesn't have. Only their forms are checked.
+- **Changes that would affect everyone at once.** Publishing a new theme, switching the language, and changing the work week or leave period aren't tested.
+- **Some steps within covered modules.** Examples are paying an approved claim, translating a language package, half-day leave, and pictures or videos in Buzz. The **Limits** notes say what each test leaves out.
+- **Full-site tests in Firefox and WebKit.**
 - **Performance, accessibility and security scanning.** The role tests cover permissions, but they aren't a security assessment.
 - **Visual layout.** Screenshots are captured for a person to review. No test compares them automatically.
 - **Linux.** The results above are from Windows. The repository has a GitHub Actions workflow for Linux, but it's currently turned off.

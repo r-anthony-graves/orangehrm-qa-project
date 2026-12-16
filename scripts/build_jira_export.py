@@ -40,21 +40,34 @@ STORIES: dict[str, tuple[str, str, str, str]] = {
     "1.1": ("US-LOGIN-001", "registered user", "to log in with a valid username and password", "I can reach my OrangeHRM dashboard"),
     "1.2": ("US-LOGIN-002", "system owner", "incorrect credentials to be rejected with an error", "protected data is not exposed"),
     "1.3": ("US-LOGIN-003", "user", "to be told when the username or password is missing", "I can correct the form before signing in"),
+    "1.4": ("US-LOGIN-004", "user", "to change my own password", "my account stays secure"),
     "2.1": ("US-DASH-001", "logged-in user", "to see the dashboard after signing in", "I know the login worked and can start work"),
     "2.2": ("US-DASH-002", "logged-in user", "to open my available modules from the side menu", "I can move around the application"),
+    "2.3": ("US-DASH-003", "logged-in user", "shortcuts to my common tasks", "I can reach them quickly"),
     "3.1": ("US-PIM-001", "HR administrator", "to add a new employee", "their record exists from day one"),
     "3.2": ("US-PIM-003", "HR administrator", "mandatory employee fields to be enforced", "incomplete records are not saved"),
     "3.3": ("US-PIM-002", "HR administrator", "to search employees by name or employee id", "I can find a record quickly"),
     "3.4": ("US-PIM-004", "HR administrator", "to update an employee's information", "records stay accurate"),
+    "3.5": ("US-PIM-005", "HR administrator", "to maintain every part of an employee's profile", "the record is complete"),
+    "3.6": ("US-PIM-006", "HR administrator", "to end or remove employee records", "the list shows who really works here"),
+    "3.7": ("US-PIM-007", "HR administrator", "to define my own employee reports", "I can answer questions without exporting everything"),
     "4.1": ("US-ADMIN-001", "system administrator", "to view system user accounts", "I can manage who has access"),
     "4.2": ("US-ADMIN-002", "system administrator", "to create a system user with a role and status", "a person can sign in with the right access"),
     "4.3": ("US-ADMIN-003", "system administrator", "required user fields and matching passwords to be enforced", "broken accounts are not created"),
+    "4.4": ("US-ADMIN-004", "system administrator", "to disable or delete accounts", "people who leave lose access"),
+    "4.5": ("US-ADMIN-005", "system administrator", "to maintain the lists other screens choose from", "users pick from correct options"),
+    "4.6": ("US-ADMIN-006", "system administrator", "to configure OrangeHRM for my organization", "it matches how we work"),
     "5.1": ("US-LEAVE-001", "user", "to open the Leave module", "I can do my leave tasks"),
     "5.2": ("US-LEAVE-002", "employee", "to submit a leave request", "my time off can be approved"),
     "5.3": ("US-LEAVE-003", "employee", "to be told which leave fields are missing", "I do not submit an incomplete request"),
     "5.4": ("US-LEAVE-004", "supervisor", "to approve a direct report's leave request", "their time off is confirmed"),
+    "5.5": ("US-LEAVE-005", "supervisor", "to reject leave that can't be granted", "the employee knows where they stand"),
+    "5.6": ("US-LEAVE-006", "HR administrator", "to manage how much leave people have", "balances are right"),
     "6.1": ("US-REC-001", "recruiter", "to view candidate records", "I can follow the hiring pipeline"),
     "6.2": ("US-REC-002", "recruiter", "to add a candidate", "their application is tracked"),
+    "6.3": ("US-REC-003", "recruiter", "to manage vacancies", "candidates can apply for real positions"),
+    "6.4": ("US-REC-004", "recruiter", "to move candidates through each hiring step", "everyone knows where they stand"),
+    "6.5": ("US-REC-005", "job applicant", "to apply online without an account", "I can be considered for the job"),
     "7.1": ("US-MYINFO-001", "logged-in user", "to view my personal information", "I can check what HR holds about me"),
     "7.2": ("US-MYINFO-002", "logged-in user", "to update my editable personal details", "my record stays current"),
     "8.1": ("US-VAL-001", "user", "clear messages when required fields are blank", "I know what to fix"),
@@ -68,6 +81,20 @@ STORIES: dict[str, tuple[str, str, str, str]] = {
     "11.3": ("US-API-003", "API consumer", "invalid input to be rejected naming the offending field", "I can fix the request"),
     "11.4": ("US-API-004", "API consumer", "data to stay consistent across create, read, update and delete", "integrations can rely on it"),
     "11.5": ("US-API-005", "system owner", "API access and data limited by user role", "users see only what they are allowed to"),
+    "12.1": ("US-TIME-001", "employee", "to submit my hours for approval", "my work is recorded"),
+    "12.2": ("US-TIME-002", "project administrator", "to set up projects and activities", "people can log time against them"),
+    "12.3": ("US-TIME-003", "manager", "reports of hours worked", "I can see where time goes"),
+    "12.4": ("US-TIME-004", "employee", "to punch in and out", "my attendance is recorded"),
+    "13.1": ("US-CLAIM-001", "employee", "to claim my work expenses", "I get paid back"),
+    "13.2": ("US-CLAIM-002", "supervisor", "to approve or reject my team's claims", "only valid expenses are paid"),
+    "14.1": ("US-PERF-001", "HR administrator", "to run performance reviews", "employees get structured feedback"),
+    "14.2": ("US-PERF-002", "supervisor", "to log progress during the year", "reviews are based on evidence"),
+    "15.1": ("US-DIR-001", "employee", "to look up colleagues", "I know who to contact"),
+    "15.2": ("US-BUZZ-001", "employee", "to share news with colleagues", "we stay connected"),
+    "16.1": ("US-MAINT-001", "system owner", "maintenance tasks to need the password again", "an unattended session can't destroy data"),
+    "16.2": ("US-MAINT-002", "data protection officer", "personal data to be purged or exported on request", "we meet privacy obligations"),
+    "17.1": ("US-SITE-001", "user", "every screen to open without errors", "I can rely on the whole application"),
+    "17.2": ("US-SITE-002", "system owner", "screens limited by role", "employees can't reach administrator functions"),
 }
 
 
@@ -162,12 +189,12 @@ def parse_test_cases(text: str) -> list[TestCase]:
             priority=fields.get("Priority", "Medium"), test_type="Manual",
             preconditions=fields.get("Preconditions", ""), data=fields.get("Test Data", ""),
             steps=steps, expected=expected, automated_in=fields.get("Automated In", "").strip("`")))
-    # Automated API cases are one table row each: | TC | REQ | TS | title | type | runs on | `file::test` |
-    row = re.compile(r"(?m)^\| (TC-API-\d+) \| REQ-([\d.]+) \| [\w-]+ \| (.+?) \| (\w+) \| (.+?) \| `(.+?)` \|$")
+    # Automated-only cases are one table row each: | TC | REQ | TS | title | type | runs on | `file::test` |
+    row = re.compile(r"(?m)^\| (TC-(?:API|SITE)-\d+) \| REQ-([\d.]+) \| [\w-]+ \| (.+?) \| (\w+) \| (.+?) \| `(.+?)` \|$")
     for tc_id, req_id, title, kind, target, node in row.findall(text):
         cases.append(TestCase(
             tc_id=tc_id, title=title, req_id=req_id, priority="High" if kind == "Security" else "Medium",
-            test_type="Generic", preconditions=f"Target: {target}", automated_in=f"tests/api/{node}"))
+            test_type="Generic", preconditions=f"Target: {target}", automated_in=f"tests/{'api' if tc_id.startswith('TC-API') else 'site'}/{node}"))
     ids = [c.tc_id for c in cases]
     duplicates = sorted({i for i in ids if ids.count(i) > 1})
     if duplicates:

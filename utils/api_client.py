@@ -81,7 +81,7 @@ def body_snippet(resp: APIResponse, limit: int = 300) -> str:
 def expect_status(resp: APIResponse, status: int) -> APIResponse:
     """Assert the status code, showing the body in the failure message."""
     assert resp.status == status, (
-        f"{resp.request.method} {resp.url} -> HTTP {resp.status}, expected {status}: {body_snippet(resp)}"
+        f"{resp.url} -> HTTP {resp.status}, expected {status}: {body_snippet(resp)}"
     )
     return resp
 
