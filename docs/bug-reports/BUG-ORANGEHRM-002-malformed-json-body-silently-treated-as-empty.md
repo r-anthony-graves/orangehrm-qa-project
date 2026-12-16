@@ -155,4 +155,4 @@ New
 
 **Why severity is High but priority Medium:** the failure needs a client to send a broken body, which is a client-side fault, so it is not triggered by normal UI use. But the server's response to that fault is to report success and destroy data, and it affects every write endpoint whose fields are optional. Priority can be raised if other optional-field `PUT` endpoints show the same wipe.
 
-**Proposed automated test (not written yet): TC-API-024.** An `xfail(strict=True)` test, local-only, that creates a throwaway employee with job details, `PUT`s a malformed body to `.../job-details`, and asserts **400** and **unchanged data**. It would fail today, flip to a failure the moment the bug is fixed (prompting removal of the `xfail`), and keep the defect visible in the report.
+**Automated test: TC-API-024.** An `xfail(strict=True)` test, local-only, that creates a throwaway employee with job details, `PUT`s a malformed body to `.../job-details`, and asserts **400** and **unchanged data**. It would fail today, flip to a failure the moment the bug is fixed (prompting removal of the `xfail`), and keep the defect visible in the report.

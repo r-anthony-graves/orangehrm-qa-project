@@ -31,11 +31,11 @@ Last automated run: 2026-06-25 — 18/18 automated tests passed (`python -m pyte
 | REQ-3.4 | Save Employee Updates | Epic 3 PIM | Medium | TS-PIM-010 | Future TC-PIM-007 | Screenshot | Deferred |
 | REQ-4.1 | View System Users | Epic 4 Admin User Management | High | TS-ADMIN-001 | TC-ADMIN-001 | Screenshot | Pass |
 | REQ-4.1 | System Users List | Epic 4 Admin User Management | High | TS-ADMIN-002 | TC-ADMIN-002 | Screenshot | Pass |
-| REQ-4.1 | Search/Filter System Users | Epic 4 Admin User Management | Medium | TS-ADMIN-003 | Future TC-ADMIN-004 | Screenshot | Deferred |
+| REQ-4.1 | Search/Filter System Users | Epic 4 Admin User Management | Medium | TS-ADMIN-003 | TC-ADMIN-004 | Screenshot | Not Run |
 | REQ-4.2 | Add System User | Epic 4 Admin User Management | High | TS-ADMIN-004 | TC-ADMIN-005 | Screenshot | Pass |
-| REQ-4.2 | Create System User | Epic 4 Admin User Management | High | TS-ADMIN-005 | Future TC-ADMIN-006 | Screenshot | Deferred |
+| REQ-4.2 | Create System User | Epic 4 Admin User Management | High | TS-ADMIN-005 | TC-ADMIN-006 | Screenshot | Not Run |
 | REQ-4.3 | Required Fields for New User | Epic 4 Admin User Management | High | TS-ADMIN-006 | TC-ADMIN-003 | Screenshot | Pass |
-| REQ-4.3 | Password Mismatch Validation | Epic 4 Admin User Management | High | TS-ADMIN-007 | Future TC-ADMIN-007 | Screenshot | Deferred |
+| REQ-4.3 | Password Mismatch Validation | Epic 4 Admin User Management | High | TS-ADMIN-007 | TC-ADMIN-007 | Screenshot | Not Run |
 | REQ-5.1 | View Leave Module | Epic 5 Leave Management | High | TS-LEAVE-001 | TC-LEAVE-001 | Screenshot | Pass |
 | REQ-5.1 | Leave Options Visible | Epic 5 Leave Management | Medium | TS-LEAVE-002 | TC-LEAVE-001 | Screenshot | Pass |
 | REQ-5.2 | Apply for Leave | Epic 5 Leave Management | High | TS-LEAVE-003 | TC-LEAVE-003 | Screenshot | Pass |
@@ -69,9 +69,11 @@ Last automated run: 2026-06-25 — 18/18 automated tests passed (`python -m pyte
 | REQ-10.2 | Back Button Does Not Expose Data | Epic 10 Logout and Session Handling | High | TS-LOGOUT-004 | TC-LOGOUT-002 | Screenshot | Pass |
 | REQ-11.1 | Authenticated API Access | Epic 11 REST API | High | TS-API-001 | TC-API-001 to TC-API-003 | Test report | Pass |
 | REQ-11.2 | Consistent API Response Contract | Epic 11 REST API | Medium | TS-API-002 | TC-API-004 to TC-API-008 | Test report | Pass |
-| REQ-11.3 | API Input Validation | Epic 11 REST API | High | TS-API-003 | TC-API-009 to TC-API-012 | Test report | Pass (defects open: BUG-ORANGEHRM-001, BUG-ORANGEHRM-002) |
+| REQ-11.3 | API Input Validation | Epic 11 REST API | High | TS-API-003 | TC-API-009 to TC-API-012, TC-API-024, TC-API-025 | Test report | Pass (defects open: BUG-ORANGEHRM-001, BUG-ORANGEHRM-002; TC-API-024/025 are strict xfail until fixed) |
 | REQ-11.4 | Data Lifecycle and Integrity | Epic 11 REST API | Medium | TS-API-004 | TC-API-013 to TC-API-015 | Test report | Pass |
 | REQ-11.5 | Role-Based API Access | Epic 11 REST API | High | TS-API-005 | TC-API-016 to TC-API-023 | Test report | Pass |
+
+Admin user e2e tests (TC-ADMIN-004/006/007, `tests/test_admin_users.py`) were added 2026-12-16 and have not been run yet; TC-ADMIN-006 is local-only.
 
 Leave workflow (TC-LEAVE-004/005), last run 2026-12-15: passed against a local instance with seed data; skipped (local-only) against the public demo.
 
@@ -85,8 +87,8 @@ API suite (Epic 11), last run 2026-12-15: 68/68 passed against a local instance 
 |---|---:|
 | Requirements Covered | 31 |
 | Test Scenarios Mapped | 62 |
-| Detailed Test Cases Created | 48 |
-| Future Test Cases Identified | 12 |
+| Detailed Test Cases Created | 53 |
+| Future Test Cases Identified | 9 |
 | Screenshot Evidence Required | Yes |
 
 ---

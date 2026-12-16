@@ -480,6 +480,106 @@ _Not Run_
 
 ---
 
+## TC-ADMIN-004: Search System Users
+
+| Field | Details |
+|---|---|
+| Requirement ID | REQ-4.1 |
+| Scenario ID | TS-ADMIN-003 |
+| Priority | Medium |
+| Test Type | Functional |
+| Preconditions | User is logged in as Admin |
+| Test Data | Existing username; a username that does not exist |
+| Screenshot Required | Yes |
+| Automated | `tests/test_admin_users.py::test_search_system_users_by_username`, `::test_search_with_no_match_shows_no_records` |
+
+### Test Steps
+
+1. Open Admin > Users.
+2. Enter a username and click Search.
+3. Repeat with a username that does not exist.
+
+### Expected Result
+
+The matching user is listed; an unknown username shows No Records Found.
+
+### Actual Result
+
+_To be completed during execution._
+
+### Status
+
+_Not Run_
+
+---
+
+## TC-ADMIN-006: Create System User
+
+| Field | Details |
+|---|---|
+| Requirement ID | REQ-4.2 |
+| Scenario ID | TS-ADMIN-005 |
+| Priority | High |
+| Test Type | Functional |
+| Preconditions | User is logged in as Admin; local instance only |
+| Test Data | Role ESS, existing employee, Enabled, new username and valid password |
+| Screenshot Required | Yes |
+| Automated | `tests/test_admin_users.py::test_create_system_user_then_find_it` (local only; deletes the user afterwards) |
+
+### Test Steps
+
+1. Open Admin > Users and click Add.
+2. Choose role, employee, status, username and matching passwords.
+3. Click Save.
+4. Search for the new username.
+
+### Expected Result
+
+The user is saved and appears in the list.
+
+### Actual Result
+
+_To be completed during execution._
+
+### Status
+
+_Not Run_
+
+---
+
+## TC-ADMIN-007: Password Mismatch Validation
+
+| Field | Details |
+|---|---|
+| Requirement ID | REQ-4.3 |
+| Scenario ID | TS-ADMIN-007 |
+| Priority | High |
+| Test Type | Validation |
+| Preconditions | User is logged in as Admin and Add User page is open |
+| Test Data | Password and Confirm Password that differ |
+| Screenshot Required | Yes |
+| Automated | `tests/test_admin_users.py::test_add_user_password_mismatch_is_rejected` |
+
+### Test Steps
+
+1. Enter a password.
+2. Enter a different value in Confirm Password.
+3. Click Save.
+
+### Expected Result
+
+Passwords do not match is shown and the user is not created.
+
+### Actual Result
+
+_To be completed during execution._
+
+### Status
+
+_Not Run_
+
+---
+
 # Epic 5: Leave Management
 
 ## TC-LEAVE-001: Verify Leave Module Opens
@@ -880,7 +980,7 @@ API test cases are automated only (`pytest -m api`, no browser) and live in `tes
 | TC-API-006 | REQ-11.2 | TS-API-002 | Pagination pages do not overlap and total is stable | Functional | Any | `test_api_contract.py::test_pagination_pages_do_not_overlap_and_total_is_stable` |
 | TC-API-007 | REQ-11.2 | TS-API-002 | Employee count matches list total | Functional | Any | `test_api_contract.py::test_employee_count_matches_list_total` |
 | TC-API-008 | REQ-11.2 | TS-API-002 | Name filter returns only matching employees | Functional | Any | `test_api_contract.py::test_name_filter_returns_only_matching_employees` |
-| TC-API-009 | REQ-11.3 | TS-API-003 | Invalid query parameters rejected with the offending key (4 cases) | Validation | Any | `test_api_validation.py::test_invalid_query_parameters_are_rejected_with_the_offending_key` |
+| TC-API-009 | REQ-11.3 | TS-API-003 | Invalid query parameters rejected with the offending key (3 cases) | Validation | Any | `test_api_validation.py::test_invalid_query_parameters_are_rejected_with_the_offending_key` |
 | TC-API-010 | REQ-11.3 | TS-API-003 | Unknown route returns 404 | Negative | Any | `test_api_validation.py::test_unknown_route_returns_404` |
 | TC-API-011 | REQ-11.3 | TS-API-003 | Invalid employee body rejected and creates nothing (5 cases) | Validation | Local | `test_api_validation.py::test_invalid_employee_body_is_rejected_and_creates_nothing` |
 | TC-API-012 | REQ-11.3 | TS-API-003 | Weak password rejected when creating a user | Security | Local | `test_api_validation.py::test_weak_password_is_rejected_when_creating_a_user` |
@@ -895,3 +995,5 @@ API test cases are automated only (`pytest -m api`, no browser) and live in `tes
 | TC-API-021 | REQ-11.5 | TS-API-005 | Project admin sees administered projects | Functional | Local + seed | `test_api_roles.py::test_project_admin_sees_the_projects_they_administer` |
 | TC-API-022 | REQ-11.5 | TS-API-005 | Reviewer sees the assigned review | Functional | Local + seed | `test_api_roles.py::test_reviewer_sees_the_review_assigned_to_them` |
 | TC-API-023 | REQ-11.5 | TS-API-005 | Disabled user cannot log in | Security | Local + seed | `test_api_roles.py::test_disabled_user_cannot_log_in` |
+| TC-API-024 | REQ-11.3 | TS-API-003 | Malformed JSON body gets 400 and changes nothing (xfail, BUG-ORANGEHRM-002) | Negative | Local | `test_api_validation.py::test_malformed_json_body_is_rejected_and_changes_nothing` |
+| TC-API-025 | REQ-11.3 | TS-API-003 | Nonexistent employee returns 404 (xfail, BUG-ORANGEHRM-001) | Negative | Any | `test_api_validation.py::test_nonexistent_employee_returns_404` |
