@@ -16,7 +16,7 @@ Exhaustive role coverage lives in the pytest suite (`tests/api/`, see [run-optio
 
 ## API suite
 
-`postman/collections/OrangeHRM - API Suite.postman_collection.json` has 49 requests in 7 folders. Run the whole
+`postman/collections/OrangeHRM - API Suite.postman_collection.json` has 46 requests in 7 folders. Run the whole
 collection from top to bottom: each folder relies on the session left by the one before it.
 
 | Folder | What it checks | Story |
@@ -25,22 +25,17 @@ collection from top to bottom: each folder relies on the session left by the one
 | 02 Smoke | Four read-only lists return data | - |
 | 03 Response Contract | Response structure, JSON header, paging and error format | US-API-002 |
 | 04 Data Lifecycle | Create, read, update and delete one job title | US-API-004 |
-| 05 Input Validation | Bad input is rejected; includes the two known defects | US-API-003 |
+| 05 Input Validation | Bad input is rejected | US-API-003 |
 | 06 Role-Based Access | Supervisor and employee get 403 on admin endpoints | US-API-005 |
 | 07 Runner and Teardown | Signing out closes the session | - |
 
 **To run it,** follow the steps for the [user story collection](#user-story-collection), but import this file and run the
 whole collection.
 
-**Expect exactly two failures,** both documented OrangeHRM defects. Their names start with `KNOWN BUG`:
-
-| Check | Expected | Actual |
-|-------|----------|--------|
-| [BUG-ORANGEHRM-001](../bug-reports/BUG-ORANGEHRM-001-nonexistent-employee-returns-422-instead-of-404.md): an employee that doesn't exist | 404 | 422 |
-| [BUG-ORANGEHRM-002](../bug-reports/BUG-ORANGEHRM-002-malformed-json-body-silently-treated-as-empty.md): a malformed JSON body | 400 | 422, because the body is treated as empty |
-
-Any other failure is new. The pytest suite marks the same defects as expected failures, so it stays green; Postman has no
-equivalent, so they show as red here.
+**Expect every check to pass.** Two known OrangeHRM defects aren't checked here. The pytest suite covers them as expected
+failures: [BUG-ORANGEHRM-001](../bug-reports/BUG-ORANGEHRM-001-nonexistent-employee-returns-422-instead-of-404.md)
+(TC-API-025) and [BUG-ORANGEHRM-002](../bug-reports/BUG-ORANGEHRM-002-malformed-json-body-silently-treated-as-empty.md)
+(TC-API-024).
 
 To run it from a terminal with [Newman](https://github.com/postmanlabs/newman) (not tested here):
 
@@ -52,10 +47,10 @@ newman run "postman/collections/OrangeHRM - API Suite.postman_collection.json" `
 
 Set `SEED_USER_PASSWORD` in that window first, to the password the seed script used.
 
-**Verified 2026-12-16** against local OrangeHRM 5.9.1 with a small stand-in runner that sends the requests in order with
-one cookie jar and executes the `pm.test` scripts in Node. Two runs gave the same result: 99 assertions, 97 passed and
-the 2 known defects failed. No test job titles were left behind. With a wrong password it failed, and pointed at the
-public demo it sent no requests. **Not verified:** the Postman app's import and Collection Runner, and Newman.
+**Verified 2026-12-16** against local OrangeHRM 5.9.1 in the Postman app, when the suite also had a check for each known
+defect: all 97 other checks passed, and those two failed. The two checks were then removed, and the shorter suite hasn't
+been run again. In a small stand-in runner, a wrong password made the suite fail, and pointed at the public demo it sent no
+requests. **Not verified:** Newman.
 
 ## User story collection
 
