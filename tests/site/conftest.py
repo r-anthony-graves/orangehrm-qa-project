@@ -53,8 +53,8 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
             if any(word in item.nodeid for word in USES_BUZZ):
                 item.add_marker(pytest.mark.xdist_group("buzz"))
             elif "holiday]" in item.nodeid:
-                # While several sessions change holidays, OrangeHRM sometimes leaves a saved one out of its
-                # list. See "Open question" in docs/knowledge-base/shared-lists-and-settings.md.
+                # A precaution: a saved holiday was sometimes missing from OrangeHRM's list when these ran side
+                # by side. The cause isn't proven. See "Open question" in docs/knowledge-base/shared-lists-and-settings.md.
                 item.add_marker(pytest.mark.xdist_group("holiday"))
 
 
