@@ -29,6 +29,18 @@ Anyone can change the demo's data and settings, so a failure there isn't always 
 
 This runs every test, including the 52 skipped above. Follow [Set up OrangeHRM locally](local-setup.md) once, then use the same command. Expect **98 passed and 2 xfailed** in Chromium.
 
+## Run the full-site tests
+
+`tests/site/` covers every OrangeHRM module. It needs a local OrangeHRM with the [seed data](../database/seed-data.md), and is skipped everywhere else.
+
+```powershell
+python -m pytest -m site -n 4 --dist loadgroup
+```
+
+This takes about six minutes. Keep `--dist loadgroup`: one test switches the Buzz module off for a moment, and this option stops the Buzz tests from running at the same time. It also runs the holiday tests one after another.
+
+The tests create temporary employees and records and delete them afterwards. If a run is interrupted, some may be left behind. Temporary employees are named `Temp…`.
+
 ## Run a subset
 
 ```powershell

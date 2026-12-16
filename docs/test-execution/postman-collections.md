@@ -37,20 +37,24 @@ failures: [BUG-ORANGEHRM-001](../bug-reports/BUG-ORANGEHRM-001-nonexistent-emplo
 (TC-API-025) and [BUG-ORANGEHRM-002](../bug-reports/BUG-ORANGEHRM-002-malformed-json-body-silently-treated-as-empty.md)
 (TC-API-024).
 
-To run it from a terminal with [Newman](https://github.com/postmanlabs/newman) (not tested here):
+To run it from a terminal, use the [Postman CLI](https://learning.postman.com/docs/postman-cli/postman-cli-overview/)
+(`npm install -g postman-cli`). No Postman account is needed:
 
 ```powershell
-newman run "postman/collections/OrangeHRM - API Suite.postman_collection.json" `
+postman collection run "postman/collections/OrangeHRM - API Suite.postman_collection.json" `
   -e "postman/environments/OrangeHRM Local.postman_environment.json" `
-  --env-var "seedPassword=$env:SEED_USER_PASSWORD"
+  --env-var "seedPassword=$env:SEED_USER_PASSWORD" --no-report-events
 ```
 
-Set `SEED_USER_PASSWORD` in that window first, to the password the seed script used.
+Set `SEED_USER_PASSWORD` in that window first, to the password the seed script used. `--no-report-events` stops the CLI
+from sending run results to Postman's API Catalog, which it does by default.
 
-**Verified 2026-12-16** against local OrangeHRM 5.9.1 in the Postman app, when the suite also had a check for each known
-defect: all 97 other checks passed, and those two failed. The two checks were then removed, and the shorter suite hasn't
-been run again. In a small stand-in runner, a wrong password made the suite fail, and pointed at the public demo it sent no
-requests. **Not verified:** Newman.
+**Verified 2026-12-16** against the local stack with Postman CLI 1.102.0: 46 requests, 97 checks, 0 failed.
+
+Earlier the same day, the suite ran in the Postman app against OrangeHRM 5.9.1 with an extra check for each known defect:
+the other 97 checks passed and those two failed, so the two were removed. In a small stand-in runner, a wrong password
+made the suite fail, and pointed at the public demo it sent no requests. **Not verified:** Newman, and the shortened suite
+in the Postman app.
 
 ## User story collection
 
@@ -70,10 +74,20 @@ keep the session cookie), so it needs no OAuth token and can switch between empl
 create or change data clean it up at the end. A collection script refuses any host other than localhost. If a run stops
 half-way, the clean-up requests at the end of that folder have not run, so check for leftovers.
 
-**Verified:** every request was run against the local stack by a small stand-in runner that sends the requests in order
-with one cookie jar and executes the `pm.test` scripts in Node: 340 assertions, 0 failed; each folder also passed on its
-own. Removing the approval step or using a wrong password made it fail, and pointing it at the public demo sent no
-requests. **Not verified:** the Postman app's import and Collection Runner.
+To run the whole collection from a terminal, use the Postman CLI, with `SEED_USER_PASSWORD` set as for the
+[API suite](#api-suite):
+
+```powershell
+postman collection run "postman/collections/OrangeHRM - User Stories.postman_collection.json" `
+  -e "postman/environments/OrangeHRM Local.postman_environment.json" `
+  --env-var "seedPassword=$env:SEED_USER_PASSWORD" --no-report-events
+```
+
+**Verified 2026-12-16** against the local stack with Postman CLI 1.102.0: 28 folders, 180 requests, 340 checks, 0 failed.
+
+Before that, a small stand-in runner (one cookie jar, `pm.test` scripts run in Node) gave the same totals, and each folder
+also passed on its own. Removing the approval step or using a wrong password made it fail, and pointing it at the public
+demo sent no requests. **Not verified:** the Postman app's import and Collection Runner.
 
 ## What each request asserts
 

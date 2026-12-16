@@ -2,7 +2,7 @@
 
 This guide sets up a private copy of OrangeHRM on Windows, so you can run the whole test suite, including the tests that create and delete data.
 
-**You don't need this to try the project.** Without it, the tests run against the [public demo](run-options.md#run-against-the-public-demo). 48 of the 100 results come from tests that run there, and the other 52 are skipped.
+**You don't need this to try the project.** Without it, the tests run against the [public demo](run-options.md#run-against-the-public-demo). 48 of the 484 results come from tests that run there, and the other 52 are skipped.
 
 ## What you'll have
 

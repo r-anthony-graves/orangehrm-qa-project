@@ -15,6 +15,7 @@ This file contains high-level test scenarios derived from the OrangeHRM QA Portf
 | TS-LOGIN-003 | REQ-1.3 | Verify username is required before login | High | Validation |
 | TS-LOGIN-004 | REQ-1.3 | Verify password is required before login | High | Validation |
 | TS-LOGIN-005 | REQ-1.2 | Verify password input is masked | High | Security/UI |
+| TS-LOGIN-006 | REQ-1.4 | Verify: Users shall be able to change their own password and open the password reset page. | High | Functional |
 
 ---
 
@@ -26,6 +27,7 @@ This file contains high-level test scenarios derived from the OrangeHRM QA Portf
 | TS-DASH-002 | REQ-2.1 | Verify dashboard widgets or sections are visible | Medium | UI |
 | TS-DASH-003 | REQ-2.1 | Verify left navigation menu is visible | High | UI |
 | TS-DASH-004 | REQ-2.2 | Verify main navigation menu items are accessible | High | Navigation |
+| TS-DASH-005 | REQ-2.3 | Verify: The dashboard shortcuts, menu search and About window shall work as labelled. | Low | Functional |
 
 ---
 
@@ -43,6 +45,9 @@ This file contains high-level test scenarios derived from the OrangeHRM QA Portf
 | TS-PIM-008 | REQ-3.3 | Verify no-records message displays for unmatched search | Medium | Negative |
 | TS-PIM-009 | REQ-3.4 | Verify authorized user can open employee profile | Medium | Functional |
 | TS-PIM-010 | REQ-3.4 | Verify authorized user can edit employee information | Medium | Functional |
+| TS-PIM-011 | REQ-3.5 | Verify: Authorized users shall be able to maintain every section of an employee's profile. | High | Functional |
+| TS-PIM-012 | REQ-3.6 | Verify: Authorized users shall be able to terminate, reactivate and delete employees. | High | Functional |
+| TS-PIM-013 | REQ-3.7 | Verify: Authorized users shall be able to define, run and delete employee reports. | Medium | Functional |
 
 ---
 
@@ -57,6 +62,9 @@ This file contains high-level test scenarios derived from the OrangeHRM QA Portf
 | TS-ADMIN-005 | REQ-4.2 | Verify admin can create a new system user with valid data | High | Functional |
 | TS-ADMIN-006 | REQ-4.3 | Verify required fields display validation messages on Add User page | High | Validation |
 | TS-ADMIN-007 | REQ-4.3 | Verify password mismatch displays an error | High | Validation |
+| TS-ADMIN-008 | REQ-4.4 | Verify: Admin users shall be able to withdraw a user's access. | High | Functional |
+| TS-ADMIN-009 | REQ-4.5 | Verify: Authorized users shall be able to maintain the lists used across OrangeHRM, such as job titles, leave types and locations. | Medium | Functional |
+| TS-ADMIN-010 | REQ-4.6 | Verify: Admin users shall be able to maintain the organization's details and system settings. | Medium | Functional |
 
 ---
 
@@ -71,6 +79,8 @@ This file contains high-level test scenarios derived from the OrangeHRM QA Portf
 | TS-LEAVE-005 | REQ-5.3 | Verify leave type is required | High | Validation |
 | TS-LEAVE-006 | REQ-5.3 | Verify leave date is required | High | Validation |
 | TS-LEAVE-007 | REQ-5.4 | Verify supervisor can approve a direct report's leave request | High | End-to-end |
+| TS-LEAVE-009 | REQ-5.5 | Verify: Leave shall be rejected, cancelled or assigned by the people allowed to do so. | High | Functional |
+| TS-LEAVE-010 | REQ-5.6 | Verify: Authorized users shall be able to manage entitlements and see leave balances. | High | Functional |
 
 ---
 
@@ -83,6 +93,9 @@ This file contains high-level test scenarios derived from the OrangeHRM QA Portf
 | TS-REC-003 | REQ-6.1 | Verify user can search/filter candidates | Medium | Functional |
 | TS-REC-004 | REQ-6.2 | Verify user can open Add Candidate page | Medium | Functional |
 | TS-REC-005 | REQ-6.2 | Verify user can add candidate with required information | Medium | Functional |
+| TS-REC-006 | REQ-6.3 | Verify: Authorized users shall be able to add, edit and delete vacancies. | Medium | Functional |
+| TS-REC-007 | REQ-6.4 | Verify: Recruiters shall be able to take a candidate from application to a final decision. | High | Functional |
+| TS-REC-008 | REQ-6.5 | Verify: Anyone shall be able to apply for a published vacancy without signing in. | High | Functional |
 
 ---
 
@@ -145,13 +158,69 @@ This file contains high-level test scenarios derived from the OrangeHRM QA Portf
 
 ---
 
+## Epic 12: Time and Attendance
+
+| Scenario ID | Requirement ID | Scenario Title | Priority | Test Type |
+|---|---|---|---|---|
+| TS-TIME-001 | REQ-12.1 | Verify: Employees shall be able to submit timesheets for their supervisor's decision. | High | Functional |
+| TS-TIME-002 | REQ-12.2 | Verify: Authorized users shall be able to maintain projects and their activities. | Medium | Functional |
+| TS-TIME-003 | REQ-12.3 | Verify: Reports shall show the hours that were recorded. | Medium | Functional |
+| TS-TIME-004 | REQ-12.4 | Verify: Employees shall be able to punch in and out, and authorized users to view and correct the records. | High | Functional |
+
+---
+
+## Epic 13: Claims
+
+| Scenario ID | Requirement ID | Scenario Title | Priority | Test Type |
+|---|---|---|---|---|
+| TS-CLAIM-001 | REQ-13.1 | Verify: Employees shall be able to create claims, record expenses and cancel a claim. | High | Functional |
+| TS-CLAIM-002 | REQ-13.2 | Verify: Supervisors shall decide on claims, and administrators shall be able to create them for employees. | High | Functional |
+
+---
+
+## Epic 14: Performance Management
+
+| Scenario ID | Requirement ID | Scenario Title | Priority | Test Type |
+|---|---|---|---|---|
+| TS-PERF-001 | REQ-14.1 | Verify: Administrators shall be able to start reviews that the employee and their supervisor complete. | High | Functional |
+| TS-PERF-002 | REQ-14.2 | Verify: Reviewers shall be able to log notes about an employee's performance over time. | Medium | Functional |
+
+---
+
+## Epic 15: Directory and Buzz
+
+| Scenario ID | Requirement ID | Scenario Title | Priority | Test Type |
+|---|---|---|---|---|
+| TS-DIR-001 | REQ-15.1 | Verify: Users shall be able to find colleagues in the directory. | Low | Functional |
+| TS-BUZZ-001 | REQ-15.2 | Verify: Users shall be able to post, like and comment in Buzz. | Low | Functional |
+
+---
+
+## Epic 16: Maintenance
+
+| Scenario ID | Requirement ID | Scenario Title | Priority | Test Type |
+|---|---|---|---|---|
+| TS-MAINT-001 | REQ-16.1 | Verify: Maintenance shall ask for the administrator's password again. | High | Functional |
+| TS-MAINT-002 | REQ-16.2 | Verify: Administrators shall be able to purge and export personal data. | High | Functional |
+
+---
+
+## Epic 17: Site-Wide Checks
+
+| Scenario ID | Requirement ID | Scenario Title | Priority | Test Type |
+|---|---|---|---|---|
+| TS-SITE-001 | REQ-17.1 | Verify: Every screen shall open without an error. | High | Functional |
+| TS-SITE-002 | REQ-17.2 | Verify: Employees shall not be able to see or open administrator screens. | High | Functional |
+
+---
+
 ## Scenario Summary
 
 | Priority | Count |
 |---|---:|
-| High | 34 |
-| Medium | 25 |
-| Low | 3 |
+| High | 51 |
+| Medium | 32 |
+| Low | 6 |
 
 ## Notes
 

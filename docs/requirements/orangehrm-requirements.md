@@ -62,6 +62,19 @@ The system shall require both username and password fields before login.
 
 ---
 
+## Requirement 1.4: Password Recovery and Change
+
+**Requirement:**
+Users shall be able to change their own password and open the password reset page.
+
+**Acceptance Criteria:**
+
+* Changing a password requires the current one.
+* The new password works at the next sign-in, and the old one doesn't.
+* The sign-in page links to the password reset page.
+
+---
+
 # Epic 2: Dashboard Navigation
 
 ## Requirement 2.1: Dashboard Loads After Login
@@ -89,6 +102,19 @@ The system shall allow users to navigate to available OrangeHRM modules from the
 * The selected module page loads correctly.
 * The page title matches the selected menu item.
 * The system does not display broken or blank pages.
+
+---
+
+## Requirement 2.3: Shortcuts and Menu Search
+
+**Requirement:**
+The dashboard shortcuts, menu search and About window shall work as labelled.
+
+**Acceptance Criteria:**
+
+* Each Quick Launch shortcut opens its screen.
+* Searching the side menu shows only matching modules.
+* About shows the installed version.
 
 ---
 
@@ -151,6 +177,45 @@ The system shall allow an authorized user to update employee information.
 
 ---
 
+## Requirement 3.5: Employee Profile Records
+
+**Requirement:**
+Authorized users shall be able to maintain every section of an employee's profile.
+
+**Acceptance Criteria:**
+
+* Records in each profile section can be added, edited and deleted.
+* Required fields are enforced.
+* Contact and job details are kept after saving.
+* Files and pictures of allowed types can be uploaded.
+
+---
+
+## Requirement 3.6: Ending Employment and Deleting Employees
+
+**Requirement:**
+Authorized users shall be able to terminate, reactivate and delete employees.
+
+**Acceptance Criteria:**
+
+* A terminated employee can be reactivated.
+* One or several employees can be deleted.
+* Deleted employees no longer appear in searches.
+
+---
+
+## Requirement 3.7: Employee Reports
+
+**Requirement:**
+Authorized users shall be able to define, run and delete employee reports.
+
+**Acceptance Criteria:**
+
+* A report shows the chosen columns.
+* A report can be deleted.
+
+---
+
 # Epic 4: Admin User Management
 
 ## Requirement 4.1: View System Users
@@ -193,6 +258,44 @@ The system shall validate required fields when creating a new user.
 * The system does not save incomplete user records.
 * Password and confirm password fields must match.
 * The system displays an error if passwords do not match.
+
+---
+
+## Requirement 4.4: Disable and Delete System Users
+
+**Requirement:**
+Admin users shall be able to withdraw a user's access.
+
+**Acceptance Criteria:**
+
+* A disabled user cannot sign in.
+* A deleted user no longer exists.
+
+---
+
+## Requirement 4.5: Shared Lists
+
+**Requirement:**
+Authorized users shall be able to maintain the lists used across OrangeHRM, such as job titles, leave types and locations.
+
+**Acceptance Criteria:**
+
+* Items can be added, edited and deleted.
+* Deleting asks for confirmation.
+* Required fields, length limits and unique names are enforced.
+
+---
+
+## Requirement 4.6: Organization and System Settings
+
+**Requirement:**
+Admin users shall be able to maintain the organization's details and system settings.
+
+**Acceptance Criteria:**
+
+* Changes are kept after saving.
+* Required settings are enforced.
+* Switching a module off removes it from the menu.
 
 ---
 
@@ -255,6 +358,32 @@ The system shall allow a supervisor to approve a leave request submitted by a di
 
 ---
 
+## Requirement 5.5: Reject, Cancel and Assign Leave
+
+**Requirement:**
+Leave shall be rejected, cancelled or assigned by the people allowed to do so.
+
+**Acceptance Criteria:**
+
+* A supervisor can reject a request, and the employee sees it.
+* An employee can cancel their own request.
+* An administrator can assign leave directly.
+
+---
+
+## Requirement 5.6: Leave Entitlements, Reports and Settings
+
+**Requirement:**
+Authorized users shall be able to manage entitlements and see leave balances.
+
+**Acceptance Criteria:**
+
+* Entitlements can be added, edited and deleted.
+* Leave reports show the entitlement.
+* The work week and leave period can be saved.
+
+---
+
 # Epic 6: Recruitment Module
 
 ## Requirement 6.1: View Recruitment Candidates
@@ -283,6 +412,43 @@ The system shall allow an authorized user to add a new candidate.
 * The user can upload or attach a resume if the option is available.
 * The system saves the candidate record.
 * The new candidate appears in the candidate list.
+
+---
+
+## Requirement 6.3: Manage Vacancies
+
+**Requirement:**
+Authorized users shall be able to add, edit and delete vacancies.
+
+**Acceptance Criteria:**
+
+* A vacancy can be added, edited and deleted.
+* Required fields are enforced.
+
+---
+
+## Requirement 6.4: Hiring Process
+
+**Requirement:**
+Recruiters shall be able to take a candidate from application to a final decision.
+
+**Acceptance Criteria:**
+
+* Each step leads to the right status.
+* Hiring creates an employee.
+* A candidate can be rejected, fail an interview or decline an offer.
+
+---
+
+## Requirement 6.5: Public Job Applications
+
+**Requirement:**
+Anyone shall be able to apply for a published vacancy without signing in.
+
+**Acceptance Criteria:**
+
+* Published vacancies are listed publicly.
+* An application appears in Recruitment.
 
 ---
 
@@ -481,6 +647,193 @@ The system shall limit API access and data to what each user role allows.
 * An Interviewer sees only the candidates on their interview panel.
 * A Project Admin sees the projects they administer; a Reviewer sees their assigned review.
 * A disabled account cannot log in.
+
+---
+
+# Epic 12: Time and Attendance
+
+## Requirement 12.1: Timesheets
+
+**Requirement:**
+Employees shall be able to submit timesheets for their supervisor's decision.
+
+**Acceptance Criteria:**
+
+* A supervisor can approve or reject a submitted timesheet, and the employee sees the decision.
+* Impossible hours are refused.
+
+---
+
+## Requirement 12.2: Projects and Activities
+
+**Requirement:**
+Authorized users shall be able to maintain projects and their activities.
+
+**Acceptance Criteria:**
+
+* A project can be added, given an activity and deleted.
+* Required fields are enforced.
+
+---
+
+## Requirement 12.3: Time and Attendance Reports
+
+**Requirement:**
+Reports shall show the hours that were recorded.
+
+**Acceptance Criteria:**
+
+* Employee and project reports total the logged hours.
+* The attendance summary lists the employee.
+
+---
+
+## Requirement 12.4: Attendance
+
+**Requirement:**
+Employees shall be able to punch in and out, and authorized users to view and correct the records.
+
+**Acceptance Criteria:**
+
+* Punching in and out creates one record.
+* A supervisor sees their team's records.
+* An administrator can correct and delete records.
+* Attendance settings can be changed.
+
+---
+
+# Epic 13: Claims
+
+## Requirement 13.1: Submit Expense Claims
+
+**Requirement:**
+Employees shall be able to create claims, record expenses and cancel a claim.
+
+**Acceptance Criteria:**
+
+* Expenses can be added, edited and deleted.
+* Required fields and amounts are checked.
+* A claim can be cancelled.
+
+---
+
+## Requirement 13.2: Decide and Assign Claims
+
+**Requirement:**
+Supervisors shall decide on claims, and administrators shall be able to create them for employees.
+
+**Acceptance Criteria:**
+
+* A supervisor can approve or reject a claim, and the employee sees the decision.
+* An administrator can assign a claim to an employee.
+
+---
+
+# Epic 14: Performance Management
+
+## Requirement 14.1: Performance Reviews
+
+**Requirement:**
+Administrators shall be able to start reviews that the employee and their supervisor complete.
+
+**Acceptance Criteria:**
+
+* The employee and the supervisor can each give ratings.
+* The supervisor closes the review with a final rating.
+* Only the employee's own supervisor can be the reviewer.
+* Required fields are enforced.
+
+---
+
+## Requirement 14.2: Performance Trackers
+
+**Requirement:**
+Reviewers shall be able to log notes about an employee's performance over time.
+
+**Acceptance Criteria:**
+
+* A reviewer can add a log entry.
+* The employee can read it.
+* Required fields are enforced.
+
+---
+
+# Epic 15: Directory and Buzz
+
+## Requirement 15.1: Employee Directory
+
+**Requirement:**
+Users shall be able to find colleagues in the directory.
+
+**Acceptance Criteria:**
+
+* Searching by name finds the employee.
+* Filtering by job title shows only people with that title.
+
+---
+
+## Requirement 15.2: Buzz News Feed
+
+**Requirement:**
+Users shall be able to post, like and comment in Buzz.
+
+**Acceptance Criteria:**
+
+* A colleague can see, like and comment on a post.
+* Authors can edit and delete their own posts.
+
+---
+
+# Epic 16: Maintenance
+
+## Requirement 16.1: Protected Maintenance Area
+
+**Requirement:**
+Maintenance shall ask for the administrator's password again.
+
+**Acceptance Criteria:**
+
+* A wrong password is refused.
+
+---
+
+## Requirement 16.2: Purge and Export Personal Data
+
+**Requirement:**
+Administrators shall be able to purge and export personal data.
+
+**Acceptance Criteria:**
+
+* Only former employees can be purged.
+* Purged names are no longer stored.
+* An employee's data can be downloaded.
+
+---
+
+# Epic 17: Site-Wide Checks
+
+## Requirement 17.1: Every Screen Opens
+
+**Requirement:**
+Every screen shall open without an error.
+
+**Acceptance Criteria:**
+
+* The right heading is shown.
+* The screen's main content is shown.
+* No request made by the screen fails unexpectedly.
+
+---
+
+## Requirement 17.2: Screens Limited by Role
+
+**Requirement:**
+Employees shall not be able to see or open administrator screens.
+
+**Acceptance Criteria:**
+
+* Administrator modules aren't in an employee's menu.
+* Typing a screen's address is refused.
 
 ---
 

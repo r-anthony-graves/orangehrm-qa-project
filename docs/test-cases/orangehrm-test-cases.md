@@ -120,6 +120,7 @@ _Not Run_
 | Preconditions | User is on OrangeHRM login page |
 | Test Data | Username: Admin, Password: blank |
 | Screenshot Required | Yes |
+| Automated In | `tests/site/test_sign_in_and_dashboard.py::test_one_blank_sign_in_field` |
 
 ### Test Steps
 
@@ -134,11 +135,11 @@ The system displays a required field message for the password field and does not
 
 ### Actual Result
 
-_To be completed during execution._
+The password field shows "Required" and the user stays on the sign-in page.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 
@@ -290,6 +291,7 @@ _Not Run_
 | Preconditions | User is logged in and Add Employee page is open |
 | Test Data | First Name: QA, Last Name: Tester |
 | Screenshot Required | Yes |
+| Automated In | `tests/site/test_pim.py::test_add_employee_through_the_form` |
 
 ### Test Steps
 
@@ -305,11 +307,11 @@ The employee record is saved or the system opens the employee profile page after
 
 ### Actual Result
 
-_To be completed during execution._
+The employee's profile opens, and the employee is in the employee list.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 
@@ -1260,3 +1262,119 @@ API test cases are automated only (`pytest -m api`, no browser) and live in `tes
 | TC-API-023 | REQ-11.5 | TS-API-005 | Disabled user cannot log in | Security | Local + seed | `test_api_roles.py::test_disabled_user_cannot_log_in` |
 | TC-API-024 | REQ-11.3 | TS-API-003 | Malformed JSON body gets 400 and changes nothing (xfail, BUG-ORANGEHRM-002) | Negative | Local | `test_api_validation.py::test_malformed_json_body_is_rejected_and_changes_nothing` |
 | TC-API-025 | REQ-11.3 | TS-API-003 | Nonexistent employee returns 404 (xfail, BUG-ORANGEHRM-001) | Negative | Any | `test_api_validation.py::test_nonexistent_employee_returns_404` |
+
+---
+
+# Full-Site Browser Tests
+
+These test cases are automated only (`python -m pytest -m site`) and live in `tests/site/`. The [test knowledge base](../knowledge-base/README.md) explains each one. All of them need a local OrangeHRM with the accounts from `scripts/seed_local_data.py`, and are skipped everywhere else.
+
+| Test Case ID | Requirement ID | Scenario ID | Title | Test Type | Runs against | Automated test (`tests/site/`) |
+|---|---|---|---|---|---|---|
+| TC-SITE-001 | REQ-1.2 | TS-LOGIN-005 | The password is hidden while typing | Security | Local + seed | `test_sign_in_and_dashboard.py::test_password_is_masked` |
+| TC-SITE-002 | REQ-1.3 | TS-LOGIN-004 | One blank sign-in field is pointed out (2 cases) | Negative | Local + seed | `test_sign_in_and_dashboard.py::test_one_blank_sign_in_field` |
+| TC-SITE-003 | REQ-1.4 | TS-LOGIN-006 | The password reset page opens | Functional | Local + seed | `test_sign_in_and_dashboard.py::test_forgotten_password_page_opens` |
+| TC-SITE-004 | REQ-1.4 | TS-LOGIN-006 | An employee changes their own password | Functional | Local + seed | `test_pim.py::test_employee_changes_their_password` |
+| TC-SITE-005 | REQ-1.4 | TS-LOGIN-006 | Changing a password needs the current one | Security | Local + seed | `test_pim.py::test_change_password_needs_the_current_one` |
+| TC-SITE-006 | REQ-2.1 | TS-DASH-002 | The dashboard shows its widgets | Functional | Local + seed | `test_sign_in_and_dashboard.py::test_dashboard_widgets_are_shown` |
+| TC-SITE-007 | REQ-2.3 | TS-DASH-005 | Quick Launch shortcuts open the right screen (6 cases) | Functional | Local + seed | `test_sign_in_and_dashboard.py::test_quick_launch_shortcuts` |
+| TC-SITE-008 | REQ-2.3 | TS-DASH-005 | Searching the menu filters the modules | Functional | Local + seed | `test_sign_in_and_dashboard.py::test_menu_search_filters_the_modules` |
+| TC-SITE-009 | REQ-2.3 | TS-DASH-005 | About shows the installed version | Functional | Local + seed | `test_sign_in_and_dashboard.py::test_about_shows_the_version` |
+| TC-SITE-010 | REQ-3.1 | TS-PIM-003 | A new employee can be added through the form | Functional | Local + seed | `test_pim.py::test_add_employee_through_the_form` |
+| TC-SITE-011 | REQ-3.1 | TS-PIM-001 | An employee can be added together with a login | Functional | Local + seed | `test_pim.py::test_add_employee_with_login_details` |
+| TC-SITE-012 | REQ-3.1 | TS-PIM-001 | Employees can be imported from a CSV file | Functional | Local + seed | `test_pim.py::test_employees_can_be_imported_from_csv` |
+| TC-SITE-013 | REQ-3.1 | TS-PIM-001 | Import refuses files that aren't CSV | Negative | Local + seed | `test_pim.py::test_import_rejects_other_file_types` |
+| TC-SITE-014 | REQ-3.2 | TS-PIM-004 | First and last name are required | Negative | Local + seed | `test_pim.py::test_add_employee_required_names` |
+| TC-SITE-015 | REQ-3.2 | TS-PIM-004 | Two employees can't share an ID | Negative | Local + seed | `test_pim.py::test_duplicate_employee_id_is_rejected` |
+| TC-SITE-016 | REQ-3.3 | TS-PIM-006 | Employee search returns only matches (4 cases) | Functional | Local + seed | `test_pim.py::test_employee_search_returns_only_matches` |
+| TC-SITE-017 | REQ-3.3 | TS-PIM-008 | A search with no match says so | Negative | Local + seed | `test_pim.py::test_employee_search_with_no_match` |
+| TC-SITE-018 | REQ-3.5 | TS-PIM-011 | Profile records can be added, edited and deleted (10 cases) | Functional | Local + seed | `test_employee_profile.py::test_profile_record_can_be_added_edited_and_deleted` |
+| TC-SITE-019 | REQ-3.5 | TS-PIM-011 | Education records can be deleted | Functional | Local + seed | `test_employee_profile.py::test_education_can_be_deleted` |
+| TC-SITE-020 | REQ-3.5 | TS-PIM-011 | A membership without an amount can be edited | Functional | Local + seed | `test_employee_profile.py::test_membership_without_an_amount_can_be_edited` |
+| TC-SITE-021 | REQ-3.5 | TS-PIM-011 | Profile sections enforce their required fields (11 cases) | Negative | Local + seed | `test_employee_profile.py::test_profile_record_required_fields` |
+| TC-SITE-022 | REQ-3.5 | TS-PIM-011 | Contact details are kept | Functional | Local + seed | `test_employee_profile.py::test_contact_details_are_saved` |
+| TC-SITE-023 | REQ-3.5 | TS-PIM-011 | Badly formed contact details are refused | Negative | Local + seed | `test_employee_profile.py::test_contact_details_reject_bad_values` |
+| TC-SITE-024 | REQ-3.5 | TS-PIM-011 | Job details are kept | Functional | Local + seed | `test_employee_profile.py::test_job_details_are_saved` |
+| TC-SITE-025 | REQ-3.5 | TS-PIM-011 | A supervisor can be assigned and removed | Functional | Local + seed | `test_employee_profile.py::test_supervisor_can_be_assigned_and_removed` |
+| TC-SITE-026 | REQ-3.5 | TS-PIM-011 | Attachments survive upload and download | Functional | Local + seed | `test_employee_profile.py::test_attachment_can_be_uploaded_downloaded_and_deleted` |
+| TC-SITE-027 | REQ-3.5 | TS-PIM-011 | A profile picture can be changed | Functional | Local + seed | `test_employee_profile.py::test_profile_picture_can_be_changed` |
+| TC-SITE-028 | REQ-3.5 | TS-PIM-011 | Only pictures are accepted as a profile picture | Security | Local + seed | `test_employee_profile.py::test_profile_picture_rejects_other_file_types` |
+| TC-SITE-029 | REQ-3.6 | TS-PIM-012 | An employee can be deleted | Functional | Local + seed | `test_pim.py::test_employee_can_be_deleted_from_the_list` |
+| TC-SITE-030 | REQ-3.6 | TS-PIM-012 | Several employees can be deleted at once | Functional | Local + seed | `test_pim.py::test_several_employees_can_be_deleted_at_once` |
+| TC-SITE-031 | REQ-3.6 | TS-PIM-012 | Employment can be ended and resumed | Functional | Local + seed | `test_employee_profile.py::test_employee_can_be_terminated_and_reactivated` |
+| TC-SITE-032 | REQ-3.7 | TS-PIM-013 | A custom report can be defined, run and deleted | Functional | Local + seed | `test_pim.py::test_employee_report_can_be_defined_run_and_deleted` |
+| TC-SITE-033 | REQ-4.3 | TS-ADMIN-006 | Usernames must be unique | Negative | Local + seed | `test_admin_settings.py::test_duplicate_username_is_rejected` |
+| TC-SITE-034 | REQ-4.3 | TS-ADMIN-006 | Weak passwords are refused (4 cases) | Security | Local + seed | `test_admin_settings.py::test_weak_password_is_rejected` |
+| TC-SITE-035 | REQ-4.4 | TS-ADMIN-008 | A disabled user can't sign in | Security | Local + seed | `test_admin_settings.py::test_disabled_user_cannot_sign_in` |
+| TC-SITE-036 | REQ-4.4 | TS-ADMIN-008 | A system user can be deleted | Functional | Local + seed | `test_admin_settings.py::test_user_can_be_deleted` |
+| TC-SITE-037 | REQ-4.5 | TS-ADMIN-009 | Every shared list can be maintained (23 cases) | Functional | Local + seed | `test_records.py::test_record_can_be_added_edited_and_deleted` |
+| TC-SITE-038 | REQ-4.5 | TS-ADMIN-009 | Cancelling a deletion keeps the item (23 cases) | Functional | Local + seed | `test_records.py::test_deleting_a_record_can_be_cancelled` |
+| TC-SITE-039 | REQ-4.5 | TS-ADMIN-009 | Shared lists enforce their required fields (23 cases) | Negative | Local + seed | `test_records.py::test_record_required_fields` |
+| TC-SITE-040 | REQ-4.5 | TS-ADMIN-009 | Names that are too long are refused (23 cases) | Boundary | Local + seed | `test_records.py::test_record_name_has_a_length_limit` |
+| TC-SITE-041 | REQ-4.5 | TS-ADMIN-009 | Duplicate items are refused (22 cases) | Negative | Local + seed | `test_records.py::test_duplicate_record_is_rejected` |
+| TC-SITE-042 | REQ-4.5 | TS-ADMIN-009 | A pay grade needs a sensible salary range | Boundary | Local + seed | `test_admin_settings.py::test_pay_grade_currency_range` |
+| TC-SITE-043 | REQ-4.5 | TS-ADMIN-009 | Locations can be searched | Functional | Local + seed | `test_admin_settings.py::test_locations_can_be_searched` |
+| TC-SITE-044 | REQ-4.6 | TS-ADMIN-010 | Organization units can be maintained | Functional | Local + seed | `test_admin_settings.py::test_organization_unit_can_be_added_edited_and_deleted` |
+| TC-SITE-045 | REQ-4.6 | TS-ADMIN-010 | A unit with only a name can be edited | Functional | Local + seed | `test_admin_settings.py::test_organization_unit_with_only_a_name_can_be_edited` |
+| TC-SITE-046 | REQ-4.6 | TS-ADMIN-010 | Organization details are kept | Functional | Local + seed | `test_admin_settings.py::test_organization_details_can_be_changed` |
+| TC-SITE-047 | REQ-4.6 | TS-ADMIN-010 | Email subscribers can be added and deleted | Functional | Local + seed | `test_admin_settings.py::test_subscriber_can_be_added_and_deleted` |
+| TC-SITE-048 | REQ-4.6 | TS-ADMIN-010 | Settings forms enforce their required fields (2 cases) | Negative | Local + seed | `test_admin_settings.py::test_settings_required_fields` |
+| TC-SITE-049 | REQ-4.6 | TS-ADMIN-010 | A module can be switched off and on | Functional | Local + seed | `test_admin_settings.py::test_module_can_be_switched_off_and_on` |
+| TC-SITE-050 | REQ-4.6 | TS-ADMIN-010 | Language settings can be saved | Functional | Local + seed | `test_admin_settings.py::test_language_settings_are_saved` |
+| TC-SITE-051 | REQ-4.6 | TS-ADMIN-010 | Optional profile fields can be shown or hidden | Functional | Local + seed | `test_admin_settings.py::test_optional_employee_fields_can_be_switched_on` |
+| TC-SITE-052 | REQ-4.6 | TS-ADMIN-010 | An invalid brand color is refused | Negative | Local + seed | `test_admin_settings.py::test_branding_rejects_an_invalid_color` |
+| TC-SITE-053 | REQ-4.6 | TS-ADMIN-010 | LDAP settings enforce their required fields | Negative | Local + seed | `test_admin_settings.py::test_ldap_required_fields` |
+| TC-SITE-054 | REQ-5.1 | TS-LEAVE-002 | The Leave menu shows its options | Functional | Local + seed | `test_sign_in_and_dashboard.py::test_leave_options_are_shown` |
+| TC-SITE-055 | REQ-5.2 | TS-LEAVE-003 | The same day can't be requested twice | Negative | Local + seed | `test_leave.py::test_overlapping_leave_is_refused` |
+| TC-SITE-056 | REQ-5.2 | TS-LEAVE-003 | The end date can't be before the start date | Boundary | Local + seed | `test_leave.py::test_apply_leave_rejects_dates_in_the_wrong_order` |
+| TC-SITE-057 | REQ-5.2 | TS-LEAVE-003 | Without leave to take, nobody can apply | Negative | Local + seed | `test_leave.py::test_employee_without_entitlement_cannot_apply` |
+| TC-SITE-058 | REQ-5.3 | TS-LEAVE-005 | Leave type and dates are required | Negative | Local + seed | `test_leave.py::test_apply_leave_required_fields` |
+| TC-SITE-059 | REQ-5.5 | TS-LEAVE-009 | A supervisor rejects a leave request | Functional | Local + seed | `test_leave.py::test_supervisor_rejects_a_leave_request` |
+| TC-SITE-060 | REQ-5.5 | TS-LEAVE-009 | An employee cancels their own request | Functional | Local + seed | `test_leave.py::test_employee_cancels_their_own_request` |
+| TC-SITE-061 | REQ-5.5 | TS-LEAVE-009 | An administrator assigns leave | Functional | Local + seed | `test_leave.py::test_admin_assigns_leave` |
+| TC-SITE-062 | REQ-5.6 | TS-LEAVE-010 | Entitlements can be maintained | Functional | Local + seed | `test_leave.py::test_entitlement_can_be_added_edited_and_deleted` |
+| TC-SITE-063 | REQ-5.6 | TS-LEAVE-010 | Entitlements enforce their required fields | Negative | Local + seed | `test_leave.py::test_entitlement_required_fields` |
+| TC-SITE-064 | REQ-5.6 | TS-LEAVE-010 | Leave reports show the entitlement | Functional | Local + seed | `test_leave.py::test_leave_reports_show_the_entitlement` |
+| TC-SITE-065 | REQ-5.6 | TS-LEAVE-010 | Work week and leave period can be saved (2 cases) | Functional | Local + seed | `test_leave.py::test_leave_settings_can_be_saved` |
+| TC-SITE-066 | REQ-6.3 | TS-REC-006 | Vacancies can be maintained | Functional | Local + seed | `test_hiring.py::test_vacancy_can_be_added_edited_and_deleted` |
+| TC-SITE-067 | REQ-6.3 | TS-REC-006 | Vacancies enforce their required fields | Negative | Local + seed | `test_hiring.py::test_vacancy_required_fields` |
+| TC-SITE-068 | REQ-6.4 | TS-REC-007 | A candidate goes from application to hired | Functional | Local + seed | `test_hiring.py::test_candidate_goes_from_application_to_hired` |
+| TC-SITE-069 | REQ-6.4 | TS-REC-007 | A candidate can leave the process (3 cases) | Functional | Local + seed | `test_hiring.py::test_candidate_can_leave_the_process` |
+| TC-SITE-070 | REQ-6.4 | TS-REC-007 | Candidate details are kept | Functional | Local + seed | `test_hiring.py::test_candidate_details_can_be_edited` |
+| TC-SITE-071 | REQ-6.4 | TS-REC-007 | A candidate can be found and deleted | Functional | Local + seed | `test_hiring.py::test_candidate_can_be_found_and_deleted` |
+| TC-SITE-072 | REQ-6.5 | TS-REC-008 | Anyone can apply for a published vacancy | Functional | Local + seed | `test_hiring.py::test_anyone_can_apply_for_a_published_vacancy` |
+| TC-SITE-073 | REQ-10.2 | TS-LOGOUT-004 | The Back button shows nothing after logout | Security | Local + seed | `test_sign_in_and_dashboard.py::test_back_button_after_logout_shows_no_data` |
+| TC-SITE-074 | REQ-12.1 | TS-TIME-001 | A supervisor approves or rejects a timesheet (2 cases) | Functional | Local + seed | `test_time.py::test_supervisor_decides_on_a_timesheet` |
+| TC-SITE-075 | REQ-12.1 | TS-TIME-001 | A day can't have 25 hours | Boundary | Local + seed | `test_time.py::test_timesheet_rejects_impossible_hours` |
+| TC-SITE-076 | REQ-12.2 | TS-TIME-002 | Projects and activities can be maintained | Functional | Local + seed | `test_time.py::test_project_can_be_added_given_an_activity_and_deleted` |
+| TC-SITE-077 | REQ-12.2 | TS-TIME-002 | Projects enforce their required fields | Negative | Local + seed | `test_time.py::test_project_required_fields` |
+| TC-SITE-078 | REQ-12.3 | TS-TIME-003 | Reports total the hours that were logged | Functional | Local + seed | `test_time.py::test_time_reports_include_logged_hours` |
+| TC-SITE-079 | REQ-12.3 | TS-TIME-003 | The attendance summary runs | Functional | Local + seed | `test_time.py::test_attendance_summary_report` |
+| TC-SITE-080 | REQ-12.4 | TS-TIME-004 | Punching in and out creates one record | Functional | Local + seed | `test_time.py::test_punch_in_and_out_is_recorded` |
+| TC-SITE-081 | REQ-12.4 | TS-TIME-004 | Attendance records reach the supervisor and administrator | Functional | Local + seed | `test_time.py::test_supervisor_sees_and_admin_deletes_an_attendance_record` |
+| TC-SITE-082 | REQ-12.4 | TS-TIME-004 | An administrator corrects an attendance record | Functional | Local + seed | `test_time.py::test_admin_corrects_an_attendance_record` |
+| TC-SITE-083 | REQ-12.4 | TS-TIME-004 | Attendance settings are kept | Functional | Local + seed | `test_time.py::test_attendance_settings_are_saved` |
+| TC-SITE-084 | REQ-12.4 | TS-TIME-004 | A future date has no attendance | Boundary | Local + seed | `test_time.py::test_future_attendance_date_shows_no_records` |
+| TC-SITE-085 | REQ-13.1 | TS-CLAIM-001 | An employee cancels a claim | Functional | Local + seed | `test_claim.py::test_employee_can_cancel_a_claim` |
+| TC-SITE-086 | REQ-13.1 | TS-CLAIM-001 | Expenses can be corrected | Functional | Local + seed | `test_claim.py::test_expense_can_be_edited_and_deleted` |
+| TC-SITE-087 | REQ-13.1 | TS-CLAIM-001 | Claims enforce their required fields (2 cases) | Negative | Local + seed | `test_claim.py::test_claim_required_fields` |
+| TC-SITE-088 | REQ-13.1 | TS-CLAIM-001 | An expense amount must be a number | Negative | Local + seed | `test_claim.py::test_expense_amount_must_be_a_number` |
+| TC-SITE-089 | REQ-13.2 | TS-CLAIM-002 | A supervisor approves or rejects a claim (2 cases) | Functional | Local + seed | `test_claim.py::test_supervisor_decides_on_a_claim` |
+| TC-SITE-090 | REQ-13.2 | TS-CLAIM-002 | An administrator creates a claim for an employee | Functional | Local + seed | `test_claim.py::test_admin_can_assign_a_claim` |
+| TC-SITE-091 | REQ-14.1 | TS-PERF-001 | A performance review from start to finish | Functional | Local + seed | `test_performance.py::test_performance_review_from_start_to_finish` |
+| TC-SITE-092 | REQ-14.1 | TS-PERF-001 | Reviews enforce their required fields | Negative | Local + seed | `test_performance.py::test_review_required_fields` |
+| TC-SITE-093 | REQ-14.1 | TS-PERF-001 | Only the employee's supervisor can review them | Security | Local + seed | `test_performance.py::test_review_needs_a_supervisor_relationship` |
+| TC-SITE-094 | REQ-14.2 | TS-PERF-002 | Feedback is logged and read | Functional | Local + seed | `test_performance.py::test_tracker_is_created_logged_and_read_by_the_employee` |
+| TC-SITE-095 | REQ-14.2 | TS-PERF-002 | Trackers enforce their required fields | Negative | Local + seed | `test_performance.py::test_tracker_required_fields` |
+| TC-SITE-096 | REQ-15.1 | TS-DIR-001 | The directory finds an employee | Functional | Local + seed | `test_people_and_posts.py::test_directory_finds_an_employee` |
+| TC-SITE-097 | REQ-15.1 | TS-DIR-001 | The directory filters by job title | Functional | Local + seed | `test_people_and_posts.py::test_directory_filters_by_job_title` |
+| TC-SITE-098 | REQ-15.2 | TS-BUZZ-001 | A colleague likes and comments on a post | Functional | Local + seed | `test_people_and_posts.py::test_post_is_seen_liked_and_commented_on_by_a_colleague` |
+| TC-SITE-099 | REQ-15.2 | TS-BUZZ-001 | Authors can edit and delete their posts | Functional | Local + seed | `test_people_and_posts.py::test_post_can_be_edited_and_deleted_by_its_author` |
+| TC-SITE-100 | REQ-16.1 | TS-MAINT-001 | Maintenance refuses a wrong password | Security | Local + seed | `test_people_and_posts.py::test_maintenance_refuses_a_wrong_password` |
+| TC-SITE-101 | REQ-16.2 | TS-MAINT-002 | A former employee's data can be purged | Functional | Local + seed | `test_people_and_posts.py::test_former_employee_can_be_purged` |
+| TC-SITE-102 | REQ-16.2 | TS-MAINT-002 | A current employee can't be purged | Security | Local + seed | `test_people_and_posts.py::test_current_employee_cannot_be_purged` |
+| TC-SITE-103 | REQ-16.2 | TS-MAINT-002 | Candidates' data can be purged | Functional | Local + seed | `test_people_and_posts.py::test_candidates_of_a_vacancy_can_be_purged` |
+| TC-SITE-104 | REQ-16.2 | TS-MAINT-002 | An employee's data can be downloaded | Functional | Local + seed | `test_people_and_posts.py::test_employee_data_can_be_downloaded` |
+| TC-SITE-105 | REQ-17.1 | TS-SITE-001 | Every screen opens (124 cases) | Functional | Local + seed | `test_every_screen.py::test_screen_opens` |
+| TC-SITE-106 | REQ-17.2 | TS-SITE-002 | Employees don't see administrator menus | Security | Local + seed | `test_sign_in_and_dashboard.py::test_employee_sees_only_their_own_menus` |
+| TC-SITE-107 | REQ-17.2 | TS-SITE-002 | Employees can't open administrator screens by address (8 cases) | Security | Local + seed | `test_sign_in_and_dashboard.py::test_employee_cannot_open_admin_screens` |

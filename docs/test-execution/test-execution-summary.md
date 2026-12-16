@@ -17,7 +17,7 @@
 
 ## Summary
 
-Of 67 test cases, 60 passed and two failed because of known, open defects. Three were run but aren't verified, because their tests don't check the expected result. Two haven't been run yet.
+Of 174 test cases, 168 passed and five failed because of known, open defects. One was run but isn't verified, because it needs a person to review the layout.
 
 The most important open issue is **BUG-ORANGEHRM-002** (High severity): an incomplete API request can erase an employee's job details while reporting success.
 
@@ -27,24 +27,23 @@ The most important open issue is **BUG-ORANGEHRM-002** (High severity): an incom
 
 | Metric | Count |
 |---|---:|
-| Total test cases | 67 |
-| Passed | 60 |
-| Failed (known defects) | 2 |
-| Not verified | 3 |
+| Total test cases | 174 |
+| Passed | 168 |
+| Failed (known defects) | 5 |
+| Not verified | 1 |
 | Blocked | 0 |
-| Not run | 2 |
+| Not run | 0 |
 
 | Test case | Status | Reason |
 |---|---|---|
 | TC-API-024 | Failed | BUG-ORANGEHRM-002 |
 | TC-API-025 | Failed | BUG-ORANGEHRM-001 |
-| TC-LEAVE-002 | Not verified | The test doesn't submit an empty form, so it doesn't prove the fields are required |
-| TC-PIM-005 | Not verified | The test checks that the Search button is there, but doesn't search |
+| TC-SITE-019 | Failed | BUG-ORANGEHRM-003 |
+| TC-SITE-020 | Failed | BUG-ORANGEHRM-004 |
+| TC-SITE-045 | Failed | BUG-ORANGEHRM-005 |
 | TC-UI-001 | Not verified | Layout screenshots need a person to review them |
-| TC-LOGIN-004 | Not run | No automated test yet for a blank password on its own |
-| TC-PIM-003 | Not run | No automated test yet for saving a new employee through the form |
 
-Four passed test cases (TC-LOGIN-002, TC-DASH-001, TC-LEAVE-001 and TC-LOGOUT-002) also have one scenario each that isn't verified. The [traceability matrix](../traceability/requirements-traceability-matrix.md#latest-results) lists all 12 unverified scenarios.
+The [traceability matrix](../traceability/requirements-traceability-matrix.md#latest-results) lists the three layout scenarios that aren't verified.
 
 These counts are manual test cases from the matrix. The next table counts automated test results, so the numbers are different: one automated test can cover several test cases, or run several times with different inputs.
 
@@ -58,12 +57,13 @@ These counts are manual test cases from the matrix. The next table counts automa
 | Browser, Firefox | 26 passed, 5 skipped | 31 passed |
 | Browser, WebKit | 26 passed, 5 skipped | 31 passed |
 | API | 21 passed, 47 skipped, 1 expected failure | 67 passed, 2 expected failures |
+| Full-site browser tests, Chromium | Not run there (they change data) | 381 passed, 3 expected failures |
 
 Skipped tests create data or need prepared accounts, so they don't run on the shared demo. All of them ran locally.
 
 ### Final check against the public demo
 
-The full suite was then run once more as a single command (`python -m pytest -n 3`), in Chromium:
+Before the full-site tests were added, the suite was run once more as a single command (`python -m pytest -n 3`), in Chromium:
 
 | Passed | Failed | Skipped | Expected failure | Retries | Time |
 |---:|---:|---:|---:|---:|---|
@@ -83,20 +83,24 @@ Earlier the same day, TC-VAL-002 failed on the demo because the site's date form
 |---|---:|
 | Critical | 0 |
 | High | 1 |
-| Medium | 0 |
+| Medium | 3 |
 | Low | 1 |
 
 | Defect | Severity | Priority | Status |
 |---|---|---|---|
 | [BUG-ORANGEHRM-001](../bug-reports/BUG-ORANGEHRM-001-nonexistent-employee-returns-422-instead-of-404.md): wrong error for a missing employee | Low | Low | New |
 | [BUG-ORANGEHRM-002](../bug-reports/BUG-ORANGEHRM-002-malformed-json-body-silently-treated-as-empty.md): malformed request erases job details | High | Medium | New |
+| [BUG-ORANGEHRM-003](../bug-reports/BUG-ORANGEHRM-003-education-record-cannot-be-deleted.md): education records can't be deleted | Medium | Medium | New |
+| [BUG-ORANGEHRM-004](../bug-reports/BUG-ORANGEHRM-004-membership-without-amount-cannot-be-edited.md): a membership without an amount can't be edited | Medium | Medium | New |
+| [BUG-ORANGEHRM-005](../bug-reports/BUG-ORANGEHRM-005-organization-unit-without-description-cannot-be-edited.md): an organization unit with only a name can't be edited | Medium | Medium | New |
 
 ---
 
 ## Remaining Risks
 
-- TC-LOGIN-004 and TC-PIM-003 haven't been run.
-- 12 scenarios aren't verified, including the Back button after logout (TS-LOGOUT-004), which affects data security.
+- The full-site tests were run in Chromium only, and only against a local OrangeHRM.
+- Email, LDAP sign-in and team-chat notifications weren't tested beyond their forms, because they need other servers.
+- Three layout scenarios need a person to review the screenshots.
 - Performance, accessibility and Linux weren't tested.
 - Some passing tests only confirm that a screen opens. The **Limits** notes in the [test knowledge base](../knowledge-base/README.md) say what each test doesn't prove.
 
