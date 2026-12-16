@@ -9,12 +9,14 @@ from datetime import datetime
 
 import pytest
 from dotenv import load_dotenv
-from playwright.sync_api import Playwright
+from typing import Iterator
+
+from playwright.sync_api import APIRequestContext, Playwright
 
 from pages.dashboard_page import DashboardPage
 from pages.login_page import LoginPage
 from utils import screenshot_helper
-from utils.api_client import ApiLoginError, is_local, open_session
+from utils.api_client import API, ApiLoginError, is_local, open_session
 
 
 logger = logging.getLogger(__name__)
@@ -89,6 +91,28 @@ def seed_loaded(local_only: None, playwright: Playwright, base_url: str, seed_pa
         open_session(playwright, base_url, "seed.admin", seed_password).dispose()
     except ApiLoginError:
         pytest.skip("seed accounts not found: run `python scripts/seed_local_data.py` first")
+
+
+@pytest.fixture(scope="session")
+def api_admin(playwright: Playwright, base_url: str, mock_data: dict) -> Iterator[APIRequestContext]:
+    """Authenticated admin API session (credentials from .env via ``mock_data``)."""
+    creds = mock_data["users"]["valid_admin"]
+    ctx = open_session(playwright, base_url, creds["username"], creds["password"])
+    yield ctx
+    ctx.dispose()
+
+
+@pytest.fixture
+def cleanup(api_admin: APIRequestContext, local_only: None) -> Iterator[dict[str, list[int]]]:
+    """Register ids created by a test; they are deleted afterwards even if the test fails."""
+    created: dict[str, list[int]] = {"pim/employees": [], "admin/job-titles": [], "admin/users": []}
+    yield created
+    for path, ids in created.items():
+        if not ids:
+            continue
+        resp = api_admin.fetch(f"{API}/{path}", method="DELETE", data={"ids": ids})
+        if resp.status not in (200, 404):  # 404 = the test already deleted it
+            logger.warning("cleanup of %s %s returned HTTP %s", path, ids, resp.status)
 
 
 @pytest.fixture

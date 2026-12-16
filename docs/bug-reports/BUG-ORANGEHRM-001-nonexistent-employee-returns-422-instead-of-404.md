@@ -30,7 +30,7 @@ REQ-11.3 (API Input Validation)
 
 ## Related Test Case
 
-TC-API-009 (case id `nonexistent-employee`, `tests/api/test_api_validation.py`). That test currently asserts the 422, so it documents the behaviour described here rather than the expected one.
+TC-API-025 (`tests/api/test_api_validation.py`), a strict `xfail` test asserting the expected 404.
 
 ## Severity
 
@@ -154,4 +154,4 @@ New
 
 **Impact:** low. A client cannot tell "this employee was deleted" from "I sent a bad id", so generic error handling that keys off 404 will not work for employee endpoints. No data is exposed or changed.
 
-**Not yet automated as an expected-failure test.** TC-API-009 currently passes because it asserts the current 422.
+**Automated as a strict expected-failure test:** TC-API-025.

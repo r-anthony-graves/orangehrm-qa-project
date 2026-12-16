@@ -28,14 +28,14 @@ Last automated run: 2026-06-25 — 18/18 automated tests passed (`python -m pyte
 | REQ-3.3 | Search Employee by ID | Epic 3 PIM | Medium | TS-PIM-007 | TC-PIM-005 | Screenshot | Pass |
 | REQ-3.3 | No Records Search Message | Epic 3 PIM | Medium | TS-PIM-008 | TC-PIM-005 | Screenshot | Pass |
 | REQ-3.4 | Edit Employee Information | Epic 3 PIM | Medium | TS-PIM-009 | TC-PIM-006 | Screenshot | Pass |
-| REQ-3.4 | Save Employee Updates | Epic 3 PIM | Medium | TS-PIM-010 | Future TC-PIM-007 | Screenshot | Deferred |
+| REQ-3.4 | Save Employee Updates | Epic 3 PIM | Medium | TS-PIM-010 | TC-PIM-007 | Screenshot | Pass |
 | REQ-4.1 | View System Users | Epic 4 Admin User Management | High | TS-ADMIN-001 | TC-ADMIN-001 | Screenshot | Pass |
 | REQ-4.1 | System Users List | Epic 4 Admin User Management | High | TS-ADMIN-002 | TC-ADMIN-002 | Screenshot | Pass |
-| REQ-4.1 | Search/Filter System Users | Epic 4 Admin User Management | Medium | TS-ADMIN-003 | Future TC-ADMIN-004 | Screenshot | Deferred |
+| REQ-4.1 | Search/Filter System Users | Epic 4 Admin User Management | Medium | TS-ADMIN-003 | TC-ADMIN-004 | Screenshot | Pass |
 | REQ-4.2 | Add System User | Epic 4 Admin User Management | High | TS-ADMIN-004 | TC-ADMIN-005 | Screenshot | Pass |
-| REQ-4.2 | Create System User | Epic 4 Admin User Management | High | TS-ADMIN-005 | Future TC-ADMIN-006 | Screenshot | Deferred |
+| REQ-4.2 | Create System User | Epic 4 Admin User Management | High | TS-ADMIN-005 | TC-ADMIN-006 | Screenshot | Pass |
 | REQ-4.3 | Required Fields for New User | Epic 4 Admin User Management | High | TS-ADMIN-006 | TC-ADMIN-003 | Screenshot | Pass |
-| REQ-4.3 | Password Mismatch Validation | Epic 4 Admin User Management | High | TS-ADMIN-007 | Future TC-ADMIN-007 | Screenshot | Deferred |
+| REQ-4.3 | Password Mismatch Validation | Epic 4 Admin User Management | High | TS-ADMIN-007 | TC-ADMIN-007 | Screenshot | Pass |
 | REQ-5.1 | View Leave Module | Epic 5 Leave Management | High | TS-LEAVE-001 | TC-LEAVE-001 | Screenshot | Pass |
 | REQ-5.1 | Leave Options Visible | Epic 5 Leave Management | Medium | TS-LEAVE-002 | TC-LEAVE-001 | Screenshot | Pass |
 | REQ-5.2 | Apply for Leave | Epic 5 Leave Management | High | TS-LEAVE-003 | TC-LEAVE-003 | Screenshot | Pass |
@@ -45,23 +45,23 @@ Last automated run: 2026-06-25 — 18/18 automated tests passed (`python -m pyte
 | REQ-5.4 | Approve Leave Request | Epic 5 Leave Management | High | TS-LEAVE-007 | TC-LEAVE-005 | Screenshot | Pass |
 | REQ-6.1 | View Recruitment Candidates | Epic 6 Recruitment | Medium | TS-REC-001 | TC-REC-001 | Screenshot | Pass |
 | REQ-6.1 | Candidate Records Page Loads | Epic 6 Recruitment | Medium | TS-REC-002 | TC-REC-001 | Screenshot | Pass |
-| REQ-6.1 | Search/Filter Candidates | Epic 6 Recruitment | Medium | TS-REC-003 | Future TC-REC-003 | Screenshot | Deferred |
+| REQ-6.1 | Search/Filter Candidates | Epic 6 Recruitment | Medium | TS-REC-003 | TC-REC-003 | Screenshot | Pass |
 | REQ-6.2 | Add Candidate | Epic 6 Recruitment | Medium | TS-REC-004 | TC-REC-002 | Screenshot | Pass |
-| REQ-6.2 | Save Candidate Record | Epic 6 Recruitment | Medium | TS-REC-005 | Future TC-REC-004 | Screenshot | Deferred |
+| REQ-6.2 | Save Candidate Record | Epic 6 Recruitment | Medium | TS-REC-005 | TC-REC-004 | Screenshot | Pass |
 | REQ-7.1 | View Personal Information | Epic 7 My Info | Medium | TS-MYINFO-001 | TC-MYINFO-001 | Screenshot | Pass |
 | REQ-7.1 | Personal Information Readable | Epic 7 My Info | Medium | TS-MYINFO-002 | TC-MYINFO-001 | Screenshot | Pass |
 | REQ-7.2 | Update Personal Information | Epic 7 My Info | Medium | TS-MYINFO-003 | TC-MYINFO-002 | Screenshot | Pass |
-| REQ-7.2 | Saved Personal Information Persists | Epic 7 My Info | Medium | TS-MYINFO-004 | Future TC-MYINFO-003 | Screenshot | Deferred |
+| REQ-7.2 | Saved Personal Information Persists | Epic 7 My Info | Medium | TS-MYINFO-004 | TC-MYINFO-003 | Screenshot | Pass |
 | REQ-8.1 | Required Field Validation | Epic 8 Validation and Error Handling | High | TS-VAL-001 | TC-VAL-001 | Screenshot | Pass |
 | REQ-8.1 | Incomplete Forms Not Saved | Epic 8 Validation and Error Handling | High | TS-VAL-002 | TC-VAL-001 | Screenshot | Pass |
-| REQ-8.2 | Invalid Date Validation | Epic 8 Validation and Error Handling | Medium | TS-VAL-003 | Future TC-VAL-002 | Screenshot | Deferred |
-| REQ-8.2 | Invalid Email Validation | Epic 8 Validation and Error Handling | Medium | TS-VAL-004 | Future TC-VAL-003 | Screenshot | Deferred |
+| REQ-8.2 | Invalid Date Validation | Epic 8 Validation and Error Handling | Medium | TS-VAL-003 | TC-VAL-002 | Screenshot | Pass |
+| REQ-8.2 | Invalid Email Validation | Epic 8 Validation and Error Handling | Medium | TS-VAL-004 | TC-VAL-003 | Screenshot | Pass |
 | REQ-8.2 | Password Rules Validation | Epic 8 Validation and Error Handling | Medium | TS-VAL-005 | TC-VAL-004 | Screenshot | Pass |
 | REQ-9.1 | Page Layout Consistency | Epic 9 UI and Usability | Low | TS-UI-001 | TC-UI-001 | Screenshot | Pass |
 | REQ-9.1 | Button and Field Alignment | Epic 9 UI and Usability | Low | TS-UI-002 | TC-UI-001 | Screenshot | Pass |
 | REQ-9.1 | Text Readability | Epic 9 UI and Usability | Low | TS-UI-003 | TC-UI-001 | Screenshot | Pass |
-| REQ-9.2 | Save Button Functionality | Epic 9 UI and Usability | Medium | TS-UI-004 | Future TC-UI-002 | Screenshot | Deferred |
-| REQ-9.2 | Cancel Button Functionality | Epic 9 UI and Usability | Medium | TS-UI-005 | Future TC-UI-003 | Screenshot | Deferred |
+| REQ-9.2 | Save Button Functionality | Epic 9 UI and Usability | Medium | TS-UI-004 | TC-UI-002 | Screenshot | Pass |
+| REQ-9.2 | Cancel Button Functionality | Epic 9 UI and Usability | Medium | TS-UI-005 | TC-UI-003 | Screenshot | Pass |
 | REQ-9.2 | Reset Button Functionality | Epic 9 UI and Usability | Medium | TS-UI-006 | TC-UI-004 | Screenshot | Pass |
 | REQ-10.1 | User Logout | Epic 10 Logout and Session Handling | High | TS-LOGOUT-001 | TC-LOGOUT-001 | Screenshot | Pass |
 | REQ-10.1 | Redirect to Login After Logout | Epic 10 Logout and Session Handling | High | TS-LOGOUT-002 | TC-LOGOUT-001 | Screenshot | Pass |
@@ -69,9 +69,11 @@ Last automated run: 2026-06-25 — 18/18 automated tests passed (`python -m pyte
 | REQ-10.2 | Back Button Does Not Expose Data | Epic 10 Logout and Session Handling | High | TS-LOGOUT-004 | TC-LOGOUT-002 | Screenshot | Pass |
 | REQ-11.1 | Authenticated API Access | Epic 11 REST API | High | TS-API-001 | TC-API-001 to TC-API-003 | Test report | Pass |
 | REQ-11.2 | Consistent API Response Contract | Epic 11 REST API | Medium | TS-API-002 | TC-API-004 to TC-API-008 | Test report | Pass |
-| REQ-11.3 | API Input Validation | Epic 11 REST API | High | TS-API-003 | TC-API-009 to TC-API-012 | Test report | Pass (defects open: BUG-ORANGEHRM-001, BUG-ORANGEHRM-002) |
+| REQ-11.3 | API Input Validation | Epic 11 REST API | High | TS-API-003 | TC-API-009 to TC-API-012, TC-API-024, TC-API-025 | Test report | Pass (defects open: BUG-ORANGEHRM-001, BUG-ORANGEHRM-002; TC-API-024/025 are strict xfail until fixed) |
 | REQ-11.4 | Data Lifecycle and Integrity | Epic 11 REST API | Medium | TS-API-004 | TC-API-013 to TC-API-015 | Test report | Pass |
 | REQ-11.5 | Role-Based API Access | Epic 11 REST API | High | TS-API-005 | TC-API-016 to TC-API-023 | Test report | Pass |
+
+E2e tests added 2026-12-16 (Admin users, Recruitment, personal details; `tests/test_admin_users.py`, `tests/test_recruitment.py`, `tests/test_personal_details.py`), last run 2026-12-15: 13/13 `-m e2e` tests passed against a local OrangeHRM 5.9.1 (localhost:8080). Writing tests (TC-ADMIN-006, TC-REC-004, TC-MYINFO-003/TC-UI-002, TC-PIM-007) are local-only and skip against the public demo. TC-API-024/025 are strict `xfail` (expected failures) until BUG-ORANGEHRM-002/001 are fixed.
 
 Leave workflow (TC-LEAVE-004/005), last run 2026-12-15: passed against a local instance with seed data; skipped (local-only) against the public demo.
 
@@ -85,8 +87,8 @@ API suite (Epic 11), last run 2026-12-15: 68/68 passed against a local instance 
 |---|---:|
 | Requirements Covered | 31 |
 | Test Scenarios Mapped | 62 |
-| Detailed Test Cases Created | 48 |
-| Future Test Cases Identified | 12 |
+| Detailed Test Cases Created | 61 |
+| Future Test Cases Identified | 0 |
 | Screenshot Evidence Required | Yes |
 
 ---
