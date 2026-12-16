@@ -74,10 +74,20 @@ keep the session cookie), so it needs no OAuth token and can switch between empl
 create or change data clean it up at the end. A collection script refuses any host other than localhost. If a run stops
 half-way, the clean-up requests at the end of that folder have not run, so check for leftovers.
 
-**Verified:** every request was run against the local stack by a small stand-in runner that sends the requests in order
-with one cookie jar and executes the `pm.test` scripts in Node: 340 assertions, 0 failed; each folder also passed on its
-own. Removing the approval step or using a wrong password made it fail, and pointing it at the public demo sent no
-requests. **Not verified:** the Postman app's import and Collection Runner.
+To run the whole collection from a terminal, use the Postman CLI, with `SEED_USER_PASSWORD` set as for the
+[API suite](#api-suite):
+
+```powershell
+postman collection run "postman/collections/OrangeHRM - User Stories.postman_collection.json" `
+  -e "postman/environments/OrangeHRM Local.postman_environment.json" `
+  --env-var "seedPassword=$env:SEED_USER_PASSWORD" --no-report-events
+```
+
+**Verified 2026-12-16** against the local stack with Postman CLI 1.102.0: 28 folders, 180 requests, 340 checks, 0 failed.
+
+Before that, a small stand-in runner (one cookie jar, `pm.test` scripts run in Node) gave the same totals, and each folder
+also passed on its own. Removing the approval step or using a wrong password made it fail, and pointing it at the public
+demo sent no requests. **Not verified:** the Postman app's import and Collection Runner.
 
 ## What each request asserts
 
