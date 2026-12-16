@@ -37,20 +37,24 @@ failures: [BUG-ORANGEHRM-001](../bug-reports/BUG-ORANGEHRM-001-nonexistent-emplo
 (TC-API-025) and [BUG-ORANGEHRM-002](../bug-reports/BUG-ORANGEHRM-002-malformed-json-body-silently-treated-as-empty.md)
 (TC-API-024).
 
-To run it from a terminal with [Newman](https://github.com/postmanlabs/newman) (not tested here):
+To run it from a terminal, use the [Postman CLI](https://learning.postman.com/docs/postman-cli/postman-cli-overview/)
+(`npm install -g postman-cli`). No Postman account is needed:
 
 ```powershell
-newman run "postman/collections/OrangeHRM - API Suite.postman_collection.json" `
+postman collection run "postman/collections/OrangeHRM - API Suite.postman_collection.json" `
   -e "postman/environments/OrangeHRM Local.postman_environment.json" `
-  --env-var "seedPassword=$env:SEED_USER_PASSWORD"
+  --env-var "seedPassword=$env:SEED_USER_PASSWORD" --no-report-events
 ```
 
-Set `SEED_USER_PASSWORD` in that window first, to the password the seed script used.
+Set `SEED_USER_PASSWORD` in that window first, to the password the seed script used. `--no-report-events` stops the CLI
+from sending run results to Postman's API Catalog, which it does by default.
 
-**Verified 2026-12-16** against local OrangeHRM 5.9.1 in the Postman app, when the suite also had a check for each known
-defect: all 97 other checks passed, and those two failed. The two checks were then removed, and the shorter suite hasn't
-been run again. In a small stand-in runner, a wrong password made the suite fail, and pointed at the public demo it sent no
-requests. **Not verified:** Newman.
+**Verified 2026-12-16** against the local stack with Postman CLI 1.102.0: 46 requests, 97 checks, 0 failed.
+
+Earlier the same day, the suite ran in the Postman app against OrangeHRM 5.9.1 with an extra check for each known defect:
+the other 97 checks passed and those two failed, so the two were removed. In a small stand-in runner, a wrong password
+made the suite fail, and pointed at the public demo it sent no requests. **Not verified:** Newman, and the shortened suite
+in the Postman app.
 
 ## User story collection
 
