@@ -17,7 +17,7 @@
 
 ## Summary
 
-All 65 test cases that were run behaved as expected, apart from two that fail because of known, open defects. Two test cases haven't been run yet.
+Of 67 test cases, 60 passed and two failed because of known, open defects. Three were run but aren't verified, because their tests don't check the expected result. Two haven't been run yet.
 
 The most important open issue is **BUG-ORANGEHRM-002** (High severity): an incomplete API request can erase an employee's job details while reporting success.
 
@@ -28,8 +28,9 @@ The most important open issue is **BUG-ORANGEHRM-002** (High severity): an incom
 | Metric | Count |
 |---|---:|
 | Total test cases | 67 |
-| Passed | 63 |
+| Passed | 60 |
 | Failed (known defects) | 2 |
+| Not verified | 3 |
 | Blocked | 0 |
 | Not run | 2 |
 
@@ -37,10 +38,15 @@ The most important open issue is **BUG-ORANGEHRM-002** (High severity): an incom
 |---|---|---|
 | TC-API-024 | Failed | BUG-ORANGEHRM-002 |
 | TC-API-025 | Failed | BUG-ORANGEHRM-001 |
+| TC-LEAVE-002 | Not verified | The test doesn't submit an empty form, so it doesn't prove the fields are required |
+| TC-PIM-005 | Not verified | The test checks that the Search button is there, but doesn't search |
+| TC-UI-001 | Not verified | Layout screenshots need a person to review them |
 | TC-LOGIN-004 | Not run | No automated test yet for a blank password on its own |
 | TC-PIM-003 | Not run | No automated test yet for saving a new employee through the form |
 
-These counts are manual test cases from the [traceability matrix](../traceability/requirements-traceability-matrix.md). The next table counts automated test results, so the numbers are different: one automated test can cover several test cases, or run several times with different inputs.
+Four passed test cases (TC-LOGIN-002, TC-DASH-001, TC-LEAVE-001 and TC-LOGOUT-002) also have one scenario each that isn't verified. The [traceability matrix](../traceability/requirements-traceability-matrix.md#latest-results) lists all 12 unverified scenarios.
+
+These counts are manual test cases from the matrix. The next table counts automated test results, so the numbers are different: one automated test can cover several test cases, or run several times with different inputs.
 
 ---
 
@@ -90,6 +96,7 @@ Earlier the same day, TC-VAL-002 failed on the demo because the site's date form
 ## Remaining Risks
 
 - TC-LOGIN-004 and TC-PIM-003 haven't been run.
+- 12 scenarios aren't verified, including the Back button after logout (TS-LOGOUT-004), which affects data security.
 - Performance, accessibility and Linux weren't tested.
 - Some passing tests only confirm that a screen opens. The **Limits** notes in the [test knowledge base](../knowledge-base/README.md) say what each test doesn't prove.
 
