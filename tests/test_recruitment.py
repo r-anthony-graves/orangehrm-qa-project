@@ -7,6 +7,7 @@ writes data, so it is local-only and the candidate is deleted through the API in
 from __future__ import annotations
 
 import logging
+import re
 
 import pytest
 from playwright.sync_api import expect
@@ -24,14 +25,15 @@ def test_candidate_search_with_no_match_then_reset(logged_in_page, unique_suffix
     """TC-REC-003: filtering to nothing says so, and Reset restores the unfiltered form (REQ-6.1)."""
     rec = RecruitmentPage(logged_in_page)
     rec.open_candidates()
-    rec.field("Candidate Name").locator("input").fill(f"zz{unique_suffix}")
+    # Candidate Name is an autocomplete (free text is ignored), so filter on Keywords instead.
+    rec.field("Keywords").locator("input").fill(f"zz{unique_suffix}")
     rec.click_button("Search")
 
     expect(logged_in_page.get_by_text("No Records Found").first).to_be_visible()
     take_requirement_screenshot(logged_in_page, "REQ-6.1", "TC-REC-003", "candidate_search_no_match")
 
     rec.click_button("Reset")
-    expect(rec.field("Candidate Name").locator("input")).to_have_value("")
+    expect(rec.field("Keywords").locator("input")).to_have_value("")
 
 
 @pytest.mark.e2e
@@ -41,7 +43,7 @@ def test_invalid_filter_date_is_rejected(logged_in_page):
     rec = RecruitmentPage(logged_in_page)
     rec.open_candidates()
 
-    rec.field("From").locator("input").first.fill("not-a-date")
+    logged_in_page.get_by_role("textbox", name="From").fill("not-a-date")
     rec.field("Keywords").locator("input").click()  # blur to trigger validation
 
     expect(logged_in_page.get_by_text("Should be a valid date in yyyy-mm-dd format").first).to_be_visible()
@@ -73,7 +75,7 @@ def test_cancel_add_candidate_returns_to_list_without_saving(logged_in_page):
     rec.click_button("Cancel")
 
     rec.verify_heading("Candidates")
-    expect(logged_in_page).to_have_url(lambda url: "addCandidate" not in url)
+    expect(logged_in_page).to_have_url(re.compile(r"^(?!.*addCandidate)"))
     take_requirement_screenshot(logged_in_page, "REQ-9.2", "TC-UI-003", "cancel_button")
 
 

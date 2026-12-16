@@ -6,16 +6,12 @@ demo. Creating a user writes data, so it is local-only and removes the user in t
 
 from __future__ import annotations
 
-import logging
-
 import pytest
 from playwright.sync_api import expect
 
 from pages.admin_page import AdminPage
 from utils.api_client import API, expect_status, get_json
 from utils.screenshot_helper import take_requirement_screenshot
-
-logger = logging.getLogger(__name__)
 
 
 @pytest.mark.e2e
@@ -74,20 +70,9 @@ def test_add_user_password_mismatch_is_rejected(logged_in_page, mock_data):
     take_requirement_screenshot(logged_in_page, "REQ-4.3", "TC-ADMIN-007", "password_mismatch")
 
 
-@pytest.fixture
-def created_user_ids(api_admin, local_only):
-    """Ids of system users created by a test; deleted afterwards even if the test fails."""
-    ids: list[int] = []
-    yield ids
-    if ids:
-        resp = api_admin.fetch(f"{API}/admin/users", method="DELETE", data={"ids": ids})
-        if resp.status not in (200, 404):
-            logger.warning("cleanup of users %s returned HTTP %s", ids, resp.status)
-
-
 @pytest.mark.e2e
 @pytest.mark.regression
-def test_create_system_user_then_find_it(logged_in_page, api_admin, created_user_ids, unique_suffix):
+def test_create_system_user_then_find_it(logged_in_page, api_admin, cleanup, unique_suffix):
     """TC-ADMIN-006: a user created through the form is saved and can be found (REQ-4.2)."""
     employee = get_json(api_admin, "pim/employees", limit=1)["data"][0]
     employee_name = employee["firstName"]
@@ -106,7 +91,7 @@ def test_create_system_user_then_find_it(logged_in_page, api_admin, created_user
     admin.verify_heading("User Management")
     users = expect_status(api_admin.get(f"{API}/admin/users", params={"username": username}), 200).json()["data"]
     assert [u["userName"] for u in users] == [username], "the saved user is missing from the API"
-    created_user_ids.append(users[0]["id"])
+    cleanup["admin/users"].append(users[0]["id"])
     admin.search_username(username)
     admin.verify_user_listed(username)
     take_requirement_screenshot(logged_in_page, "REQ-4.2", "TC-ADMIN-006", "system_user_created")
