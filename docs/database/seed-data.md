@@ -43,7 +43,7 @@ Verified by logging in as each user: the role-specific API responds for that use
 
 ## OAuth client for Postman
 
-The script also ensures one **public** OAuth 2.0 client named `OrangeHRM QA - Postman collections` (Authorization Code + PKCE, redirect `https://oauth.pstmn.io/v1/callback`, no secret) and logs its `clientId`. That value is the `{{clientId}}` variable in `postman/environments/OrangeHRM Local.environment.yaml`. The client is created with `confidential: false` explicitly, because the API treats an omitted value as confidential, which makes the token endpoint demand a secret. See `docs/test-execution/postman-collections.md`.
+The script also ensures one **public** OAuth 2.0 client named `OrangeHRM QA - Postman collections` (Authorization Code + PKCE, redirect `https://oauth.pstmn.io/v1/callback`, no secret) and logs its `clientId`. That value is the `{{clientId}}` variable in `postman/environments/OrangeHRM Local.postman_environment.json`. The client is created with `confidential: false` explicitly, because the API treats an omitted value as confidential, which makes the token endpoint demand a secret. See `docs/test-execution/postman-collections.md`.
 
 ## Notes
 

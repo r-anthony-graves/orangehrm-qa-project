@@ -46,7 +46,7 @@ DEFAULT_SEED_PASSWORD = "Seed#Test2026x"
 
 # OAuth2 client used by the Postman collections in postman/collections (Authorization Code + PKCE).
 # Public client (no secret to commit). The server generates the clientId; it is logged on every run
-# and must be pasted into postman/environments/OrangeHRM Local.environment.yaml (`clientId`).
+# and must be set as `clientId` in the imported Postman environment (postman/environments/).
 OAUTH_CLIENT_NAME = "OrangeHRM QA - Postman collections"
 OAUTH_REDIRECT_URI = "https://oauth.pstmn.io/v1/callback"
 

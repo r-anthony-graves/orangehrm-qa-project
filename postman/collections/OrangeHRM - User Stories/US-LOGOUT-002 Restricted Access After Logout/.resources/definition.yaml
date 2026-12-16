@@ -1,7 +1,0 @@
-$kind: collection
-name: "US-LOGOUT-002 Restricted Access After Logout"
-description: |-
-  **As a** system owner, **I want** protected pages to be blocked after logout **so that** nobody can reuse a closed session.
-
-  REQ-10.2. Run the whole folder, in order.
-order: 23000

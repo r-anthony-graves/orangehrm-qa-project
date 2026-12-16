@@ -1,7 +1,0 @@
-$kind: collection
-name: "US-API-002 Consistent API Response Contract"
-description: |-
-  **As a** API consumer, **I want** list responses to follow one documented structure **so that** my client can parse them reliably.
-
-  REQ-11.2. Run the whole folder, in order.
-order: 25000

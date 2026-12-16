@@ -1,7 +1,0 @@
-$kind: collection
-name: "US-API-004 Data Lifecycle and Integrity"
-description: |-
-  **As a** API consumer, **I want** data to stay consistent across create, read, update and delete **so that** integrations can rely on it.
-
-  REQ-11.4. Run the whole folder, in order.
-order: 27000

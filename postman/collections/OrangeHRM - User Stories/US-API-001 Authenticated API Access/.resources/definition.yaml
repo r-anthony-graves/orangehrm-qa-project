@@ -1,7 +1,0 @@
-$kind: collection
-name: "US-API-001 Authenticated API Access"
-description: |-
-  **As a** system owner, **I want** the REST API to serve data only to authenticated callers **so that** data cannot be read anonymously.
-
-  REQ-11.1. Run the whole folder, in order.
-order: 24000

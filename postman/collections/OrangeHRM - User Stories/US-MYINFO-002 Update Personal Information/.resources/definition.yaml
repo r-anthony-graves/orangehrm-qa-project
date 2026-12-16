@@ -1,7 +1,0 @@
-$kind: collection
-name: "US-MYINFO-002 Update Personal Information"
-description: |-
-  **As a** logged-in user, **I want** to update my editable personal details **so that** my record stays current.
-
-  REQ-7.2. Run the whole folder, in order.
-order: 19000

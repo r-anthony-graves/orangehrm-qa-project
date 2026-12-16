@@ -1,7 +1,0 @@
-$kind: collection
-name: "US-ADMIN-003 Required Fields for New User"
-description: |-
-  **As a** system administrator, **I want** required user fields and matching passwords to be enforced **so that** broken accounts are not created.
-
-  REQ-4.3. Run the whole folder, in order.
-order: 11000

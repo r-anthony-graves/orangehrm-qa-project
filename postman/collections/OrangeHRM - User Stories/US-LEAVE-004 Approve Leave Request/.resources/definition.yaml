@@ -1,7 +1,0 @@
-$kind: collection
-name: "US-LEAVE-004 Approve Leave Request"
-description: |-
-  **As a** supervisor, **I want** to approve a direct report's leave request **so that** their time off is confirmed.
-
-  REQ-5.4. Run the whole folder, in order.
-order: 15000

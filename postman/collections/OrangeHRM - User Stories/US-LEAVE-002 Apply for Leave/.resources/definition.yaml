@@ -1,7 +1,0 @@
-$kind: collection
-name: "US-LEAVE-002 Apply for Leave"
-description: |-
-  **As a** employee, **I want** to submit a leave request **so that** my time off can be approved.
-
-  REQ-5.2. Run the whole folder, in order.
-order: 13000

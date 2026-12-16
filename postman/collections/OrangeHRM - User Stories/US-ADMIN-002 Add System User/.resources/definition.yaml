@@ -1,7 +1,0 @@
-$kind: collection
-name: "US-ADMIN-002 Add System User"
-description: |-
-  **As a** system administrator, **I want** to create a system user with a role and status **so that** a person can sign in with the right access.
-
-  REQ-4.2. Run the whole folder, in order.
-order: 10000

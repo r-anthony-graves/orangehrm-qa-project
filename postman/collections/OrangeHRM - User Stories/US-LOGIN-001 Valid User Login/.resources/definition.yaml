@@ -1,7 +1,0 @@
-$kind: collection
-name: "US-LOGIN-001 Valid User Login"
-description: |-
-  **As a** registered user, **I want** to log in with a valid username and password **so that** I can reach my OrangeHRM dashboard.
-
-  REQ-1.1. Run the whole folder, in order.
-order: 1000

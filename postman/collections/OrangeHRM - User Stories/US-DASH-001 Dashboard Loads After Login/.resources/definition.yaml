@@ -1,7 +1,0 @@
-$kind: collection
-name: "US-DASH-001 Dashboard Loads After Login"
-description: |-
-  **As a** logged-in user, **I want** to see the dashboard after signing in **so that** I know the login worked and can start work.
-
-  REQ-2.1. Run the whole folder, in order.
-order: 4000

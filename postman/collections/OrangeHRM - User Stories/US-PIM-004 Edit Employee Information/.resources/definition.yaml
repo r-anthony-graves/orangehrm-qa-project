@@ -1,7 +1,0 @@
-$kind: collection
-name: "US-PIM-004 Edit Employee Information"
-description: |-
-  **As a** HR administrator, **I want** to update an employee's information **so that** records stay accurate.
-
-  REQ-3.4. Run the whole folder, in order.
-order: 8000

@@ -5,8 +5,7 @@ workspace:
 # Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
 
 cloudResources:
-  collections:
-    ../postman/collections/OrangeHRM Open Source - REST API v2 docs: eadc9ed5-e72f-44b0-8c2c-3d4f084fb7a7
+  collections: {}
 
 localResources:
   specs:

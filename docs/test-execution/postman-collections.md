@@ -1,6 +1,7 @@
 # Postman Collections
 
-Two Postman collections, stored as git-native v3 YAML under `postman/collections/`:
+Two Postman collections, each one JSON file (Collection v2.1) under `postman/collections/`. Import them into Postman;
+Local View does not open them in place.
 
 * `OrangeHRM - User Stories`: scenario tests, one folder per user story (next section).
 * `OrangeHRM Open Source - REST API v2 docs`: the REST API v2 reference, 490 requests, one per operation in
@@ -14,15 +15,16 @@ Exhaustive role coverage lives in the pytest suite (`tests/api/`, see [run-optio
 
 ## User story collection
 
-`postman/collections/OrangeHRM - User Stories` has one folder per API-testable user story, named like the stories in
+`postman/collections/OrangeHRM - User Stories.postman_collection.json` has one folder per API-testable user story, named like the stories in
 `jira/` (for example `US-LEAVE-004 Approve Leave Request`): 28 folders, 180 requests. UI-only stories have no folder:
 `US-DASH-002` (menu), `US-UI-001` (layout) and `US-UI-002` (buttons and links).
 
 **To run it**
 
 1. Start the local stack and run `python scripts/seed_local_data.py`.
-2. In the `OrangeHRM Local` environment, set the **current value** of `seedPassword`. Do not save a value into the file.
-3. Run one folder, or the whole collection, with the Collection Runner. Keep the request order inside a folder.
+2. In Postman, **Import** that collection file and `postman/environments/OrangeHRM Local.postman_environment.json`.
+3. In the imported environment, set the **current value** of `seedPassword`. Do not save a value into the file.
+4. Run one folder, or the whole collection, with the Collection Runner. Keep the request order inside a folder.
 
 Each folder signs in through the normal login form as the person in the story (read the CSRF token, post the form,
 keep the session cookie), so it needs no OAuth token and can switch between employee and supervisor. Folders that
@@ -32,7 +34,7 @@ half-way, the clean-up requests at the end of that folder have not run, so check
 **Verified:** every request was run against the local stack by a small stand-in runner that sends the requests in order
 with one cookie jar and executes the `pm.test` scripts in Node: 340 assertions, 0 failed; each folder also passed on its
 own. Removing the approval step or using a wrong password made it fail, and pointing it at the public demo sent no
-requests. **Not verified:** the Postman app's Collection Runner itself, and `postman collection lint`.
+requests. **Not verified:** the Postman app's import and Collection Runner.
 
 ## What each request asserts
 
@@ -53,7 +55,8 @@ response and start with a `// NOTE:` comment: `admin/localization`, `admin/modul
 
 ## Environment and sign-in
 
-`postman/environments/OrangeHRM Local.environment.yaml` holds two variables:
+`postman/environments/OrangeHRM Local.postman_environment.json` holds these variables (plus `seedPassword` for the user
+story collection):
 
 | Variable | Meaning |
 |----------|---------|
@@ -67,7 +70,7 @@ logs the id on every run:
 INFO OAuth clientId for Postman: <32-hex-id>  (redirect URI https://oauth.pstmn.io/v1/callback)
 ```
 
-The id differs per install, so paste yours into the environment file.
+The id differs per install, so set yours in the imported environment.
 
 **The collection's OAuth 2.0 settings do not include a client id.** Before asking for a token, open the collection's
 **Authorization** tab and set:
@@ -85,7 +88,7 @@ grants, so the first token always needs a browser sign-in.
 ## Running requests
 
 1. Start the local stack and run `python scripts/seed_local_data.py` once.
-2. Import `postman/` into Postman (or open the folder in Local View) and select the `OrangeHRM Local` environment.
+2. In Postman, **Import** the collection file and the environment file, then select the `OrangeHRM Local` environment.
 3. Set up sign-in as above.
 4. Replace the placeholders in the request (`:id` path segments, literal `"string"` values) with real data, then send it.
 
@@ -104,8 +107,9 @@ Observed on the local 5.9.1 instance:
 
 ## Verification status
 
-* All 490 request files parse as YAML and all 490 test scripts compile.
+* All 490 test scripts compile. The JSON file was converted from git-native v3 YAML; every request, script, saved
+  example and folder was compared with the YAML source with no differences.
 * Of the 106 `GET` requests with no path id, 60 returned 200 against the local seeded stack: 48 matched the documented
   shape and 12 did not (listed above). The other 46 returned errors with their placeholder values.
 * **Not verified:** everything else was not sent, and nothing has been run in the Postman app or Collection Runner.
-  `postman collection lint` has not been run (no Postman CLI installed).
+  The JSON has not been imported into Postman.
