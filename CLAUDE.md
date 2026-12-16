@@ -46,6 +46,8 @@ Outputs land in `artifacts/reports/` (HTML report `orangehrm_report.html` + `jun
 
 **Jira / Xray export.** `jira/*.csv` and `jira/user-stories.md` are generated from `docs/` by `python scripts/build_jira_export.py`; never edit them by hand. The script fails if a requirement has no story sentence in its `STORIES` table, so add one with each new requirement. Import steps are in `jira/README.md`.
 
+**Test knowledge base** (`docs/knowledge-base/`) is the portfolio-facing, plain-language explanation of every automated test. When you add, rename or remove a test, update its entry and run `python scripts/check_knowledge_base.py`, which fails on missing, stale or incomplete entries and broken links. It cannot check wording, so when a test's behaviour or results change, review that entry's "Limits" and "Latest result" too. Images there are committed and must come from a local instance or be cropped so they show no other people's data from the public demo.
+
 **Two distinct screenshot mechanisms — keep them separate:**
 - `conftest.py`'s `pytest_runtest_makereport` hook captures a `FAILED_*.png` into `artifacts/screenshots/` on any test failure (grabbing `page` from `item.funcargs` during the call phase).
 - `utils/screenshot_helper.take_requirement_screenshot(page, "REQ-x.y", "TC-...", name)` captures **portfolio evidence** into `evidence/screenshots/<REQ-ID>/`, tied to a requirement and test case. Evidence tests carry `@pytest.mark.evidence`.

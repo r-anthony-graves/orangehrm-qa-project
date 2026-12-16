@@ -1,5 +1,7 @@
 # OrangeHRM PyCharm QA Project
 
+**Reviewing this project? Start with the [Test Knowledge Base](docs/knowledge-base/README.md).** It explains every automated test in plain language, what its results mean, and the defects the suite found.
+
 ## Project Purpose
 
 This is a PyCharm-ready QA portfolio project for testing the OrangeHRM demo site using:
@@ -33,6 +35,7 @@ orangehrm-pycharm-qa-project/
 │   ├── screenshots/
 │   └── screen-recordings/
 ├── docs/                       # QA portfolio documentation
+│   ├── knowledge-base/         # Every automated test explained, with results and case studies
 │   ├── requirements/
 │   ├── scope/
 │   ├── test-plan/
@@ -184,6 +187,7 @@ Open this file in your browser to review test results.
 
 ## Main QA Documents
 
+- [`docs/knowledge-base/`](docs/knowledge-base/README.md)
 - `docs/test-plan/orangehrm-test-plan.md`
 - `docs/test-scenarios/test-scenarios.md`
 - `docs/test-cases/orangehrm-test-cases.md`
