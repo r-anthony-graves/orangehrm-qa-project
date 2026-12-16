@@ -509,7 +509,7 @@ _To be completed during execution._
 
 ### Status
 
-_Not Run_
+_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 
 ---
 
@@ -543,7 +543,7 @@ _To be completed during execution._
 
 ### Status
 
-_Not Run_
+_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 
 ---
 
@@ -576,7 +576,7 @@ _To be completed during execution._
 
 ### Status
 
-_Not Run_
+_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 
 ---
 
@@ -609,7 +609,7 @@ _To be completed during execution._
 
 ### Status
 
-_Not Run_
+_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 
 ---
 
@@ -643,7 +643,7 @@ _To be completed during execution._
 
 ### Status
 
-_Not Run_
+_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 
 ---
 
@@ -675,7 +675,7 @@ _To be completed during execution._
 
 ### Status
 
-_Not Run_
+_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 
 ---
 
@@ -708,7 +708,7 @@ _To be completed during execution._
 
 ### Status
 
-_Not Run_
+_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 
 ---
 
@@ -741,7 +741,7 @@ _To be completed during execution._
 
 ### Status
 
-_Not Run_
+_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 
 ---
 
@@ -774,7 +774,7 @@ _To be completed during execution._
 
 ### Status
 
-_Not Run_
+_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 
 ---
 
@@ -806,7 +806,7 @@ _To be completed during execution._
 
 ### Status
 
-_Not Run_
+_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 
 ---
 
@@ -839,7 +839,7 @@ _To be completed during execution._
 
 ### Status
 
-_Not Run_
+_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 
 ---
 
