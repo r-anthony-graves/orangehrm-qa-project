@@ -1,19 +1,59 @@
-# OrangeHRM PyCharm QA Project
+# OrangeHRM Test Automation Portfolio
 
-**Reviewing this project? Start with the [Test Knowledge Base](docs/knowledge-base/README.md).** It explains every automated test in plain language, what its results mean, and the defects the suite found.
+Automated browser and API tests for [OrangeHRM](https://www.orangehrm.com/), an open-source HR system, with the QA documents behind them. The suite covers all 12 OrangeHRM modules and has found five defects.
 
-## Project Purpose
+**Tools:** Python, pytest, Playwright, Postman, Jira/Xray import files
 
-This is a PyCharm-ready QA portfolio project for testing the OrangeHRM demo site using:
+## Results
 
-- Python
-- pytest
-- Playwright
-- pytest-html
-- Manual QA documentation
-- Screenshot evidence
+161 tests produce 484 results, because some run once for each of several inputs. Last full run: December 16, 2026, in Chromium against a local OrangeHRM 5.9.1.
 
-The project is structured so you can open the root folder directly in PyCharm and run tests from the `tests/` folder.
+| Passed | Failed unexpectedly | Expected failures |
+|---:|---:|---:|
+| 479 | 0 | 5 |
+
+Each expected failure is a test for one of the defects below. If a defect is fixed, its test reports it.
+
+## Defects found
+
+| Defect | Severity |
+|---|---|
+| [An incomplete API request erases an employee's job details and reports success](docs/bug-reports/BUG-ORANGEHRM-002-malformed-json-body-silently-treated-as-empty.md) | High |
+| [An education record can't be deleted from an employee's profile](docs/bug-reports/BUG-ORANGEHRM-003-education-record-cannot-be-deleted.md) | Medium |
+| [A membership saved without an amount can't be edited](docs/bug-reports/BUG-ORANGEHRM-004-membership-without-amount-cannot-be-edited.md) | Medium |
+| [An organization unit saved with only a name can't be edited](docs/bug-reports/BUG-ORANGEHRM-005-organization-unit-without-description-cannot-be-edited.md) | Medium |
+| [The API gives the wrong error for an employee who doesn't exist](docs/bug-reports/BUG-ORANGEHRM-001-nonexistent-employee-returns-422-instead-of-404.md) | Low |
+
+## Where to look first
+
+| If you want to see | Read |
+|---|---|
+| How problems are investigated, including one that wasn't a product bug | [Case studies](docs/knowledge-base/case-studies.md) |
+| A business process tested across three people | [A performance review from start to finish](docs/knowledge-base/claims-and-performance.md#a-performance-review-from-start-to-finish) |
+| Access control | [API tests for each role](docs/knowledge-base/api-roles.md) and [screens blocked by role](docs/knowledge-base/site-wide-checks.md#employees-cant-open-administrator-screens-by-address) |
+| What each test checks, and what it doesn't prove | [Test knowledge base](docs/knowledge-base/README.md) |
+| Requirements linked to tests and results | [Traceability matrix](docs/traceability/requirements-traceability-matrix.md) |
+| Test code | [Full-site tests](tests/site/), [API tests](tests/api/) and [page objects](pages/) |
+
+## Try it
+
+This runs the tests that are safe on OrangeHRM's public demo. It needs Python 3.10 or newer.
+
+```powershell
+python -m pip install -r requirements.txt
+python -m playwright install
+python -m pytest -n 3
+```
+
+Tests that change data are skipped there, which is most of the suite. To run everything, [set up OrangeHRM locally](docs/test-execution/local-setup.md).
+
+## Limits
+
+- The full-site tests have only been run in Chromium. The earlier browser tests also pass in Firefox and WebKit.
+- Email, LDAP sign-in and team-chat notifications need other servers, so at most their forms are checked.
+- The tests are run by hand. A GitHub Actions workflow is included but turned off.
+
+The knowledge base lists [everything that isn't covered](docs/knowledge-base/README.md#what-isnt-covered).
 
 ---
 
@@ -24,7 +64,8 @@ orangehrm-pycharm-qa-project/
 │
 ├── pages/                      # Page Object Model files
 ├── tests/                      # Pytest test files
-│   └── api/                    # API tests (no browser): auth, contract, validation, CRUD, roles
+│   ├── api/                    # API tests (no browser): auth, contract, validation, CRUD, roles
+│   └── site/                   # Full-site browser tests for every module (local OrangeHRM only)
 ├── postman/                    # Postman API suite, user-story and API reference collections, specs, local environment
 ├── utils/                      # Screenshot/helper functions
 ├── artifacts/                  # Automation outputs
