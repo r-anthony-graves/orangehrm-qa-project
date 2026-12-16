@@ -6,62 +6,99 @@
 |---|---|
 | Project | OrangeHRM QA Portfolio |
 | Test Cycle | Cycle 1 |
-| Tester |  |
-| Start Date |  |
-| End Date |  |
-| Browser | Chromium |
-| Operating System | Windows |
-| Environment | OrangeHRM Demo |
+| Tester | Ray Graves |
+| Execution Date | December 16, 2026 |
+| Method | Automated (pytest and Playwright) |
+| Browsers | Chromium, Firefox, WebKit |
+| Operating System | Windows 11 |
+| Environments | Public OrangeHRM demo; local OrangeHRM 5.9.1 with [seed data](../database/seed-data.md) |
 
 ---
 
-## Execution Summary
+## Summary
+
+All 65 test cases that were run behaved as expected, apart from two that fail because of known, open defects. Two test cases haven't been run yet.
+
+The most important open issue is **BUG-ORANGEHRM-002** (High severity): an incomplete API request can erase an employee's job details while reporting success.
+
+---
+
+## Test Case Results
 
 | Metric | Count |
 |---|---:|
-| Total Test Cases | 22 |
-| Passed | 0 |
-| Failed | 0 |
+| Total test cases | 67 |
+| Passed | 63 |
+| Failed (known defects) | 2 |
 | Blocked | 0 |
-| Not Run | 22 |
+| Not run | 2 |
+
+| Test case | Status | Reason |
+|---|---|---|
+| TC-API-024 | Failed | BUG-ORANGEHRM-002 |
+| TC-API-025 | Failed | BUG-ORANGEHRM-001 |
+| TC-LOGIN-004 | Not run | No automated test yet for a blank password on its own |
+| TC-PIM-003 | Not run | No automated test yet for saving a new employee through the form |
+
+These counts are manual test cases from the [traceability matrix](../traceability/requirements-traceability-matrix.md). The next table counts automated test results, so the numbers are different: one automated test can cover several test cases, or run several times with different inputs.
+
+---
+
+## Automated Test Results
+
+| Tests | Public demo | Local OrangeHRM 5.9.1 |
+|---|---|---|
+| Browser, Chromium | 26 passed, 5 skipped | 31 passed |
+| Browser, Firefox | 26 passed, 5 skipped | 31 passed |
+| Browser, WebKit | 26 passed, 5 skipped | 31 passed |
+| API | 21 passed, 47 skipped, 1 expected failure | 67 passed, 2 expected failures |
+
+Skipped tests create data or need prepared accounts, so they don't run on the shared demo. All of them ran locally.
+
+### Final check against the public demo
+
+The full suite was then run once more as a single command (`python -m pytest -n 3`), in Chromium:
+
+| Passed | Failed | Skipped | Expected failure | Retries | Time |
+|---:|---:|---:|---:|---:|---|
+| 47 | 0 | 52 | 1 | 0 | 72 seconds |
+
+This matches the results above: 26 browser tests and 21 API tests passed, and the expected failure is BUG-ORANGEHRM-001.
+
+To repeat these runs, see [run options](run-options.md) and [local setup](local-setup.md).
+
+Earlier the same day, TC-VAL-002 failed on the demo because the site's date format had changed. This was a problem in the test, not a product defect. The test was corrected before the results above. See the [case study](../knowledge-base/case-studies.md#a-failure-that-wasnt-a-product-bug).
 
 ---
 
 ## Defect Summary
 
-| Severity | Count |
+| Severity | Open |
 |---|---:|
 | Critical | 0 |
-| High | 0 |
+| High | 1 |
 | Medium | 0 |
-| Low | 0 |
+| Low | 1 |
+
+| Defect | Severity | Priority | Status |
+|---|---|---|---|
+| [BUG-ORANGEHRM-001](../bug-reports/BUG-ORANGEHRM-001-nonexistent-employee-returns-422-instead-of-404.md): wrong error for a missing employee | Low | Low | New |
+| [BUG-ORANGEHRM-002](../bug-reports/BUG-ORANGEHRM-002-malformed-json-body-silently-treated-as-empty.md): malformed request erases job details | High | Medium | New |
 
 ---
 
-## Evidence Location
+## Remaining Risks
 
-Screenshots:
-
-`evidence/screenshots/<Requirement ID>/`
-
-Example:
-
-`evidence/screenshots/REQ-1.1/tc-login-001_dashboard_after_valid_login_YYYYMMDD_HHMMSS.png`
-
-Screen recordings:
-
-`evidence/screen-recordings/`
-
-Automation artifacts:
-
-`artifacts/`
+- TC-LOGIN-004 and TC-PIM-003 haven't been run.
+- Performance, accessibility and Linux weren't tested.
+- Some passing tests only confirm that a screen opens. The **Limits** notes in the [test knowledge base](../knowledge-base/README.md) say what each test doesn't prove.
 
 ---
 
-## QA Manager Summary
+## Evidence
 
-_To be completed after execution._
+- **Selected screenshots and explanations:** [test knowledge base](../knowledge-base/README.md)
+- **Full screenshots:** `evidence/screenshots/<Requirement ID>/`, created when the tests run
+- **HTML reports, videos and traces:** `artifacts/`, created when the tests run
 
-Example:
-
-All high-priority login and navigation tests were executed. No critical defects were found. Screenshots were captured for all required evidence points. Any failed or blocked tests are documented with related defect IDs.
+Generated files aren't stored in the repository. See [run options](run-options.md) to create them.

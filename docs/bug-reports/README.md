@@ -5,7 +5,7 @@ Defects found while testing OrangeHRM. Each report follows [orangehrm-bug-report
 | ID | Title | Severity | Priority | Status | Requirement | Test Case |
 |---|---|---|---|---|---|---|
 | [BUG-ORANGEHRM-001](BUG-ORANGEHRM-001-nonexistent-employee-returns-422-instead-of-404.md) | REST API returns 422 "Invalid Parameter" instead of 404 "Record Not Found" for a nonexistent employee | Low | Low | New | REQ-11.3 | TC-API-025 |
-| [BUG-ORANGEHRM-002](BUG-ORANGEHRM-002-malformed-json-body-silently-treated-as-empty.md) | Malformed JSON body is silently treated as empty; an update with a truncated body returns 200 and wipes job details | High | Medium | New | REQ-11.3 | TC-API-011 |
+| [BUG-ORANGEHRM-002](BUG-ORANGEHRM-002-malformed-json-body-silently-treated-as-empty.md) | Malformed JSON body is silently treated as empty; an update with a truncated body returns 200 and wipes job details | High | Medium | New | REQ-11.3 | TC-API-024 |
 
 Notes
 

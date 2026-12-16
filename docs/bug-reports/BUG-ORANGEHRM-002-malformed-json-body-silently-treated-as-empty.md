@@ -30,7 +30,7 @@ REQ-11.3 (API Input Validation)
 
 ## Related Test Case
 
-TC-API-011 (invalid employee body is rejected and creates nothing). It covers well-formed JSON with bad values; **no test covers malformed JSON yet**. See Notes for the proposed TC-API-024.
+TC-API-024 (`test_malformed_json_body_is_rejected_and_changes_nothing` in `tests/api/test_api_validation.py`), a strict `xfail` test asserting the expected 400 and unchanged data. TC-API-011 covers the related case of well-formed JSON with bad values.
 
 ## Severity
 
@@ -155,4 +155,4 @@ New
 
 **Why severity is High but priority Medium:** the failure needs a client to send a broken body, which is a client-side fault, so it is not triggered by normal UI use. But the server's response to that fault is to report success and destroy data, and it affects every write endpoint whose fields are optional. Priority can be raised if other optional-field `PUT` endpoints show the same wipe.
 
-**Automated test: TC-API-024.** An `xfail(strict=True)` test, local-only, that creates a throwaway employee with job details, `PUT`s a malformed body to `.../job-details`, and asserts **400** and **unchanged data**. It would fail today, flip to a failure the moment the bug is fixed (prompting removal of the `xfail`), and keep the defect visible in the report.
+**Automated as a strict expected-failure test:** TC-API-024. It runs only against a local instance: it creates a throwaway employee with job details, sends a malformed body to `.../job-details`, and asserts **400** and **unchanged data**. It fails as expected while the defect is open (last confirmed December 16, 2026). Once the defect is fixed, the suite reports an unexpected pass as a failure, which is the cue to remove the `xfail` marker.

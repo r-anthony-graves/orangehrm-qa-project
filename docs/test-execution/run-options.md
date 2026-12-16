@@ -10,6 +10,25 @@ python -m pytest -v              # verbose, one line per test
 python -m pytest -v -s           # verbose + show print/log output live
 ```
 
+## Run against the public demo
+
+This is the default, so it needs no configuration. The tests sign in to `https://opensource-demo.orangehrmlive.com` with the demo's published account (`Admin` / `admin123`):
+
+```powershell
+python -m pytest -n 3
+```
+
+Expect **47 passed, 52 skipped and 1 xfailed** in Chromium. That was the result on December 16, 2026, in 72 seconds.
+
+- The **52 skipped** tests create data or need prepared accounts, so they never run against the shared demo.
+- The **1 xfailed** test is a known OrangeHRM defect, [BUG-ORANGEHRM-001](../bug-reports/BUG-ORANGEHRM-001-nonexistent-employee-returns-422-instead-of-404.md).
+
+Anyone can change the demo's data and settings, so a failure there isn't always a product defect. See [how to read the results](../knowledge-base/reading-results.md).
+
+## Run against a local OrangeHRM
+
+This runs every test, including the 52 skipped above. Follow [Set up OrangeHRM locally](local-setup.md) once, then use the same command. Expect **98 passed and 2 xfailed** in Chromium.
+
 ## Run a subset
 
 ```powershell
