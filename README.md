@@ -129,6 +129,8 @@ python -m pytest
 
 Or right-click the `tests/` folder and choose **Run pytest in tests**.
 
+This runs against the public OrangeHRM demo, where tests that change data are skipped. To run every test, [set up OrangeHRM locally](docs/test-execution/local-setup.md).
+
 ---
 
 ## Screenshot Evidence
@@ -188,6 +190,8 @@ Open this file in your browser to review test results.
 ## Main QA Documents
 
 - [`docs/knowledge-base/`](docs/knowledge-base/README.md)
+- [`docs/test-execution/local-setup.md`](docs/test-execution/local-setup.md)
+- [`docs/test-execution/test-execution-summary.md`](docs/test-execution/test-execution-summary.md)
 - `docs/test-plan/orangehrm-test-plan.md`
 - `docs/test-scenarios/test-scenarios.md`
 - `docs/test-cases/orangehrm-test-cases.md`

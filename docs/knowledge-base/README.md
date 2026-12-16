@@ -18,7 +18,14 @@ The application under test is [OrangeHRM](https://www.orangehrm.com/), an open-s
 - **Expected failures** are two real OrangeHRM defects this project found and documented. See the [case studies](case-studies.md).
 - **Skipped** tests create data or need prepared accounts, so they never run against the shared public demo. They all run locally.
 
+A separate full run against the demo later the same day gave the same results in Chromium: 47 passed, 52 skipped and 1 expected failure, in 72 seconds.
+
 New to test reports? Start with [how to read the results](reading-results.md).
+
+## Run it yourself
+
+- **Against the public demo:** install the project and run `python -m pytest -n 3`. No other setup is needed. See [run options](../test-execution/run-options.md#run-against-the-public-demo).
+- **Against your own copy:** [set up OrangeHRM locally](../test-execution/local-setup.md) to run every test, including those that change data.
 
 ## Best places to start
 
