@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "5bb96a04-46c1-51a4-a609-8e9b422218a0",
     "name": "OrangeHRM - API Suite",
-    "description": "Ordered API test suite for OrangeHRM, split into numbered folders. Run the whole collection top to bottom (01 to 07); each folder depends on the session state left by the one before it.\n\n| Folder | Purpose | Story |\n|---|---|---|\n| 01 Environment and Auth | variables set, anonymous refused, sign in | US-API-001 |\n| 02 Smoke | read-only GETs return 200 | - |\n| 03 Response Contract | envelope, headers, paging | US-API-002 |\n| 04 Data Lifecycle | create, read, update, delete with cleanup | US-API-004 |\n| 05 Input Validation | negative tests; includes known bugs BUG-001 and BUG-002 | US-API-003 |\n| 06 Role-Based Access | admin, supervisor and ESS | US-API-005 |\n| 07 Runner and Teardown | final sign-out; Newman command in `docs/test-execution/postman-collections.md` | - |\n\nNeeds the environment `OrangeHRM Local` with `seedPassword` set as a current value (never saved to a file). **Local stack with seed data only**: folders create and delete data, and the collection refuses any other host.",
+    "description": "Ordered API test suite for OrangeHRM, split into numbered folders. Run the whole collection top to bottom (01 to 07); each folder depends on the session state left by the one before it.\n\n| Folder | Purpose | Story |\n|---|---|---|\n| 01 Environment and Auth | variables set, anonymous refused, sign in | US-API-001 |\n| 02 Smoke | read-only GETs return 200 | - |\n| 03 Response Contract | envelope, headers, paging | US-API-002 |\n| 04 Data Lifecycle | create, read, update, delete with cleanup | US-API-004 |\n| 05 Input Validation | negative tests | US-API-003 |\n| 06 Role-Based Access | admin, supervisor and ESS | US-API-005 |\n| 07 Runner and Teardown | final sign-out; Newman command in `docs/test-execution/postman-collections.md` | - |\n\nNeeds the environment `OrangeHRM Local` with `seedPassword` set as a current value (never saved to a file). **Local stack with seed data only**: folders create and delete data, and the collection refuses any other host.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -1109,7 +1109,7 @@
     },
     {
       "name": "05 Input Validation",
-      "description": "US-API-003 / REQ-11.3. Negative tests: missing fields, wrong types, bad parameters, malformed body.\n\n**Known bugs (expected to fail until fixed):** BUG-ORANGEHRM-001 (a missing employee returns 422 where 404 is expected) and BUG-ORANGEHRM-002 (a malformed JSON body is treated as empty where 400 is expected). Their test names start with `KNOWN BUG-00x`; they assert the correct behaviour, so a red result here is the documented defect, not a new regression.",
+      "description": "US-API-003 / REQ-11.3. Negative tests: missing fields, wrong types, bad parameters.\n\nThe known defects BUG-ORANGEHRM-001 and BUG-ORANGEHRM-002 are covered by TC-API-025 and TC-API-024 in `tests/api/`, not here.",
       "item": [
         {
           "name": "An invalid sort order names the parameter",
@@ -1375,156 +1375,6 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"title\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\n  \"description\": \"\",\n  \"note\": \"\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "KNOWN BUG-001 - missing employee should be 404",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"KNOWN BUG-001: Status is 404 for an employee that does not exist (actual: 422)\", () => pm.response.to.have.status(404));"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/v2/pim/employees/999999/personal-details",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "v2",
-                "pim",
-                "employees",
-                "999999",
-                "personal-details"
-              ]
-            },
-            "description": "BUG-ORANGEHRM-001. Expected 404 Not Found for an employee that does not exist; the API answers 422. Expected to fail until the defect is fixed."
-          },
-          "response": []
-        },
-        {
-          "name": "KNOWN BUG-002 - malformed body should be 400",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"KNOWN BUG-002: Status is 400 for a malformed JSON body (actual: 422, treated as empty)\", () => pm.response.to.have.status(400));",
-                  "const id = (() => { try { return pm.response.json().data.id; } catch (e) { return null; } })();",
-                  "if (id) { pm.collectionVariables.set(\"titleId\", String(id)); }"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/v2/admin/job-titles",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "v2",
-                "admin",
-                "job-titles"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{ \"title\": \"Malformed {{rid}}\", ",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "description": "BUG-ORANGEHRM-002. A body that is not valid JSON should be refused with 400; the API treats it as empty and answers 422 for the missing title. If a record is ever created, its id is saved in `titleId` and removed by the next request. The harmful case, an update that clears data, is covered by TC-API-024 in `tests/api/`."
-          },
-          "response": []
-        },
-        {
-          "name": "Clean up - delete any record the bug created",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (!pm.collectionVariables.get('titleId')) { pm.execution.skipRequest(); }"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set(\"titleId\", \"\");"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/v2/admin/job-titles",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "v2",
-                "admin",
-                "job-titles"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"ids\": [{{titleId}}]\n}",
               "options": {
                 "raw": {
                   "language": "json"
