@@ -1,0 +1,17 @@
+$kind: http-request
+name: "A supervisor sees only their three reports"
+method: GET
+url: "{{baseUrl}}/api/v2/pim/employees?limit=50"
+queryParams:
+  - key: "limit"
+    value: "50"
+headers:
+  - key: "Accept"
+    value: "application/json"
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Exactly 3 record(s)", () => pm.expect(pm.response.json().meta.total).to.eql(3));
+order: 8000

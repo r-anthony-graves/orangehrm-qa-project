@@ -1,0 +1,7 @@
+$kind: collection
+name: "US-PIM-003 Required Employee Fields"
+description: |-
+  **As a** HR administrator, **I want** mandatory employee fields to be enforced **so that** incomplete records are not saved.
+
+  REQ-3.2. Run the whole folder, in order.
+order: 6000

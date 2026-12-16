@@ -1,0 +1,21 @@
+$kind: http-request
+name: "Anonymous write is refused"
+method: POST
+url: "{{baseUrl}}/api/v2/admin/job-titles"
+headers:
+  - key: "Accept"
+    value: "application/json"
+  - key: "Content-Type"
+    value: "application/json"
+body:
+  type: json
+  content: |-
+    {
+      "title": "must-not-be-created"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 401", () => pm.response.to.have.status(401));
+order: 4000

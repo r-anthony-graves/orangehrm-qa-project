@@ -1,0 +1,16 @@
+$kind: http-request
+name: "An admin can list system users"
+method: GET
+url: "{{baseUrl}}/api/v2/admin/users?limit=5"
+queryParams:
+  - key: "limit"
+    value: "5"
+headers:
+  - key: "Accept"
+    value: "application/json"
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+order: 12000

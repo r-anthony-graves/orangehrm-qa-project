@@ -1,0 +1,13 @@
+$kind: http-request
+name: "Sign out (supervisor)"
+method: GET
+url: "{{baseUrl}}/auth/logout"
+headers:
+  - key: "Accept"
+    value: "text/html"
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+order: 7000

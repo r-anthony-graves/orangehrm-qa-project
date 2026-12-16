@@ -1,0 +1,21 @@
+$kind: http-request
+name: "The pending request is in my team's queue"
+method: GET
+url: "{{baseUrl}}/api/v2/leave/employees/leave-requests?statuses[]=1&fromDate={{leaveDay}}&toDate={{leaveDay}}"
+queryParams:
+  - key: "statuses[]"
+    value: "1"
+  - key: "fromDate"
+    value: "{{leaveDay}}"
+  - key: "toDate"
+    value: "{{leaveDay}}"
+headers:
+  - key: "Accept"
+    value: "application/json"
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("The employee's request is listed", () => pm.expect(pm.response.json().data.map((r) => String(r.id))).to.include(pm.collectionVariables.get('leaveId')));
+order: 10000

@@ -1,0 +1,7 @@
+$kind: collection
+name: "US-LOGIN-003 Required Login Fields"
+description: |-
+  **As a** user, **I want** to be told when the username or password is missing **so that** I can correct the form before signing in.
+
+  REQ-1.3. Run the whole folder, in order.
+order: 3000

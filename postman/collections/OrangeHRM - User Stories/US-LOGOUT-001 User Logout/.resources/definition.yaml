@@ -1,0 +1,7 @@
+$kind: collection
+name: "US-LOGOUT-001 User Logout"
+description: |-
+  **As a** logged-in user, **I want** to log out **so that** my session ends.
+
+  REQ-10.1. Run the whole folder, in order.
+order: 22000

@@ -1,0 +1,13 @@
+$kind: http-request
+name: "An ESS user cannot manage users"
+method: GET
+url: "{{baseUrl}}/api/v2/admin/users"
+headers:
+  - key: "Accept"
+    value: "application/json"
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 403", () => pm.response.to.have.status(403));
+order: 10000

@@ -1,0 +1,16 @@
+$kind: http-request
+name: "Open login page (employee again)"
+method: GET
+url: "{{baseUrl}}/auth/login"
+headers:
+  - key: "Accept"
+    value: "text/html"
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      const found = pm.response.text().match(/:token="([^"]+)"/);
+      pm.test("Login form carries a CSRF token", () => pm.expect(found).to.not.eql(null));
+      if (found) { pm.collectionVariables.set('csrf', found[1].replace(/&quot;/g, '').replace(/"/g, '')); }
+order: 13000

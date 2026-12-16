@@ -1,0 +1,7 @@
+$kind: collection
+name: "US-LOGIN-002 Invalid Login Error"
+description: |-
+  **As a** system owner, **I want** incorrect credentials to be rejected with an error **so that** protected data is not exposed.
+
+  REQ-1.2. Run the whole folder, in order.
+order: 2000

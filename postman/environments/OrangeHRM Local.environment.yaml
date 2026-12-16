@@ -10,3 +10,8 @@ values:
     enabled: true
     type: default
     description: OAuth2 client id of the public Postman client (PKCE, no secret). Created by scripts/seed_local_data.py, which logs it on every run - paste your install's value here.
+  - key: seedPassword
+    value: ""
+    enabled: true
+    type: secret
+    description: Password of the seed.* accounts (scripts/seed_local_data.py). Set it locally; do not commit a value.

@@ -1,0 +1,7 @@
+$kind: collection
+name: "US-REC-002 Add Candidate"
+description: |-
+  **As a** recruiter, **I want** to add a candidate **so that** their application is tracked.
+
+  REQ-6.2. Run the whole folder, in order.
+order: 17000

@@ -1,0 +1,28 @@
+$kind: http-request
+name: "Sign in as seed.ess1"
+method: POST
+url: "{{baseUrl}}/auth/validate"
+headers:
+  - key: "Accept"
+    value: "text/html"
+  - key: "Content-Type"
+    value: "application/x-www-form-urlencoded"
+body:
+  type: urlencoded
+  content:
+    - key: "_token"
+      value: "{{csrf}}"
+    - key: "username"
+      value: "seed.ess1"
+    - key: "password"
+      value: "{{seedPassword}}"
+settings:
+  followRedirects: false
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 302", () => pm.response.to.have.status(302));
+      pm.test("Signed in: redirected into the application", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));
+      pm.test("Not sent back to the login page", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));
+order: 3000

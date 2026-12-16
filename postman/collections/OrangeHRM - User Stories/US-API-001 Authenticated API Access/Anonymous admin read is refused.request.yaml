@@ -1,0 +1,13 @@
+$kind: http-request
+name: "Anonymous admin read is refused"
+method: GET
+url: "{{baseUrl}}/api/v2/admin/users"
+headers:
+  - key: "Accept"
+    value: "application/json"
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 401", () => pm.response.to.have.status(401));
+order: 3000

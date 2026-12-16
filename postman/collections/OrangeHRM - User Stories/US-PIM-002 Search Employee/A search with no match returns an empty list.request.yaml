@@ -1,0 +1,17 @@
+$kind: http-request
+name: "A search with no match returns an empty list"
+method: GET
+url: "{{baseUrl}}/api/v2/pim/employees?nameOrId=zzzz-nobody"
+queryParams:
+  - key: "nameOrId"
+    value: "zzzz-nobody"
+headers:
+  - key: "Accept"
+    value: "application/json"
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Exactly 0 record(s)", () => pm.expect(pm.response.json().meta.total).to.eql(0));
+order: 6000

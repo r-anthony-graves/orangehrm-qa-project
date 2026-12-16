@@ -1,0 +1,13 @@
+$kind: http-request
+name: "The session no longer works"
+method: GET
+url: "{{baseUrl}}/api/v2/pim/myself"
+headers:
+  - key: "Accept"
+    value: "application/json"
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 401", () => pm.response.to.have.status(401));
+order: 6000

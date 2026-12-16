@@ -1,0 +1,7 @@
+$kind: collection
+name: "US-VAL-001 Required Field Validation"
+description: |-
+  **As a** user, **I want** clear messages when required fields are blank **so that** I know what to fix.
+
+  REQ-8.1. Run the whole folder, in order.
+order: 20000

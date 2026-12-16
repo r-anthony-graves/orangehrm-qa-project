@@ -1,0 +1,19 @@
+$kind: http-request
+name: "Clean up - cancel the approved request"
+method: PUT
+url: "{{baseUrl}}/api/v2/leave/employees/leave-requests/{{leaveId}}"
+headers:
+  - key: "Accept"
+    value: "application/json"
+  - key: "Content-Type"
+    value: "application/json"
+body:
+  type: json
+  content: |-
+    { "action": "CANCEL" }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+order: 19000

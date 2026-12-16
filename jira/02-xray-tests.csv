@@ -1,0 +1,200 @@
+Issue Id,Summary,Test Type,Priority,Labels,Test Repository Folder,Description,Action,Data,Result,Unstructured Definition,Story ID
+1,TC-LOGIN-001: Verify Valid User Login,Manual,High,manual,User Login and Authentication,"TC-LOGIN-001 (REQ-1.1, US-LOGIN-001)
+Preconditions: User is on OrangeHRM login page",Open the OrangeHRM demo site.,"Username: Admin, Password: admin123",,,US-LOGIN-001
+1,,,,,,,Enter valid username `Admin`.,,,,
+1,,,,,,,Enter valid password `admin123`.,,,,
+1,,,,,,,Click the Login button.,,,,
+1,,,,,,,Observe the resulting page.,,The system logs in successfully and displays the Dashboard page.,,
+2,TC-LOGIN-002: Verify Invalid Login Error,Manual,High,manual,User Login and Authentication,"TC-LOGIN-002 (REQ-1.2, US-LOGIN-002)
+Preconditions: User is on OrangeHRM login page",Open the OrangeHRM demo site.,"Username: wronguser, Password: wrongpassword",,,US-LOGIN-002
+2,,,,,,,Enter invalid username.,,,,
+2,,,,,,,Enter invalid password.,,,,
+2,,,,,,,Click the Login button.,,,,
+2,,,,,,,Observe the validation message.,,The system displays an invalid credentials message and keeps the user on the login page.,,
+3,TC-LOGIN-003: Verify Required Username Field,Manual,High,manual,User Login and Authentication,"TC-LOGIN-003 (REQ-1.3, US-LOGIN-003)
+Preconditions: User is on OrangeHRM login page",Open the OrangeHRM demo site.,"Username: blank, Password: admin123",,,US-LOGIN-003
+3,,,,,,,Leave the username field blank.,,,,
+3,,,,,,,Enter a password.,,,,
+3,,,,,,,Click the Login button.,,The system displays a required field message for the username field and does not log in.,,
+4,TC-LOGIN-004: Verify Required Password Field,Manual,High,manual,User Login and Authentication,"TC-LOGIN-004 (REQ-1.3, US-LOGIN-003)
+Preconditions: User is on OrangeHRM login page",Open the OrangeHRM demo site.,"Username: Admin, Password: blank",,,US-LOGIN-003
+4,,,,,,,Enter a valid username.,,,,
+4,,,,,,,Leave the password field blank.,,,,
+4,,,,,,,Click the Login button.,,The system displays a required field message for the password field and does not log in.,,
+5,TC-DASH-001: Verify Dashboard Loads After Login,Manual,High,manual,Dashboard Navigation,"TC-DASH-001 (REQ-2.1, US-DASH-001)
+Preconditions: User has valid credentials",Log in using valid credentials.,Admin / admin123,,,US-DASH-001
+5,,,,,,,Wait for the Dashboard page to load.,,,,
+5,,,,,,,Verify the Dashboard heading is visible.,,,,
+5,,,,,,,Verify dashboard widgets or sections are visible.,,,,
+5,,,,,,,Verify the side navigation menu is visible.,,Dashboard page loads successfully with visible dashboard content and navigation menu.,,
+6,TC-DASH-002: Verify Navigation Menu Access,Manual,High,manual,Dashboard Navigation,"TC-DASH-002 (REQ-2.2, US-DASH-002)
+Preconditions: User is logged in",Log in using valid credentials.,Admin / admin123,,,US-DASH-002
+6,,,,,,,Locate the left navigation menu.,,,,
+6,,,,,,,"Verify Admin, PIM, Leave, Time, Recruitment, and My Info menu items are visible.",,,,
+6,,,,,,,Click each selected menu item one at a time.,,,,
+6,,,,,,,Confirm each selected page loads.,,Each selected module page loads correctly and does not display a blank or broken page.,,
+7,TC-PIM-001: Verify PIM Module Opens,Manual,High,manual,Employee Management — PIM Module,"TC-PIM-001 (REQ-3.1, US-PIM-001)
+Preconditions: User is logged in",Log in using valid credentials.,Admin / admin123,,,US-PIM-001
+7,,,,,,,Click the PIM menu item.,,,,
+7,,,,,,,Observe the page title and page content.,,The PIM module opens successfully and PIM-related page content is visible.,,
+8,TC-PIM-002: Verify Add Employee Page Opens,Manual,High,manual,Employee Management — PIM Module,"TC-PIM-002 (REQ-3.1, US-PIM-001)
+Preconditions: User is logged in and on PIM module",Log in using valid credentials.,None,,,US-PIM-001
+8,,,,,,,Open the PIM module.,,,,
+8,,,,,,,Click Add Employee.,,,,
+8,,,,,,,Observe the Add Employee form.,,The Add Employee page opens and displays employee name fields and Save button.,,
+9,TC-PIM-003: Verify Add New Employee With Required Fields,Manual,High,manual,Employee Management — PIM Module,"TC-PIM-003 (REQ-3.1, US-PIM-001)
+Preconditions: User is logged in and Add Employee page is open",Open Add Employee page.,"First Name: QA, Last Name: Tester",,,US-PIM-001
+9,,,,,,,Enter first name.,,,,
+9,,,,,,,Enter last name.,,,,
+9,,,,,,,Click Save.,,,,
+9,,,,,,,Observe confirmation or employee profile page.,,The employee record is saved or the system opens the employee profile page after saving.,,
+10,TC-PIM-004: Verify Required Employee Fields,Manual,High,manual,Employee Management — PIM Module,"TC-PIM-004 (REQ-3.2, US-PIM-003)
+Preconditions: User is logged in and Add Employee page is open",Open Add Employee page.,"First Name: blank, Last Name: blank",,,US-PIM-003
+10,,,,,,,Leave required employee name fields blank.,,,,
+10,,,,,,,Click Save.,,,,
+10,,,,,,,Observe field validation messages.,,The system displays validation messages and does not save the employee record.,,
+11,TC-PIM-005: Verify Search Employee,Manual,High,manual,Employee Management — PIM Module,"TC-PIM-005 (REQ-3.3, US-PIM-002)
+Preconditions: User is logged in and PIM module is open",Open PIM module.,Existing employee name or employee ID,,,US-PIM-002
+11,,,,,,,Open Employee List.,,,,
+11,,,,,,,Enter employee name or employee ID.,,,,
+11,,,,,,,Click Search.,,,,
+11,,,,,,,Observe search results.,,"Matching employee records are displayed. If no match exists, a clear no-records message appears.",,
+12,TC-ADMIN-001: Verify Admin Module Opens,Manual,High,manual,Admin User Management,"TC-ADMIN-001 (REQ-4.1, US-ADMIN-001)
+Preconditions: User is logged in as Admin",Log in as Admin.,Admin / admin123,,,US-ADMIN-001
+12,,,,,,,Click Admin in the left navigation menu.,,,,
+12,,,,,,,Observe the Admin page.,,The Admin module opens and displays system user management content.,,
+13,TC-ADMIN-002: Verify System Users List Displays,Manual,High,manual,Admin User Management,"TC-ADMIN-002 (REQ-4.1, US-ADMIN-001)
+Preconditions: User is logged in as Admin and Admin module is open",Open Admin module.,None,,,US-ADMIN-001
+13,,,,,,,Observe system users area.,,,,
+13,,,,,,,"Verify user details such as username, role, employee name, and status appear where available.",,The system users list or search results area displays correctly.,,
+14,TC-ADMIN-003: Verify Required Fields for New User,Manual,High,manual,Admin User Management,"TC-ADMIN-003 (REQ-4.3, US-ADMIN-003)
+Preconditions: User is logged in as Admin and Add User page is open",Open Admin module.,Blank required fields,,,US-ADMIN-003
+14,,,,,,,Click Add.,,,,
+14,,,,,,,Leave required fields blank.,,,,
+14,,,,,,,Click Save.,,,,
+14,,,,,,,Observe validation messages.,,Required field messages appear and the incomplete user record is not saved.,,
+15,TC-LEAVE-001: Verify Leave Module Opens,Manual,High,manual,Leave Management,"TC-LEAVE-001 (REQ-5.1, US-LEAVE-001)
+Preconditions: User is logged in",Log in using valid credentials.,Admin / admin123,,,US-LEAVE-001
+15,,,,,,,Click Leave in the left navigation menu.,,,,
+15,,,,,,,Observe the Leave page.,,The Leave module opens and displays leave-related page content.,,
+16,TC-LEAVE-002: Verify Required Leave Fields,Manual,High,manual,Leave Management,"TC-LEAVE-002 (REQ-5.3, US-LEAVE-003)
+Preconditions: User is logged in and Apply Leave page is open",Open Leave module.,Missing leave type and/or date,,,US-LEAVE-003
+16,,,,,,,Open Apply Leave page if available.,,,,
+16,,,,,,,Leave required leave fields blank.,,,,
+16,,,,,,,Attempt to submit the request.,,,,
+16,,,,,,,Observe validation messages.,,The system displays validation messages and does not submit an incomplete leave request.,,
+17,TC-LEAVE-004: Submit a Leave Request,Manual,High,automated,Leave Management,"TC-LEAVE-004 (REQ-5.2, US-LEAVE-002)
+Preconditions: Local OrangeHRM with seed data; `seed.ess4` reports to `seed.supervisor` and has Annual Leave entitlement
+Automated in: tests/test_leave_workflow.py",Sign in as the employee.,"Annual Leave, one free weekday at least three weeks ahead, unique comment",,,US-LEAVE-002
+17,,,,,,,Open Leave > Apply.,,,,
+17,,,,,,,"Select Annual Leave, the date and a comment.",,,,
+17,,,,,,,Click Apply.,,,,
+17,,,,,,,Open My Leave and filter by the date.,,A success message is shown and the request is listed as Pending Approval.,,
+18,TC-LEAVE-005: Supervisor Approves a Leave Request,Manual,High,automated,Leave Management,"TC-LEAVE-005 (REQ-5.4, US-LEAVE-004)
+Preconditions: Local OrangeHRM with seed data; `seed.ess4` reports to `seed.supervisor` and has Annual Leave entitlement; TC-LEAVE-004 has been completed
+Automated in: tests/test_leave_workflow.py",Sign in as the supervisor in a separate session.,The pending request from TC-LEAVE-004,,,US-LEAVE-004
+18,,,,,,,Open Leave > Leave List and filter by the date.,,,,
+18,,,,,,,Confirm the request shows the employee's name and click Approve.,,,,
+18,,,,,,,Search again.,,,,
+18,,,,,,,"As the employee, open My Leave and filter by the date.",,"The request leaves the supervisor's pending queue and the employee sees it as Scheduled. The test cancels the request afterwards, which restores the leave balance.",,
+19,TC-REC-001: Verify Recruitment Module Opens,Manual,Medium,manual,Recruitment Module,"TC-REC-001 (REQ-6.1, US-REC-001)
+Preconditions: User is logged in",Log in using valid credentials.,Admin / admin123,,,US-REC-001
+19,,,,,,,Click Recruitment in the left navigation menu.,,,,
+19,,,,,,,Observe the Recruitment page.,,The Recruitment module opens and displays candidate-related content.,,
+20,TC-REC-002: Verify Add Candidate Page Opens,Manual,Medium,manual,Recruitment Module,"TC-REC-002 (REQ-6.2, US-REC-002)
+Preconditions: User is logged in and Recruitment module is open",Open Recruitment module.,None,,,US-REC-002
+20,,,,,,,Click Add if available.,,,,
+20,,,,,,,Observe the Add Candidate form.,,The Add Candidate page opens and required candidate fields are visible.,,
+21,TC-MYINFO-001: Verify My Info Module Opens,Manual,Medium,manual,My Info Module,"TC-MYINFO-001 (REQ-7.1, US-MYINFO-001)
+Preconditions: User is logged in",Log in using valid credentials.,Admin / admin123,,,US-MYINFO-001
+21,,,,,,,Click My Info in the left navigation menu.,,,,
+21,,,,,,,Observe the My Info page.,,The My Info module opens and displays personal information in a readable format.,,
+22,TC-VAL-001: Verify Required Field Validation,Manual,High,manual,Validation and Error Handling,"TC-VAL-001 (REQ-8.1, US-VAL-001)
+Preconditions: User is on a form with required fields",Open a form with required fields.,Required fields left blank,,,US-VAL-001
+22,,,,,,,Leave required fields blank.,,,,
+22,,,,,,,Click Save or Submit.,,,,
+22,,,,,,,Observe validation messages.,,Validation messages appear near the related fields and the form is not saved.,,
+23,TC-UI-001: Verify Page Layout Consistency,Manual,Low,manual,User Interface and Usability,"TC-UI-001 (REQ-9.1, US-UI-001)
+Preconditions: User is logged in","Navigate to Dashboard, Admin, PIM, Leave, Recruitment, and My Info.",None,,,US-UI-001
+23,,,,,,,"Observe layout, text, buttons, and navigation.",,,,
+23,,,,,,,Capture screenshots of each page.,,"Pages display consistent navigation, readable text, and no broken layout.",,
+24,TC-LOGOUT-001: Verify User Logout,Manual,High,manual,Logout and Session Handling,"TC-LOGOUT-001 (REQ-10.1, US-LOGOUT-001)
+Preconditions: User is logged in",Log in using valid credentials.,Admin / admin123,,,US-LOGOUT-001
+24,,,,,,,Open the user dropdown menu.,,,,
+24,,,,,,,Click Logout.,,,,
+24,,,,,,,Observe the resulting page.,,The system logs the user out and redirects to the login page.,,
+25,TC-LOGOUT-002: Verify Restricted Access After Logout,Manual,High,manual,Logout and Session Handling,"TC-LOGOUT-002 (REQ-10.2, US-LOGOUT-002)
+Preconditions: User has logged out",Log in using valid credentials.,Protected dashboard URL,,,US-LOGOUT-002
+25,,,,,,,Navigate to Dashboard.,,,,
+25,,,,,,,Log out.,,,,
+25,,,,,,,Attempt to access a protected page using browser back button or direct URL.,,,,
+25,,,,,,,Observe system behavior.,,The system requires login again and does not expose protected user data.,,
+26,TC-API-001: Anonymous request is rejected with 401 (5 endpoints),Generic,High,automated,REST API,"TC-API-001 (REQ-11.1, US-API-001)
+Preconditions: Target: Any
+Automated in: tests/api/test_api_auth.py::test_anonymous_request_is_rejected",,,,tests/api/test_api_auth.py::test_anonymous_request_is_rejected,US-API-001
+27,TC-API-002: Invalid credentials do not create a session,Generic,Medium,automated,REST API,"TC-API-002 (REQ-11.1, US-API-001)
+Preconditions: Target: Any
+Automated in: tests/api/test_api_auth.py::test_invalid_credentials_do_not_create_a_session",,,,tests/api/test_api_auth.py::test_invalid_credentials_do_not_create_a_session,US-API-001
+28,TC-API-003: Valid admin session can read,Generic,Medium,automated,REST API,"TC-API-003 (REQ-11.1, US-API-001)
+Preconditions: Target: Any
+Automated in: tests/api/test_api_auth.py::test_valid_admin_session_can_read",,,,tests/api/test_api_auth.py::test_valid_admin_session_can_read,US-API-001
+29,TC-API-004: List endpoints follow the response envelope (6 endpoints),Generic,Medium,automated,REST API,"TC-API-004 (REQ-11.2, US-API-002)
+Preconditions: Target: Any
+Automated in: tests/api/test_api_contract.py::test_list_endpoint_follows_the_response_envelope",,,,tests/api/test_api_contract.py::test_list_endpoint_follows_the_response_envelope,US-API-002
+30,TC-API-005: Employee records expose the documented fields,Generic,Medium,automated,REST API,"TC-API-005 (REQ-11.2, US-API-002)
+Preconditions: Target: Any
+Automated in: tests/api/test_api_contract.py::test_employee_records_expose_the_documented_fields",,,,tests/api/test_api_contract.py::test_employee_records_expose_the_documented_fields,US-API-002
+31,TC-API-006: Pagination pages do not overlap and total is stable,Generic,Medium,automated,REST API,"TC-API-006 (REQ-11.2, US-API-002)
+Preconditions: Target: Any
+Automated in: tests/api/test_api_contract.py::test_pagination_pages_do_not_overlap_and_total_is_stable",,,,tests/api/test_api_contract.py::test_pagination_pages_do_not_overlap_and_total_is_stable,US-API-002
+32,TC-API-007: Employee count matches list total,Generic,Medium,automated,REST API,"TC-API-007 (REQ-11.2, US-API-002)
+Preconditions: Target: Any
+Automated in: tests/api/test_api_contract.py::test_employee_count_matches_list_total",,,,tests/api/test_api_contract.py::test_employee_count_matches_list_total,US-API-002
+33,TC-API-008: Name filter returns only matching employees,Generic,Medium,automated,REST API,"TC-API-008 (REQ-11.2, US-API-002)
+Preconditions: Target: Any
+Automated in: tests/api/test_api_contract.py::test_name_filter_returns_only_matching_employees",,,,tests/api/test_api_contract.py::test_name_filter_returns_only_matching_employees,US-API-002
+34,TC-API-009: Invalid query parameters rejected with the offending key (4 cases),Generic,Medium,automated,REST API,"TC-API-009 (REQ-11.3, US-API-003)
+Preconditions: Target: Any
+Automated in: tests/api/test_api_validation.py::test_invalid_query_parameters_are_rejected_with_the_offending_key",,,,tests/api/test_api_validation.py::test_invalid_query_parameters_are_rejected_with_the_offending_key,US-API-003
+35,TC-API-010: Unknown route returns 404,Generic,Medium,automated,REST API,"TC-API-010 (REQ-11.3, US-API-003)
+Preconditions: Target: Any
+Automated in: tests/api/test_api_validation.py::test_unknown_route_returns_404",,,,tests/api/test_api_validation.py::test_unknown_route_returns_404,US-API-003
+36,TC-API-011: Invalid employee body rejected and creates nothing (5 cases),Generic,Medium,automated,REST API,"TC-API-011 (REQ-11.3, US-API-003)
+Preconditions: Target: Local
+Automated in: tests/api/test_api_validation.py::test_invalid_employee_body_is_rejected_and_creates_nothing",,,,tests/api/test_api_validation.py::test_invalid_employee_body_is_rejected_and_creates_nothing,US-API-003
+37,TC-API-012: Weak password rejected when creating a user,Generic,High,automated,REST API,"TC-API-012 (REQ-11.3, US-API-003)
+Preconditions: Target: Local
+Automated in: tests/api/test_api_validation.py::test_weak_password_is_rejected_when_creating_a_user",,,,tests/api/test_api_validation.py::test_weak_password_is_rejected_when_creating_a_user,US-API-003
+38,"TC-API-013: Employee lifecycle: create, read, update, duplicate id, delete",Generic,Medium,automated,REST API,"TC-API-013 (REQ-11.4, US-API-004)
+Preconditions: Target: Local
+Automated in: tests/api/test_api_crud.py::test_employee_full_lifecycle",,,,tests/api/test_api_crud.py::test_employee_full_lifecycle,US-API-004
+39,TC-API-014: Deleting a nonexistent employee returns 404,Generic,Medium,automated,REST API,"TC-API-014 (REQ-11.4, US-API-004)
+Preconditions: Target: Local
+Automated in: tests/api/test_api_crud.py::test_deleting_a_nonexistent_employee_is_a_404",,,,tests/api/test_api_crud.py::test_deleting_a_nonexistent_employee_is_a_404,US-API-004
+40,TC-API-015: Job title lifecycle and uniqueness,Generic,Medium,automated,REST API,"TC-API-015 (REQ-11.4, US-API-004)
+Preconditions: Target: Local
+Automated in: tests/api/test_api_crud.py::test_job_title_lifecycle_and_uniqueness",,,,tests/api/test_api_crud.py::test_job_title_lifecycle_and_uniqueness,US-API-004
+41,TC-API-016: Role access matrix: each role gets 200 or 403 as its definition implies,Generic,High,automated,REST API,"TC-API-016 (REQ-11.5, US-API-005)
+Preconditions: Target: Local + seed
+Automated in: tests/api/test_api_roles.py::test_role_access_matrix",,,,tests/api/test_api_roles.py::test_role_access_matrix,US-API-005
+42,TC-API-017: ESS user cannot see other employees,Generic,High,automated,REST API,"TC-API-017 (REQ-11.5, US-API-005)
+Preconditions: Target: Local + seed
+Automated in: tests/api/test_api_roles.py::test_ess_user_cannot_see_other_employees",,,,tests/api/test_api_roles.py::test_ess_user_cannot_see_other_employees,US-API-005
+43,TC-API-018: Supervisor sees only their team,Generic,High,automated,REST API,"TC-API-018 (REQ-11.5, US-API-005)
+Preconditions: Target: Local + seed
+Automated in: tests/api/test_api_roles.py::test_supervisor_sees_only_their_team",,,,tests/api/test_api_roles.py::test_supervisor_sees_only_their_team,US-API-005
+44,TC-API-019: Interviewer sees only their candidate,Generic,High,automated,REST API,"TC-API-019 (REQ-11.5, US-API-005)
+Preconditions: Target: Local + seed
+Automated in: tests/api/test_api_roles.py::test_interviewer_sees_only_the_candidate_they_interview",,,,tests/api/test_api_roles.py::test_interviewer_sees_only_the_candidate_they_interview,US-API-005
+45,TC-API-020: Hiring manager sees their vacancy,Generic,Medium,automated,REST API,"TC-API-020 (REQ-11.5, US-API-005)
+Preconditions: Target: Local + seed
+Automated in: tests/api/test_api_roles.py::test_hiring_manager_sees_their_vacancy",,,,tests/api/test_api_roles.py::test_hiring_manager_sees_their_vacancy,US-API-005
+46,TC-API-021: Project admin sees administered projects,Generic,Medium,automated,REST API,"TC-API-021 (REQ-11.5, US-API-005)
+Preconditions: Target: Local + seed
+Automated in: tests/api/test_api_roles.py::test_project_admin_sees_the_projects_they_administer",,,,tests/api/test_api_roles.py::test_project_admin_sees_the_projects_they_administer,US-API-005
+47,TC-API-022: Reviewer sees the assigned review,Generic,Medium,automated,REST API,"TC-API-022 (REQ-11.5, US-API-005)
+Preconditions: Target: Local + seed
+Automated in: tests/api/test_api_roles.py::test_reviewer_sees_the_review_assigned_to_them",,,,tests/api/test_api_roles.py::test_reviewer_sees_the_review_assigned_to_them,US-API-005
+48,TC-API-023: Disabled user cannot log in,Generic,High,automated,REST API,"TC-API-023 (REQ-11.5, US-API-005)
+Preconditions: Target: Local + seed
+Automated in: tests/api/test_api_roles.py::test_disabled_user_cannot_log_in",,,,tests/api/test_api_roles.py::test_disabled_user_cannot_log_in,US-API-005

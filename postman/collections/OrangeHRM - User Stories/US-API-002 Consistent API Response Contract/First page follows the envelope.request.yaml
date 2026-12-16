@@ -1,0 +1,21 @@
+$kind: http-request
+name: "First page follows the envelope"
+method: GET
+url: "{{baseUrl}}/api/v2/pim/employees?limit=5&offset=0"
+queryParams:
+  - key: "limit"
+    value: "5"
+  - key: "offset"
+    value: "0"
+headers:
+  - key: "Accept"
+    value: "application/json"
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Has data, meta and rels", () => ['data', 'meta', 'rels'].forEach((k) => pm.expect(pm.response.json()).to.have.property(k)));
+      pm.collectionVariables.set('page1', JSON.stringify(pm.response.json().data.map((e) => e.empNumber)));
+      pm.collectionVariables.set('pageTotal', String(pm.response.json().meta.total));
+order: 4000

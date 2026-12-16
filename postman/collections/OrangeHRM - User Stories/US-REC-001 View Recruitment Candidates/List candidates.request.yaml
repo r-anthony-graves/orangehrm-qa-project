@@ -1,0 +1,17 @@
+$kind: http-request
+name: "List candidates"
+method: GET
+url: "{{baseUrl}}/api/v2/recruitment/candidates?limit=50"
+queryParams:
+  - key: "limit"
+    value: "50"
+headers:
+  - key: "Accept"
+    value: "application/json"
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Seeded candidates are visible", () => pm.expect(pm.response.json().meta.total).to.be.at.least(4));
+order: 4000

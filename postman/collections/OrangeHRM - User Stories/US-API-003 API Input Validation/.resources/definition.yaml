@@ -1,0 +1,7 @@
+$kind: collection
+name: "US-API-003 API Input Validation"
+description: |-
+  **As a** API consumer, **I want** invalid input to be rejected naming the offending field **so that** I can fix the request.
+
+  REQ-11.3. Run the whole folder, in order.
+order: 26000

@@ -1,0 +1,23 @@
+$kind: http-request
+name: "It is pending approval"
+method: GET
+url: "{{baseUrl}}/api/v2/leave/leave-requests?statuses[]=1&fromDate={{leaveDay}}&toDate={{leaveDay}}"
+queryParams:
+  - key: "statuses[]"
+    value: "1"
+  - key: "fromDate"
+    value: "{{leaveDay}}"
+  - key: "toDate"
+    value: "{{leaveDay}}"
+headers:
+  - key: "Accept"
+    value: "application/json"
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      const found = pm.response.json().data.find((r) => String(r.id) === pm.collectionVariables.get('leaveId'));
+      pm.test("My request is listed", () => pm.expect(found).to.not.eql(undefined));
+      pm.test("Its status is Pending Approval", () => pm.expect(found.leaveBreakdown[0].name).to.eql("Pending Approval"));
+order: 7000

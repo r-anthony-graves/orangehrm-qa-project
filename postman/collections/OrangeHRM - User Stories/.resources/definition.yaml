@@ -1,0 +1,24 @@
+$kind: collection
+name: "OrangeHRM - User Stories"
+description: |-
+  API checks organised by user story: one folder per story, matching `jira/`. Each folder signs in with the login form as the person in the story, so it runs unattended.
+
+  Set `seedPassword` in the environment first. **Local stack with seed data only**: folders create and delete data, and the collection refuses any other host.
+
+  No folder for UI-only stories: US-DASH-002, US-UI-001, US-UI-002.
+variables:
+  - key: "csrf"
+    value: ""
+  - key: "rid"
+    value: ""
+auth:
+  type: noauth
+scripts:
+  - type: http:beforeRequest
+    language: text/javascript
+    code: |-
+      const url = pm.variables.replaceIn('{{baseUrl}}');
+      if (!/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(url)) {
+        pm.test('Refused: this collection writes data and runs only against a local OrangeHRM', () => pm.expect.fail(url));
+        pm.execution.skipRequest();
+      }

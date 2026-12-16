@@ -1,14 +1,38 @@
-# Postman Collection
+# Postman Collections
 
-One Postman collection, stored as git-native v3 YAML:
-`postman/collections/OrangeHRM Open Source - REST API v2 docs/`. It is the REST API v2 reference (490 requests, one per
-operation in `postman/specs/orangehrm-v2.json`, checked 2026-12-15) with an expected-result test on every request.
+Two Postman collections, stored as git-native v3 YAML under `postman/collections/`:
 
-Role-based and end-to-end API checks live in the pytest suite (`tests/api/`, see
-[run-options.md](run-options.md)), not in Postman.
+* `OrangeHRM - User Stories`: scenario tests, one folder per user story (next section).
+* `OrangeHRM Open Source - REST API v2 docs`: the REST API v2 reference, 490 requests, one per operation in
+  `postman/specs/orangehrm-v2.json` (checked 2026-12-15), each with an expected-result test. The sections after the next
+  one describe this collection.
 
-> **Local stack only.** The collection contains `POST`, `PUT` and `DELETE` requests. Do not run the whole collection
+Exhaustive role coverage lives in the pytest suite (`tests/api/`, see [run-options.md](run-options.md)).
+
+> **Local stack only.** Both collections contain `POST`, `PUT` and `DELETE` requests. Do not run them
 > against the public demo or any instance whose data you need.
+
+## User story collection
+
+`postman/collections/OrangeHRM - User Stories` has one folder per API-testable user story, named like the stories in
+`jira/` (for example `US-LEAVE-004 Approve Leave Request`): 28 folders, 180 requests. UI-only stories have no folder:
+`US-DASH-002` (menu), `US-UI-001` (layout) and `US-UI-002` (buttons and links).
+
+**To run it**
+
+1. Start the local stack and run `python scripts/seed_local_data.py`.
+2. In the `OrangeHRM Local` environment, set the **current value** of `seedPassword`. Do not save a value into the file.
+3. Run one folder, or the whole collection, with the Collection Runner. Keep the request order inside a folder.
+
+Each folder signs in through the normal login form as the person in the story (read the CSRF token, post the form,
+keep the session cookie), so it needs no OAuth token and can switch between employee and supervisor. Folders that
+create or change data clean it up at the end. A collection script refuses any host other than localhost. If a run stops
+half-way, the clean-up requests at the end of that folder have not run, so check for leftovers.
+
+**Verified:** every request was run against the local stack by a small stand-in runner that sends the requests in order
+with one cookie jar and executes the `pm.test` scripts in Node: 340 assertions, 0 failed; each folder also passed on its
+own. Removing the approval step or using a wrong password made it fail, and pointing it at the public demo sent no
+requests. **Not verified:** the Postman app's Collection Runner itself, and `postman collection lint`.
 
 ## What each request asserts
 

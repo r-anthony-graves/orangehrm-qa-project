@@ -1,0 +1,14 @@
+$kind: http-request
+name: "The new login belongs to the new employee"
+method: GET
+url: "{{baseUrl}}/api/v2/pim/myself"
+headers:
+  - key: "Accept"
+    value: "application/json"
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Employee id matches", () => pm.expect(pm.response.json().data.employeeId).to.eql('PM' + pm.collectionVariables.get('rid')));
+order: 9000

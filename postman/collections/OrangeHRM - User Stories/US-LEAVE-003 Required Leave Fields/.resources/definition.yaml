@@ -1,0 +1,7 @@
+$kind: collection
+name: "US-LEAVE-003 Required Leave Fields"
+description: |-
+  **As a** employee, **I want** to be told which leave fields are missing **so that** I do not submit an incomplete request.
+
+  REQ-5.3. Run the whole folder, in order.
+order: 14000

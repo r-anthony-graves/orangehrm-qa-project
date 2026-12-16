@@ -1,0 +1,29 @@
+$kind: http-request
+name: "Create a job title"
+method: POST
+url: "{{baseUrl}}/api/v2/admin/job-titles"
+headers:
+  - key: "Accept"
+    value: "application/json"
+  - key: "Content-Type"
+    value: "application/json"
+body:
+  type: json
+  content: |-
+    {
+      "title": "Story Title {{rid}}",
+      "description": "",
+      "note": ""
+    }
+scripts:
+  - type: beforeRequest
+    language: text/javascript
+    code: |-
+      const rid = Date.now().toString(36).slice(-6).toUpperCase();
+      pm.collectionVariables.set('rid', rid);
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.collectionVariables.set('titleId', String(pm.response.json().data.id));
+order: 4000
