@@ -27,7 +27,7 @@ Source: [`test_api_roles.py`](../../tests/api/test_api_roles.py) · [All pages](
 - **Why it matters:** a permission mistake can go unnoticed, because the people with too much access rarely report it.
 - **Pass means:** every combination tested matched the role's purpose.
 - **Fail means:** 200 instead of 403 means someone can see too much, which is the serious case. 403 instead of 200 means someone can't do their job. The name of the failed case shows the user and endpoint.
-- **Limits:** it covers reading, not changing data. It also shows whether a list can be opened, not which records are in it. The tests below check that for some roles.
+- **Limits:** it covers reading, not changing data. It also shows whether a list can be opened, not which records are in it. Other tests check that for some roles.
 - **Latest result:** passed locally (December 16, 2026), skipped on the public demo.
 
 ### An employee can't list other employees

@@ -45,12 +45,12 @@ def go(page: Page, place: str) -> None:
     page.evaluate("place => { location.hash = place }", place)
 
 
-def test_opens_on_the_walk_through(site):
+def test_opens_on_the_walk_through(site, data):
     expect(site).to_have_title("How I tested OrangeHRM")
     expect(site.get_by_role("heading", name="How I tested OrangeHRM", level=1)).to_be_visible()
     main = site.get_by_role("main")
     expect(main).to_contain_text("US-PIM-005")
-    expect(main).to_contain_text("December 16, 2026")
+    expect(main).to_contain_text(data["totals"]["date"])
     for number, label in (("58", "user stories"), ("188", "test cases"), ("175", "automated tests"), ("5", "defects found")):
         expect(main.locator(".figure").filter(has_text=label)).to_contain_text(number)
 
@@ -148,6 +148,29 @@ def test_unknown_address(site):
     expect(site.locator(".step")).to_be_visible()
 
 
+def test_back_button_leaves_a_search(site):
+    go(site, "stories")
+    go(site, "defects")
+    site.get_by_role("searchbox").fill("leave")
+    site.go_back()
+    expect(site.locator(".list")).to_contain_text("US-LOGIN-001")
+    expect(site.get_by_role("searchbox")).to_have_value("")
+
+
+def test_skip_link_keeps_the_page_working(site, address):
+    go(site, "stories")
+    site.reload()
+    site.keyboard.press("Tab")
+    site.keyboard.press("Enter")
+    expect(site.get_by_role("main")).to_be_focused()
+    assert site.url.endswith("#stories")
+    site.goto("about:blank")
+    site.goto(address + "#main")
+    expect(site.locator(".step")).to_be_visible()
+    site.get_by_role("searchbox").fill("education")
+    expect(site.locator(".found a").first).to_be_visible()
+
+
 def test_back_button(site):
     go(site, "US-PIM-005")
     site.locator(".item").get_by_role("link", name=re.compile("TC-SITE-019")).click()
@@ -182,6 +205,20 @@ def test_phone_shows_one_thing_at_a_time(site):
     expect(site.locator(".list")).to_be_hidden()
     site.go_back()
     expect(site.locator(".list")).to_be_visible()
+
+
+def test_phone_list_keeps_its_place(site):
+    site.set_viewport_size({"width": 390, "height": 800})
+    go(site, "cases")
+    link = site.locator('.list a[href="#TC-SITE-100"]')
+    link.click()
+    expect(site.locator(".item")).to_be_visible()
+    assert site.evaluate("scrollY") == 0
+    site.go_back()
+    expect(link).to_be_in_viewport()
+    site.locator('nav a[href="#stories"]').click()
+    site.locator('nav a[href="#cases"]').click()
+    expect(site.get_by_role("heading", name="Test cases", exact=True)).to_be_in_viewport()
 
 
 def test_phone_menu_shows_the_current_section(site):

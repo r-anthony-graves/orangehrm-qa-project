@@ -43,7 +43,7 @@ Testing is based on risk. Work that affects people's pay, leave, personal data o
 
 - **Through the browser,** tests do a task the way a person would, then check the outcome, often as a second person. For example, an employee asks for leave, a supervisor approves it, and the employee sees it approved.
 - **Through the API,** tests check rules that are slow or impossible to check on screen, such as which records each role can read.
-- **Each test makes its own data** and removes it afterwards, so tests don't depend on each other.
+- **Tests that change data make their own** where they can, and undo what they changed, so tests don't disturb each other.
 - **A known defect keeps its failing test.** The test is marked as an expected failure, and reports it when the defect is fixed.
 
 ## Test Types
@@ -131,7 +131,7 @@ These files are created by each run and aren't committed.
 | A test leaves data behind and disturbs another. | Each test removes what it made, even when it fails. |
 | A screen changes and many tests break. | Shared page objects hold the screen details, so one fix is enough. |
 | A retry hides a real problem. | Retries are counted, and their causes are looked into. |
-| A test passes without proving much. | The knowledge base states each test's limits. New checks are tried against a planted fault. |
+| A test passes without proving much. | The knowledge base states each test's limits. |
 
 ## Defect Management
 

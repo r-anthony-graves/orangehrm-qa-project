@@ -299,7 +299,7 @@ function overview(storyId, number) {
   const choices = D.walks.includes(walk) ? D.walks : [...D.walks, walk];
   const figures = [[T.stories, 'user stories'], [T.cases, 'test cases'], [T.tests, 'automated tests'], [T.defects, 'defects found']];
   return h('div', {class: 'sheet'},
-    h('p', null, 'OrangeHRM is an open-source HR system. I tested all 12 of its modules, through the browser and its API, against my own local copy. This page follows that work from user story to defect.'),
+    h('p', null, 'OrangeHRM is an open-source HR system. I tested all 12 of its modules through the browser, and its main rules through its API, against my own local copy. This page follows that work from user story to defect.'),
     h('ul', {class: 'figures', 'aria-label': 'Totals'}, figures.map(([count, label]) => h('li', {class: 'figure'}, h('b', null, String(count)), label))),
     h('p', {class: 'muted'}, `Last full run: ${T.date}. ${T.resultsPassed} results passed, and ${T.expectedFailures} failed as expected because of the defects. There are more results than tests because some tests run once for each of several inputs.`),
     h('section', null, h('h3', null, 'Follow one story through the whole process'),
@@ -400,9 +400,12 @@ function unknown() {
 }
 
 // --- addresses: #section, #ITEM-ID or #walk/STORY-ID/step ---
+let shown = '', fromMenu = false;
+const listTops = {stories: 0, requirements: 0, cases: 0, defects: 0};  // where each list was, for Back on a phone
 function show(moved) {
-  const place = location.hash.slice(1) || 'overview', words = box.value.trim(), before = main.scrollTop;
-  if (place === 'main') return;
+  const place = location.hash.slice(1).replace(/^main$/, '') || 'overview', words = box.value.trim(), before = main.scrollTop;
+  if (shown in listTops) listTops[shown] = scrollY;
+  shown = words ? '' : place;
   const walk = /^walk\/([A-Z0-9-]+)\/(\d{1,2})$/.exec(place), isWalk = walk && ITEMS.get(walk[1])?.section === 'stories';
   let section = place, focus = 'h2';
   if (words) {
@@ -427,7 +430,8 @@ function show(moved) {
   reveal(menu.parentNode, menu.querySelector('[aria-current]'));
   if (!moved) return;
   if (isWalk) main.scrollTop = before;  // moving between steps keeps the walk-through in place
-  else { main.scrollTop = 0; scrollTo(0, 0); }  // on a phone the whole page scrolls
+  else { main.scrollTop = 0; scrollTo(0, fromMenu ? 0 : listTops[place] ?? 0); }  // on a phone the whole page scrolls
+  fromMenu = false;
   const target = main.querySelector(focus);
   target?.setAttribute('tabindex', '-1');
   target?.focus({preventScroll: true});
@@ -436,11 +440,18 @@ menu.append(...SECTIONS.map(([key, title, items]) => h('li', null, h('a', {href:
 box.addEventListener('input', () => show(false));
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
-  if (!link || !box.value || link.hash === '#main') return;
+  if (!link) return;
+  if (link.hash === '#main') {  // the skip link: move there without changing the address
+    event.preventDefault();
+    main.focus();
+    return;
+  }
+  fromMenu = menu.contains(link);
+  if (!box.value) return;
   box.value = '';
   if (link.hash === location.hash) show(true);  // the address won't change, so nothing else would redraw the page
 });
-addEventListener('hashchange', () => show(true));
+addEventListener('hashchange', () => { box.value = ''; show(true); });
 show(false);
 </script>
 </body>

@@ -190,8 +190,13 @@ def _written_case(block: str) -> Case:
     head = re.match(rf"## ({CASE_ID}): (.+)", block)
     if not head:
         raise DocumentError(f"unreadable test case heading: {block.splitlines()[0]}")
-    fields = {row[0]: row[1] for row in _rows(block.partition("\n### ")[0], "") if len(row) == 2}
-    steps = re.findall(r"(?m)^\d+\. (.+)$", _section(block, "Test Steps"))
+    rows = _rows(block.partition("\n### ")[0], "")
+    lines = [line for line in _section(block, "Test Steps").splitlines() if line.strip()]
+    lost = [row[0] for row in rows if len(row) != 2] + [line.strip() for line in lines if not re.match(r"\d+\. .", line)]
+    if lost:
+        raise DocumentError(f"{head[1]} has text the page can't show: {lost[0]}")
+    fields = dict(rows)
+    steps = [line.partition(". ")[2] for line in lines]
     expected, status = _section(block, "Expected Result"), _section(block, "Status")
     missing = [name for name in ("Requirement ID", "Scenario ID", "Test Type", "Runs against", "Automated by") if not fields.get(name)]
     missing += [name for name, value in (("Test Steps", steps), ("Expected Result", expected), ("Status", status)) if not value]

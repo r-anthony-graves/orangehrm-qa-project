@@ -768,7 +768,7 @@ Pass (December 16, 2026)
 
 ### Expected Result
 
-A valid-date (yyyy-mm-dd) error is shown.
+An error asks for a valid date.
 
 ### Actual Result
 
@@ -802,7 +802,7 @@ Pass (December 16, 2026)
 
 ### Expected Result
 
-The expected-format error is shown and nothing is saved.
+The expected-format error is shown and the form stays open.
 
 ### Actual Result
 
@@ -836,7 +836,7 @@ Pass (December 16, 2026)
 
 ### Expected Result
 
-The candidate list opens and nothing is saved.
+The candidate list opens.
 
 ### Actual Result
 
@@ -1396,7 +1396,7 @@ Not Verified (December 16, 2026)
 
 ### Expected Result
 
-The Username field is empty and the full list is shown again.
+The Username field is empty and users are listed again.
 
 ### Actual Result
 

@@ -105,6 +105,16 @@ def test_a_written_case_is_read():
     assert case.steps == ("Click Save.", "Look.") and case.expected == "It saves."
 
 
+@pytest.mark.parametrize("old, new", [
+    ("| Test Data | None |", "| Test Data | one | two |"),
+    ("1. Click Save.", "1. Click Save.\n   Then wait."),
+    ("1. Click Save.", "- Click Save."),
+])
+def test_text_the_page_would_lose_is_reported(old, new):
+    with pytest.raises(DocumentError, match="TC-UI-009"):
+        read_cases(CASE.replace(old, new))
+
+
 def test_a_case_can_cover_two_scenarios():
     (case,) = read_cases(CASE.replace("| TS-UI-009 |", "| TS-UI-009 / TS-UI-010 |"))
     assert case.scenarios == ("TS-UI-009", "TS-UI-010")
