@@ -10,12 +10,9 @@ from playwright.sync_api import Page, expect
 
 from pages.base_page import BasePage
 from pages.leave_page import LeavePage
-from tests.site.conftest import Person
-from utils.api_client import API, expect_status, get_json
+from tests.site.conftest import LEAVE_TYPE
 
 pytestmark = [pytest.mark.e2e, pytest.mark.regression]
-
-LEAVE_TYPE = "Annual Leave"
 
 
 def _weekday() -> date:
@@ -24,18 +21,6 @@ def _weekday() -> date:
     while day.weekday() >= 5:
         day += timedelta(days=1)
     return day
-
-
-@pytest.fixture
-def entitle(api_admin):
-    """Give an employee annual leave for this year."""
-    def _entitle(person: Person, days: int = 5) -> None:
-        types = get_json(api_admin, "leave/leave-types", limit=0)["data"]
-        year = date.today().year
-        expect_status(api_admin.post(f"{API}/leave/leave-entitlements", data={
-            "empNumber": person.number, "leaveTypeId": next(t["id"] for t in types if t["name"] == LEAVE_TYPE),
-            "fromDate": f"{year}-01-01", "toDate": f"{year}-12-31", "entitlement": days}), 200)
-    return _entitle
 
 
 def _my_leave(page: Page, comment: str):

@@ -13,14 +13,6 @@ from tests.site.conftest import Person
 pytestmark = [pytest.mark.e2e, pytest.mark.regression]
 
 
-@pytest.fixture
-def claim_types(create, unique_suffix) -> tuple[str, str]:
-    """A temporary (event, expense type)."""
-    event = create("claim/events", name=f"Event {unique_suffix}", description="", status=True)
-    expense = create("claim/expenses/types", name=f"Expense {unique_suffix}", description="", status=True)
-    return event["name"], expense["name"]
-
-
 def _create_claim(page: Page, event: str) -> BasePage:
     claim = BasePage(page).go("claim/submitClaim")
     claim.select_option("Event", event)
