@@ -30,6 +30,8 @@ It needs nothing beyond the project's usual setup.
 - **Copy command** gives the pytest command for the same tests.
 - **Open the full report** shows pytest's HTML report, with logs and screenshots.
 
+**How this was tested**, at the top, opens the public [testing process page](testing-process-page.md).
+
 The results shown at the start come from the last run recorded in `artifacts/reports/junit.xml`. If you run pytest yourself while the page is open, restart the runner to see those results.
 
 ## What the results mean

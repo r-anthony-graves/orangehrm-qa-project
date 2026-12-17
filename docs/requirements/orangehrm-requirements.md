@@ -11,7 +11,6 @@ This portfolio shows the ability to:
 * Design manual test cases
 * Execute tests
 * Report defects
-* Organize QA work using Jira and VS Code
 * Connect requirements to test cases and bug reports
 
 OrangeHRM is a good project for a QA portfolio because it includes realistic business workflows such as login, employee management, admin user management, leave requests, recruitment, and personal information updates.
@@ -990,12 +989,10 @@ Employees shall not be able to see or open administrator screens.
 This requirements document connects to the following QA portfolio folders and files:
 
 * `requirements/orangehrm-requirements.md`
-* `jira/epic.md`
-* `jira/user-stories.md`
-* `jira/acceptance-criteria.md`
+* `test-plan/orangehrm-test-plan.md`
 * `test-scenarios/test-scenarios.md`
 * `test-cases/orangehrm-test-cases.md`
-* `bug-reports/orangehrm-bug-reports.md`
+* `bug-reports/README.md`
 * `test-execution/test-execution-summary.md`
 * `traceability/requirements-traceability-matrix.md`
 * `exploratory-testing/exploratory-charters.md`
@@ -1006,4 +1003,4 @@ This requirements document connects to the following QA portfolio folders and fi
 
 # Portfolio Goal
 
-By testing these OrangeHRM requirements, this QA portfolio will demonstrate the ability to test real business workflows, validate forms, report defects clearly, and connect requirements to test cases and Jira work items.
+By testing these OrangeHRM requirements, this QA portfolio will demonstrate the ability to test real business workflows, validate forms, report defects clearly, and connect user stories and requirements to test cases and results.

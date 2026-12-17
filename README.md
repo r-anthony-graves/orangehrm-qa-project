@@ -2,7 +2,7 @@
 
 Automated browser and API tests for [OrangeHRM](https://www.orangehrm.com/), an open-source HR system, with the QA documents behind them. The suite covers all 12 OrangeHRM modules and has found five defects.
 
-**Tools:** Python, pytest, Playwright, Postman, Jira/Xray import files
+**Tools:** Python, pytest, Playwright, Postman
 
 > **Designed for a local setup.** The tests are meant to run against your own copy of OrangeHRM, because most of them create, change and delete data. Without one, they run against OrangeHRM's public demo, where 453 of the 501 results are skipped. [Set up OrangeHRM locally](docs/test-execution/local-setup.md) to run everything.
 
@@ -15,6 +15,12 @@ Automated browser and API tests for [OrangeHRM](https://www.orangehrm.com/), an 
 | 496 | 0 | 5 |
 
 Each expected failure is a test for one of the defects below. If a defect is fixed, its test reports it.
+
+## Testing process
+
+[Follow one user story on the testing process page](https://r-anthony-graves.github.io/orangehrm-qa-project/), from its requirement and the test plan to the test case, the result and the defect it found. The page also lists every story, requirement, test case and defect. [How it is made](docs/test-execution/testing-process-page.md)
+
+[![The testing process page, following one user story to a test result that found a defect](docs/test-execution/images/testing-process-page.png)](https://r-anthony-graves.github.io/orangehrm-qa-project/)
 
 ## Test runner
 
@@ -80,6 +86,7 @@ orangehrm-pycharm-qa-project/
 │   └── site/                   # Full-site browser tests for every module (local OrangeHRM only)
 ├── postman/                    # Postman collections (local suites, plus a read-only demo smoke for Postman cloud), specs, environments
 ├── runner/                     # Test runner page: choose, run and watch tests in a browser (python -m runner)
+├── process_page/               # Builds the testing process page, docs/index.html (python -m process_page)
 ├── utils/                      # Screenshot/helper functions
 ├── artifacts/                  # Automation outputs
 │   ├── screenshots/
@@ -93,7 +100,6 @@ orangehrm-pycharm-qa-project/
 │   ├── requirements/
 │   ├── scope/
 │   ├── test-plan/
-│   ├── jira/
 │   ├── test-scenarios/
 │   ├── test-cases/
 │   ├── traceability/
