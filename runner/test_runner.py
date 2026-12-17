@@ -181,6 +181,11 @@ def test_page_holds_the_tests_and_no_placeholders(server):
     assert status == 200 and "test_a" in page and "__DATA__" not in page and "__NONCE__" not in page
 
 
+def test_page_links_to_how_the_testing_was_done(server):
+    link = '<a href="https://r-anthony-graves.github.io/orangehrm-qa-project/" target="_blank" rel="noopener">How this was tested</a>'
+    assert link in request(server, "GET", "/")[1]
+
+
 def test_other_sites_and_old_pages_cannot_start_a_run(server, monkeypatch):
     monkeypatch.setattr(Runner, "start", lambda *_: pytest.fail("a run was started"))
     body = {"tests": ["test_b"], "role": "all"}

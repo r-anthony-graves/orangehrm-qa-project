@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How I tested OrangeHRM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Follow the testing of an open-source HR system from user story to defect: requirements, test plan, test cases, results and traceability.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<!-- docs/index.html is built from process_page/page.html by: python -m process_page. Don't edit docs/index.html. -->
+<style>
+/* Layout: sections on the left, then a list with the open item beside it. Colors and type match the test runner page. */
+:root{
+  --ground:#f3f5f7; --panel:#ffffff; --ink:#1c2733; --muted:#596777; --line:#d8dfe6;
+  --accent:#b3420a; --accent-soft:#fdeadf;
+  --good:#1b7444; --good-soft:#e0f2e7; --known:#7a3f9d; --known-soft:#f1e6f7;
+  --display:"Trebuchet MS","Segoe UI",sans-serif; --body:"Segoe UI",system-ui,sans-serif; --mono:Consolas,ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#12181f; --panel:#1a222b; --ink:#e6ecf2; --muted:#9dacba; --line:#2e3944;
+  --accent:#ff9254; --accent-soft:#3a251a;
+  --good:#74d09b; --good-soft:#1a3627; --known:#d0a1ec; --known-soft:#34233f; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --ground:#12181f; --panel:#1a222b; --ink:#e6ecf2; --muted:#9dacba; --line:#2e3944;
+  --accent:#ff9254; --accent-soft:#3a251a;
+  --good:#74d09b; --good-soft:#1a3627; --known:#d0a1ec; --known-soft:#34233f; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--ground);color:var(--ink);font:16px/1.55 var(--body);display:flex;flex-direction:column}
+input,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:42px}
+input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--accent);margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h2:focus{outline:none}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.25}
+h1,h2{font-size:24px} h3{font-size:17px}
+p{margin:0;max-width:68ch}
+a{color:var(--accent);text-underline-offset:3px}
+code,.id{font-family:var(--mono);font-size:.88em}
+.id{white-space:nowrap;color:var(--muted)}
+.muted{color:var(--muted)}
+.skip{position:absolute;left:-9999px;background:var(--panel);padding:10px 16px;z-index:2}
+.skip:focus{left:8px;top:8px}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:14px 24px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+header div{margin-right:auto}
+header p{color:var(--muted);font-size:14px}
+header input{width:min(340px,100%)}
+.shell{flex:1;min-height:0;display:grid;grid-template-columns:200px minmax(0,1fr)}
+nav{border-right:1px solid var(--line);padding:18px 12px;overflow:auto}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-radius:6px;color:var(--ink);text-decoration:none}
+nav a:hover{background:var(--panel)}
+nav a span{color:var(--muted);font-variant-numeric:tabular-nums}
+nav a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+nav a[aria-current] span{color:inherit}
+main{min-width:0;min-height:0;overflow:auto;position:relative}
+.sheet{padding:24px 28px 48px;display:grid;gap:22px;align-content:start;max-width:1120px}
+.sheet>*{min-width:0}
+
+.figures{display:flex;flex-wrap:wrap;gap:8px 34px;margin:0;padding:0;list-style:none}
+.figure b{font:700 26px/1.2 var(--display);margin-right:7px;font-variant-numeric:tabular-nums}
+.choices{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:10px 0 0;padding:0}
+.choices a{display:block;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:8px 14px;color:var(--ink);text-decoration:none}
+.choices a:hover{border-color:var(--muted)}
+.choices a[aria-current]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.choices b{display:block}
+.choices small{font-size:14px;color:var(--muted)}
+.walk{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.steps{display:flex;list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line);overflow-x:auto}
+.steps li{flex:1 0 auto}
+.steps a{display:block;padding:12px 16px 10px;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+.steps a:hover{color:var(--ink)}
+.steps a:focus-visible{outline-offset:-3px}
+.steps a[aria-current]{color:var(--ink);font-weight:700;border-color:var(--accent)}
+.step{padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:20px 32px;align-items:start;min-height:290px}
+.why{background:var(--ground);border-radius:6px;padding:14px 16px;display:grid;gap:6px}
+.turn{display:flex;justify-content:space-between;gap:16px;padding:14px 24px 18px;border-top:1px solid var(--line);font-weight:700}
+.next{margin-left:auto;text-align:right}
+
+.split{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);height:100%}
+.list{overflow:auto;border-right:1px solid var(--line);padding:16px 12px 32px}
+.list h2{font-size:18px;padding:0 12px 4px}
+.list h3{font-size:14px;color:var(--muted);padding:16px 12px 4px}
+.list ul{list-style:none;margin:0;padding:0}
+.list a{display:block;padding:8px 12px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.4}
+.list a:hover{background:var(--panel)}
+.list a[aria-current]{background:var(--panel);box-shadow:inset 3px 0 var(--accent)}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pane{overflow:auto;min-width:0}
+.item,.hint{padding:24px 28px 48px;max-width:860px}
+.item,.body{display:grid;gap:18px;align-content:start}
+.item>*,.body>*{min-width:0}
+.upto{display:none}
+.head{display:grid;gap:6px;justify-items:start}
+.item section,.body section{display:grid;gap:6px}
+.plainlist{margin:0;padding-left:22px;display:grid;gap:4px;max-width:68ch}
+.links{list-style:none;margin:0;padding:0}
+.links li{border-top:1px solid var(--line);padding:8px 0;display:flex;justify-content:space-between;gap:6px 14px;align-items:baseline;flex-wrap:wrap}
+.links li:last-child{border-bottom:1px solid var(--line)}
+.links li>a{flex:1 1 260px;min-width:0}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:0}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;overflow-wrap:anywhere}
+.test{border-left:4px solid var(--line);padding-left:14px;display:grid;gap:6px;overflow-wrap:anywhere}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:4px;padding:2px 9px;font-size:14px;font-weight:700;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.good{color:var(--good);background:var(--good-soft)}
+.known{color:var(--known);background:var(--known-soft)}
+.known i{border-radius:1px;transform:rotate(45deg)}
+.wait{color:var(--muted);background:var(--ground);box-shadow:inset 0 0 0 1px var(--line)}
+.wait i{background:none;border:2px solid currentColor}
+
+.tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.tools label{display:flex;gap:10px;align-items:center;min-width:0}
+.tools select{max-width:100%;min-width:0}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;background:var(--panel);border:1px solid var(--line);font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--muted)}
+.trace table{width:100%;min-width:900px}
+.trace td>a{display:block}
+.doc{display:grid;gap:12px;align-content:start;max-width:860px}
+.doc>*{min-width:0}
+.doc h3{font-size:20px;margin-top:20px}
+.doc h4{font-size:16px;margin-top:8px}
+.doc ul,.doc ol{margin:0;padding-left:22px;max-width:68ch}
+pre{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px;overflow-x:auto}
+.found{list-style:none;margin:0;padding:0}
+.found li{border-top:1px solid var(--line)}
+.found a{display:flex;flex-wrap:wrap;gap:2px 14px;padding:10px 4px;color:var(--ink);text-decoration:none}
+.found a:hover b{text-decoration:underline}
+.found b{font-weight:400;flex:1 1 240px}
+@media (max-width:820px){
+  html,body{height:auto}
+  body{min-height:100%}
+  header{padding:14px 16px}
+  header input{width:100%}
+  .shell,.split{display:block;height:auto}
+  main,.list,.pane{overflow:visible}
+  nav{border-right:0;border-bottom:1px solid var(--line);padding:8px 12px;overflow-x:auto}
+  nav ul{flex-direction:row}
+  nav li{flex:none}
+  nav a{border:1px solid var(--line)}
+  .sheet,.item,.hint{padding:18px 16px 40px}
+  .list{border-right:0}
+  .hint,.split.open .list{display:none}
+  .upto{display:block}
+  .step{grid-template-columns:minmax(0,1fr);padding:18px 16px;min-height:0}
+  .turn{padding:14px 16px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header>
+  <div><h1>How I tested OrangeHRM</h1><p>From user story to defect, by Ray Graves. <a href="https://github.com/r-anthony-graves/orangehrm-qa-project">Project on GitHub</a></p></div>
+  <input id="search" type="search" aria-label="Search" placeholder="Search stories, tests and defects" autocomplete="off">
+</header>
+<div class="shell">
+  <nav aria-label="Sections"><ul id="menu"></ul></nav>
+  <main id="main" tabindex="-1">
+    <div class="sheet">
+    <p>This page needs JavaScript. You can read the same documents on GitHub:</p>
+    <ul>
+      <li><a href="https://github.com/r-anthony-graves/orangehrm-qa-project/blob/master/docs/requirements/orangehrm-requirements.md">User stories and requirements</a></li>
+      <li><a href="https://github.com/r-anthony-graves/orangehrm-qa-project/blob/master/docs/test-plan/orangehrm-test-plan.md">Test plan</a></li>
+      <li><a href="https://github.com/r-anthony-graves/orangehrm-qa-project/blob/master/docs/test-cases/orangehrm-test-cases.md">Test cases</a></li>
+      <li><a href="https://github.com/r-anthony-graves/orangehrm-qa-project/blob/master/docs/traceability/requirements-traceability-matrix.md">Traceability matrix</a></li>
+      <li><a href="https://github.com/r-anthony-graves/orangehrm-qa-project/blob/master/docs/bug-reports/README.md">Defect reports</a></li>
+    </ul>
+    </div>
+  </main>
+</div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict';
+const D = JSON.parse(document.getElementById('data').textContent);
+const main = document.getElementById('main'), box = document.getElementById('search'), menu = document.getElementById('menu');
+
+// Text always goes in as text. Only the test plan and the defect reports are HTML, and the build has already escaped them.
+function h(tag, options, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(options || {})) if (value != null) node.setAttribute(key, value);
+  node.append(...children.flat(3).filter(child => child != null));
+  return node;
+}
+function prepared(html, look) {
+  const node = h('div', {class: look});
+  node.innerHTML = html;
+  return node;
+}
+
+const SECTIONS = [
+  ['overview', 'Overview'], ['stories', 'User stories', D.stories], ['requirements', 'Requirements', D.requirements], ['plan', 'Test plan'],
+  ['cases', 'Test cases', D.cases], ['traceability', 'Traceability'], ['defects', 'Defects', D.defects]];
+const ITEMS = new Map();
+for (const [section, , items] of SECTIONS) for (const item of items || []) ITEMS.set(item.id, {section, item});
+const get = id => ITEMS.get(id).item;
+const titleOf = section => SECTIONS.find(([key]) => key === section)[1];
+const epicOf = item => item.epic ?? get(item.requirement).epic;
+const epicTitle = number => D.epics.find(epic => epic.id === number).title;
+
+const PASSED = 'Passed', FAILED = 'Failed: known defect', NOT_VERIFIED = 'Not verified';
+const LOOK = {[PASSED]: 'good', [FAILED]: 'known', [NOT_VERIFIED]: 'wait'};
+const COUNTED = {[PASSED]: 'passed', [FAILED]: 'failed because of a known defect', [NOT_VERIFIED]: 'not verified'};
+const MEANING = {
+  [PASSED]: 'The test did these steps, and the outcome was as expected.',
+  [FAILED]: "OrangeHRM didn't do what was expected, so this is reported as a defect. The test stays in the suite, and will say when the defect is fixed.",
+  [NOT_VERIFIED]: "A related test ran, but it doesn't check this expected result.",
+};
+
+// --- small pieces ---
+const pill = (text, look) => h('span', {class: 'pill ' + (look || LOOK[text])}, h('i'), text);
+const name = id => h('span', {class: 'id'}, id);
+const to = (id, label) => h('a', {href: '#' + id}, label || [name(id), ' ' + get(id).title]);
+const part = (title, ...content) => h('section', null, h('h3', null, title), content);
+const texts = (tag, lines) => h(tag, {class: 'plainlist'}, lines.map(line => h('li', null, line)));
+const links = (ids, extra) => h('ul', {class: 'links'}, ids.map(id => h('li', null, to(id), extra ? extra(get(id)) : null)));
+const facts = pairs => h('dl', {class: 'facts'}, pairs.filter(([, value]) => value).map(([term, value]) => [h('dt', null, term), h('dd', null, value)]));
+const heading = (id, title, ...more) => h('div', {class: 'head'}, name(id), h('h2', {tabindex: '-1'}, title), more);
+const caseLinks = ids => links(ids, c => pill(c.result));
+const defectPart = ids => ids.length ? part(ids.length === 1 ? 'Defect found' : 'Defects found', links(ids, d => d.severity + ' severity')) : null;
+const tally = ids => Object.keys(COUNTED).map(result => [ids.filter(id => get(id).result === result).length, COUNTED[result]])
+  .filter(([count]) => count).map(([count, words]) => `${count} ${words}`).join(', ');
+
+const caseFacts = c => facts([['Type', c.kind], ['Needs', c.needs], ['Before you start', c.preconditions], ['Test data', c.data === 'None' ? '' : c.data]]);
+const caseSteps = c => c.steps.length
+  ? [part('Steps', texts('ol', c.steps)), part('Expected result', h('p', null, c.expected))]
+  : [h('p', {class: 'muted'}, 'This case is automated only. Its steps are in the test code.')];
+const testDetails = c => !c.tests.length
+  ? h('p', null, 'No automated test checks this. It needs a person to look at the screens.')
+  : c.tests.map(t => h('div', {class: 'test'},
+      h('p', null, h('strong', null, 'Checks: '), t.checks),
+      t.limits ? h('p', null, h('strong', null, 'Limits: '), t.limits) : null,
+      h('p', null, h('a', {href: t.url}, h('code', null, t.name)), ' on GitHub, with its ', h('a', {href: t.entry}, 'full explanation'), '.')));
+const report = d => [
+  part('Expected', prepared(d.expected, 'doc')), part('What happened', prepared(d.actual, 'doc')),
+  h('p', null, h('a', {href: d.url}, 'Full report, with steps to reproduce'))];
+
+const VIEWS = {
+  stories: s => [
+    heading(s.id, s.title), h('p', null, s.text), facts([['Epic', epicTitle(s.epic)], ['Priority', s.priority]]),
+    part('Requirement', links([s.requirement])), part('Test cases: ' + tally(s.cases), caseLinks(s.cases)), defectPart(s.defects),
+    h('p', null, h('a', {href: `#walk/${s.id}/1`}, 'Follow this story step by step'))],
+  requirements: r => [
+    heading(r.id, r.title), h('p', null, r.statement), facts([['Epic', epicTitle(r.epic)], ['Priority', r.priority]]),
+    part('Acceptance criteria', texts('ul', r.criteria)), part('User story', links([r.story])),
+    part('Test scenarios', h('ul', {class: 'links'}, r.scenarios.map(s => h('li', null, h('span', null, name(s.id), ' ' + s.title))))),
+    part('Test cases: ' + tally(r.cases), caseLinks(r.cases)), defectPart(r.defects)],
+  cases: c => [
+    heading(c.id, c.title, pill(c.result)), caseFacts(c), caseSteps(c), part('Result', h('p', null, MEANING[c.result])), defectPart(c.defects),
+    part(c.tests.length > 1 ? 'Automated tests' : 'Automated test', testDetails(c)), part('Traces back to', links([c.requirement, c.story]))],
+  defects: d => [
+    heading(d.id, d.title), facts([['Severity', d.severity], ['Status', d.status]]), report(d),
+    part('Found by', caseLinks(d.cases)), part('Breaks this requirement', links([d.requirement]))],
+};
+
+// --- the walk-through ---
+const WHY = {
+  'User story': "A story says who needs something and why. Testing starts here, so every test serves a real person's goal.",
+  'Requirement': 'The requirement turns the story into acceptance criteria that can be checked. Each one is a promise to the user.',
+  'Test plan': 'The plan decides what to test, where, and what to leave out, so effort goes where the risk is.',
+  'Test case': 'A test case checks one promise. It names its requirement, so a failure shows which promise was broken.',
+  'Result': "A result only means something if you know what was run and what it doesn't prove, so limits are shown too.",
+  'Defect': 'A useful defect report lets someone else reproduce the problem, judge how serious it is and fix it.',
+};
+function walkOf(storyId) {
+  const chosen = D.walks.find(walk => walk.story === storyId);
+  if (chosen) return chosen;
+  const cases = get(storyId).cases.map(get), c = cases.find(one => one.defects.length) || cases[0];
+  return {story: storyId, case: c.id, defect: c.defects[0] || null};
+}
+function stepContent(step, walk) {
+  const s = get(walk.story), r = get(s.requirement), c = get(walk.case), T = D.totals;
+  const limits = c.tests.filter(t => t.limits);
+  switch (step) {
+    case 'User story': return [heading(s.id, s.title), h('p', null, s.text), h('p', null, to(s.id, 'Open this story'))];
+    case 'Requirement': return [heading(r.id, r.title), h('p', null, r.statement), part('Acceptance criteria', texts('ul', r.criteria)),
+      h('p', null, to(r.id, 'Open this requirement'))];
+    case 'Test plan': return [h('div', {class: 'head'}, h('h2', {tabindex: '-1'}, 'Test approach')), prepared(D.approach, 'doc'),
+      part('What this test case needs', h('p', null, c.needs + '.')), h('p', null, h('a', {href: '#plan'}, 'Read the whole plan'))];
+    case 'Test case': return [heading(c.id, c.title),
+      h('p', {class: 'muted'}, r.cases.length === 1 ? 'The test case for this requirement.' : `One of ${r.cases.length} test cases for this requirement.`),
+      caseFacts(c), c.steps.length ? caseSteps(c) : part('What it checks', c.tests.map(t => h('p', null, t.checks))), h('p', null, to(c.id, 'Open this test case'))];
+    case 'Result': return [heading(c.id, c.title, pill(c.result)), h('p', null, MEANING[c.result]),
+      limits.length ? part('Limits of this test', limits.map(t => h('p', null, t.limits))) : null,
+      c.result === PASSED ? h('p', null, `No defect found. This is the usual outcome: ${T.passed} of ${T.cases} test cases passed.`) : null];
+    default: {
+      const d = get(walk.defect);
+      return [heading(d.id, d.title), facts([['Severity', d.severity], ['Status', d.status]]), report(d), h('p', null, to(d.id, 'Open this defect'))];
+    }
+  }
+}
+function overview(storyId, number) {
+  const walk = walkOf(storyId), T = D.totals, steps = Object.keys(WHY).slice(0, walk.defect ? 6 : 5);
+  const at = Math.min(Math.max(number, 1), steps.length) - 1, address = n => `#walk/${storyId}/${n + 1}`;
+  const choices = D.walks.includes(walk) ? D.walks : [...D.walks, walk];
+  const figures = [[T.stories, 'user stories'], [T.cases, 'test cases'], [T.tests, 'automated tests'], [T.defects, 'defects found']];
+  return h('div', {class: 'sheet'},
+    h('p', null, 'OrangeHRM is an open-source HR system. I tested all 12 of its modules through the browser, and its main rules through its API, against my own local copy. This page follows that work from user story to defect.'),
+    h('ul', {class: 'figures', 'aria-label': 'Totals'}, figures.map(([count, label]) => h('li', {class: 'figure'}, h('b', null, String(count)), label))),
+    h('p', {class: 'muted'}, `Last full run: ${T.date}. ${T.resultsPassed} results passed, and ${T.expectedFailures} failed as expected because of the defects. There are more results than tests because some tests run once for each of several inputs.`),
+    h('section', null, h('h3', null, 'Follow one story through the whole process'),
+      h('ul', {class: 'choices'}, choices.map(w => h('li', null, h('a', {href: `#walk/${w.story}/1`, 'aria-current': w === walk ? 'true' : null},
+        h('b', null, get(w.story).title), h('small', null, w.defect ? `Found a ${get(w.defect).severity.toLowerCase()} severity defect` : get(w.case).result)))))),
+    h('div', {class: 'walk'},
+      h('ol', {class: 'steps'}, steps.map((step, n) => h('li', null, h('a', {href: address(n), 'aria-current': n === at ? 'step' : null}, `${n + 1}. ${step}`)))),
+      h('div', {class: 'step'}, h('div', {class: 'body'}, stepContent(steps[at], walk)),
+        h('aside', {class: 'why'}, h('h3', null, 'Why this step matters'), h('p', null, WHY[steps[at]]))),
+      h('div', {class: 'turn'}, at ? h('a', {href: address(at - 1)}, `Back: ${steps[at - 1]}`) : null,
+        at < steps.length - 1 ? h('a', {class: 'next', href: address(at + 1)}, `Next: ${steps[at + 1]}`) : null)));
+}
+
+// --- lists, with the open item beside them ---
+function badge(item) {
+  if (item.result) return item.result === PASSED ? null : pill(item.result);
+  return item.defects?.length ? pill(item.defects.length === 1 ? '1 defect' : `${item.defects.length} defects`, 'known') : null;
+}
+function list(section) {
+  const items = SECTIONS.find(([key]) => key === section)[2];
+  const groups = section === 'defects' ? [['', items]] : D.epics.map(epic => [epic.title, items.filter(item => epicOf(item) === epic.id)]);
+  const line = item => h('li', null, h('a', {href: '#' + item.id}, h('span', {class: 'top'}, name(item.id), badge(item)), item.title));
+  return h('div', {class: 'list'}, h('h2', {tabindex: '-1'}, titleOf(section)),
+    groups.map(([label, group]) => [label ? h('h3', null, label) : null, h('ul', null, group.map(line))]));
+}
+function mark(box_, address, value) {
+  for (const link of box_.querySelectorAll('a')) {
+    if (link.getAttribute('href') === address) link.setAttribute('aria-current', value);
+    else link.removeAttribute('aria-current');
+  }
+}
+// Not scrollIntoView: that also moves where the Tab key starts, past the skip link and the menu.
+function reveal(scroller, node) {
+  if (!node) return;
+  const outer = scroller.getBoundingClientRect(), inner = node.getBoundingClientRect(), gap = 12;
+  if (inner.top < outer.top) scroller.scrollTop -= outer.top - inner.top + gap;
+  else if (inner.bottom > outer.bottom) scroller.scrollTop += inner.bottom - outer.bottom + gap;
+  if (inner.left < outer.left) scroller.scrollLeft -= outer.left - inner.left + gap;
+  else if (inner.right > outer.right) scroller.scrollLeft += inner.right - outer.right + gap;
+}
+function split(section, id) {
+  let frame = main.querySelector('.split');
+  if (!frame || frame.dataset.section !== section) {  // keep the list when only the open item changes, so it stays where it was
+    frame = h('div', {class: 'split', 'data-section': section}, list(section), h('div', {class: 'pane'}));
+    main.replaceChildren(frame);
+  }
+  const [items, pane] = frame.children, title = titleOf(section).toLowerCase();
+  frame.classList.toggle('open', Boolean(id));
+  pane.replaceChildren(id
+    ? h('article', {class: 'item'}, h('a', {class: 'upto', href: '#' + section}, `All ${title}`), VIEWS[section](get(id)))
+    : h('p', {class: 'hint muted'}, `Choose one of the ${title} to open it here.`));
+  pane.scrollTop = 0;
+  mark(items, '#' + id, 'true');
+  if (id && items.offsetParent) reveal(items, items.querySelector('a[aria-current]'));
+}
+
+// --- traceability ---
+const filters = {epic: '', open: false};
+function traceability() {
+  const body = h('tbody'), none = h('p', null, 'Every test case here passed.'), count = h('p', {class: 'muted', role: 'status'});
+  const columns = ['User story', 'Requirement', 'Test case', 'Result', 'Defect'].map(text => h('th', {scope: 'col'}, text));
+  const table = h('div', {class: 'scroll trace', tabindex: '0', role: 'region', 'aria-label': 'Traceability table'},
+    h('table', null, h('thead', null, h('tr', null, columns)), body));
+  const cell = ids => h('td', null, ids.map(id => [h('a', {href: '#' + id}, name(id)), get(id).title]));
+  function draw() {
+    const cases = D.stories.filter(s => !filters.epic || s.epic === Number(filters.epic)).flatMap(s => s.cases.map(get))
+      .filter(c => !filters.open || c.result !== PASSED);
+    body.replaceChildren(...cases.map(c => h('tr', null, cell([c.story]), h('td', null, h('a', {href: '#' + c.requirement}, name(c.requirement))),
+      cell([c.id]), h('td', null, pill(c.result)), c.defects.length ? cell(c.defects) : h('td', {class: 'muted'}, 'None'))));
+    count.textContent = `${cases.length} of ${D.cases.length} test cases`;
+    table.hidden = !cases.length;
+    none.hidden = Boolean(cases.length);
+  }
+  const epic = h('select', {id: 'epic'}, h('option', {value: ''}, 'All epics'), D.epics.map(e => h('option', {value: e.id}, e.title)));
+  const open = h('input', {type: 'checkbox', id: 'open'});
+  epic.value = filters.epic;
+  open.checked = filters.open;
+  epic.onchange = () => { filters.epic = epic.value; draw(); };
+  open.onchange = () => { filters.open = open.checked; draw(); };
+  draw();
+  return h('div', {class: 'sheet'}, h('h2', {tabindex: '-1'}, 'Traceability'),
+    h('p', null, 'Every requirement is linked to the story it comes from, the test cases that check it, their results and any defect they found.'),
+    h('div', {class: 'tools'}, h('label', null, 'Epic', epic), h('label', null, open, 'Only with defects or unverified')), count, table, none);
+}
+
+function results(words) {
+  const wanted = words.toLowerCase(), found = [...ITEMS.values()].filter(({item}) => `${item.id} ${item.title}`.toLowerCase().includes(wanted));
+  const kind = {stories: 'User story', requirements: 'Requirement', cases: 'Test case', defects: 'Defect'};
+  return h('div', {class: 'sheet'}, h('h2', null, 'Search results'), found.length
+    ? [h('p', {class: 'muted', role: 'status'}, found.length === 1 ? '1 match' : `${found.length} matches`),
+       h('ul', {class: 'found'}, found.map(({section, item}) => h('li', null,
+         h('a', {href: '#' + item.id}, name(item.id), h('b', null, item.title), h('span', {class: 'muted'}, kind[section])))))]
+    : h('p', {role: 'status'}, `Nothing matches “${words}”. Try an id such as TC-SITE-019 or a word such as leave.`));
+}
+function unknown() {
+  return h('div', {class: 'sheet'}, h('h2', {tabindex: '-1'}, 'Not found'),
+    h('p', null, "That item isn't here. It may have been renamed. Go to the ", h('a', {href: '#overview'}, 'Overview'), ' or search above.'));
+}
+
+// --- addresses: #section, #ITEM-ID or #walk/STORY-ID/step ---
+let shown = '', fromMenu = false;
+const listTops = {stories: 0, requirements: 0, cases: 0, defects: 0};  // where each list was, for Back on a phone
+function show(moved) {
+  const place = location.hash.slice(1).replace(/^main$/, '') || 'overview', words = box.value.trim(), before = main.scrollTop;
+  if (shown in listTops) listTops[shown] = scrollY;
+  shown = words ? '' : place;
+  const walk = /^walk\/([A-Z0-9-]+)\/(\d{1,2})$/.exec(place), isWalk = walk && ITEMS.get(walk[1])?.section === 'stories';
+  let section = place, focus = 'h2';
+  if (words) {
+    section = '';
+    main.replaceChildren(results(words));
+  } else if (place === 'overview' || isWalk) {
+    section = 'overview';
+    focus = '.step h2';
+    main.replaceChildren(isWalk ? overview(walk[1], Number(walk[2])) : overview(D.walks[0].story, 1));
+  } else if (place === 'plan') main.replaceChildren(h('div', {class: 'sheet'}, prepared(D.plan, 'doc')));
+  else if (place === 'traceability') main.replaceChildren(traceability());
+  else if (ITEMS.has(place)) {
+    section = ITEMS.get(place).section;
+    focus = '.item h2';
+    split(section, place);
+  } else if (SECTIONS.some(([key]) => key === place)) split(place);
+  else {
+    section = '';
+    main.replaceChildren(unknown());
+  }
+  mark(menu, '#' + section, 'page');
+  reveal(menu.parentNode, menu.querySelector('[aria-current]'));
+  if (!moved) return;
+  if (isWalk) main.scrollTop = before;  // moving between steps keeps the walk-through in place
+  else { main.scrollTop = 0; scrollTo(0, fromMenu ? 0 : listTops[place] ?? 0); }  // on a phone the whole page scrolls
+  fromMenu = false;
+  const target = main.querySelector(focus);
+  target?.setAttribute('tabindex', '-1');
+  target?.focus({preventScroll: true});
+}
+menu.append(...SECTIONS.map(([key, title, items]) => h('li', null, h('a', {href: '#' + key}, title, items ? h('span', null, String(items.length)) : null))));
+box.addEventListener('input', () => show(false));
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  if (link.hash === '#main') {  // the skip link: move there without changing the address
+    event.preventDefault();
+    main.focus();
+    return;
+  }
+  fromMenu = menu.contains(link);
+  if (!box.value) return;
+  box.value = '';
+  if (link.hash === location.hash) show(true);  // the address won't change, so nothing else would redraw the page
+});
+addEventListener('hashchange', () => { box.value = ''; show(true); });
+show(false);
+</script>
+</body>
+</html>

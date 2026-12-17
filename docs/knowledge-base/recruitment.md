@@ -55,7 +55,7 @@ Source: [`test_recruitment.py`](../../tests/test_recruitment.py) · [All pages](
 - **Why it matters:** a lost application means a lost candidate.
 - **Pass means:** the candidate was saved and is listed.
 - **Fail means:** the save failed, or the new record doesn't appear.
-- **Limits:** it doesn't prove that searching by name works. That box only accepts a suggested name, so the typed text is marked "Invalid" and the list isn't filtered, as the screenshot shows.
+- **Limits:** it doesn't prove that searching by name works. That box only accepts a suggested name, so the typed text is marked "Invalid" and the list isn't filtered.
 - **Latest result:** passed locally in Chromium, Firefox and WebKit (December 16, 2026), skipped on the public demo because it changes data. The test deletes the candidate afterwards.
 
 ![Candidate list with the new candidate in the first row](images/candidate-saved.png)

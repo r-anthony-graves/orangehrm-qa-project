@@ -6,7 +6,7 @@ The application under test is [OrangeHRM](https://www.orangehrm.com/), an open-s
 
 ## Results at a glance
 
-175 tests produce 501 results, because some tests run once for each of several inputs. Last full run: **December 16, 2026**, on Windows 11.
+175 tests produce 501 results, because some tests run once for each of several inputs. Last full run: **December 17, 2026**, on Windows 11.
 
 | Tests | Public demo | Local OrangeHRM 5.9.1 |
 |---|---|---|
