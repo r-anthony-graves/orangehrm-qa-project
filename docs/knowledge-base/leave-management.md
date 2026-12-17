@@ -1,6 +1,6 @@
 # Leave Management
 
-Requests, decisions, entitlements and reports. The approval workflow is described in [Employees and leave](employees-and-leave.md#supervisor-approves-an-employees-leave-request).
+Requests, decisions, entitlements and reports. Balances, weekends, holidays and half days are in [Human error](human-error.md#the-leave-balance-is-the-limit). The approval workflow is described in [Employees and leave](employees-and-leave.md#supervisor-approves-an-employees-leave-request).
 
 These tests run only against a local OrangeHRM with the [seed data](../database/seed-data.md). They create temporary employees and records, and delete them afterwards.
 

@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "990e6dc2-ab7a-531f-9722-c697528c0dd8",
     "name": "OrangeHRM - User Stories",
-    "description": "API checks organised by user story: one folder per story, named as in `docs/requirements/orangehrm-requirements.md`. Each folder signs in with the login form as the person in the story, so it runs unattended.\n\nSet `seedPassword` in the environment first. **Local stack with seed data only**: folders create and delete data, and the collection refuses any other host.\n\nThe other 30 of the 58 stories have no folder here.",
+    "description": "API checks organised by user story: one folder per story, named as in `docs/requirements/orangehrm-requirements.md`. Each folder signs in with the login form as the person in the story, so it runs unattended.\n\nSet `seedPassword` in the environment first. **Local stack with seed data only**: folders create and delete data, and the collection refuses any other host.\n\nThe other 38 of the 66 stories have no folder here.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [

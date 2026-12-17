@@ -105,7 +105,7 @@ requests when pointed at `localhost`, blocked a test `DELETE`, and stopped at si
 
 `postman/collections/OrangeHRM - User Stories.postman_collection.json` has one folder per API-testable user story, named like the stories in the
 [requirements](../requirements/orangehrm-requirements.md) (for example `US-LEAVE-004 Approve Leave Request`): 28 folders,
-180 requests. The other 30 of the 58 stories have no folder here.
+180 requests. The other 38 of the 66 stories have no folder here.
 
 **To run it**
 

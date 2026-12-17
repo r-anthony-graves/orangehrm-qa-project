@@ -1,20 +1,20 @@
 # OrangeHRM Test Automation Portfolio
 
-Automated browser and API tests for [OrangeHRM](https://www.orangehrm.com/), an open-source HR system, with the QA documents behind them. The suite covers all 12 OrangeHRM modules and has found five defects.
+Automated browser and API tests for [OrangeHRM](https://www.orangehrm.com/), an open-source HR system, with the QA documents behind them. The suite covers all 12 OrangeHRM modules and has found ten defects.
 
 **Tools:** Python, pytest, Playwright, Postman
 
-> **Designed for a local setup.** The tests are meant to run against your own copy of OrangeHRM, because most of them create, change and delete data. Without one, they run against OrangeHRM's public demo, where 453 of the 501 results are skipped. [Set up OrangeHRM locally](docs/test-execution/local-setup.md) to run everything.
+> **Designed for a local setup.** The tests are meant to run against your own copy of OrangeHRM, because most of them create, change and delete data. Without one, they run against OrangeHRM's public demo, where 498 of the 546 results are skipped. [Set up OrangeHRM locally](docs/test-execution/local-setup.md) to run everything.
 
 ## Results
 
-175 tests produce 501 results, because some run once for each of several inputs. Last full run: December 17, 2026, in Chromium against a local OrangeHRM 5.9.1.
+205 tests produce 546 results, because some run once for each of several inputs. Last full run: December 17, 2026, in Chromium against a local OrangeHRM 5.9.1.
 
 | Passed | Failed unexpectedly | Expected failures |
 |---:|---:|---:|
-| 496 | 0 | 5 |
+| 532 | 0 | 14 |
 
-Each expected failure is a test for one of the defects below. If a defect is fixed, its test reports it.
+The expected failures come from the ten defects below. Some defects are checked in more than one place. If a defect is fixed, its test reports it.
 
 ## Testing process
 
@@ -33,10 +33,15 @@ I also built a local web page for choosing tests by plain-English name, running 
 | Defect | Severity |
 |---|---|
 | [An incomplete API request erases an employee's job details and reports success](docs/bug-reports/BUG-ORANGEHRM-002-malformed-json-body-silently-treated-as-empty.md) | High |
+| [A double-click on Save saves the record twice, so an expense can be paid twice](docs/bug-reports/BUG-ORANGEHRM-006-double-clicking-save-creates-duplicate-records.md) | High |
+| [Saving from an old screen erases another person's change](docs/bug-reports/BUG-ORANGEHRM-007-saving-from-an-old-screen-erases-another-change.md) | High |
 | [An education record can't be deleted from an employee's profile](docs/bug-reports/BUG-ORANGEHRM-003-education-record-cannot-be-deleted.md) | Medium |
 | [A membership saved without an amount can't be edited](docs/bug-reports/BUG-ORANGEHRM-004-membership-without-amount-cannot-be-edited.md) | Medium |
 | [An organization unit saved with only a name can't be edited](docs/bug-reports/BUG-ORANGEHRM-005-organization-unit-without-description-cannot-be-edited.md) | Medium |
+| [An employee import drops values it can't read and reports success](docs/bug-reports/BUG-ORANGEHRM-008-employee-import-drops-unreadable-values.md) | Medium |
 | [The API gives the wrong error for an employee who doesn't exist](docs/bug-reports/BUG-ORANGEHRM-001-nonexistent-employee-returns-422-instead-of-404.md) | Low |
+| [An emoji in a name causes a server error](docs/bug-reports/BUG-ORANGEHRM-009-emoji-in-a-name-causes-a-server-error.md) | Low |
+| [A birth date in the future is accepted](docs/bug-reports/BUG-ORANGEHRM-010-future-birth-date-is-accepted.md) | Low |
 
 ## Where to look first
 
@@ -44,6 +49,7 @@ I also built a local web page for choosing tests by plain-English name, running 
 |---|---|
 | How problems are investigated, including one that wasn't a product bug | [Case studies](docs/knowledge-base/case-studies.md) |
 | A business process tested across three people | [A performance review from start to finish](docs/knowledge-base/claims-and-performance.md#a-performance-review-from-start-to-finish) |
+| How it copes with ordinary mistakes, such as clicking twice | [Human error tests](docs/knowledge-base/human-error.md) and [leave rules](docs/requirements/leave-rules.md) |
 | Access control | [API tests for each role](docs/knowledge-base/api-roles.md) and [screens blocked by role](docs/knowledge-base/site-wide-checks.md#specialists-reach-only-their-own-screens) |
 | What each test checks, and what it doesn't prove | [Test knowledge base](docs/knowledge-base/README.md) |
 | Requirements linked to tests and results | [Traceability matrix](docs/traceability/requirements-traceability-matrix.md) |
@@ -63,7 +69,7 @@ python -m playwright install
 python -m pytest -n 3
 ```
 
-Expect about 47 passed, 453 skipped and 1 expected failure. The skipped tests aren't broken: they change data or need prepared accounts, so they only run locally.
+Expect about 47 passed, 498 skipped and 1 expected failure. The skipped tests aren't broken: they change data or need prepared accounts, so they only run locally.
 
 ## Limits
 

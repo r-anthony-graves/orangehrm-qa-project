@@ -13,7 +13,7 @@ from playwright.sync_api import Browser, Page, expect
 from process_page.__main__ import render
 from process_page.documents import ROOT
 
-SECTIONS = {"overview": None, "stories": 58, "requirements": 58, "plan": None, "cases": 188, "traceability": None, "defects": 5}
+SECTIONS = {"overview": None, "stories": 66, "requirements": 66, "plan": None, "cases": 218, "traceability": None, "defects": 10}
 GITHUB = "https://github.com/r-anthony-graves/orangehrm-qa-project/"
 
 
@@ -51,7 +51,7 @@ def test_opens_on_the_walk_through(site, data):
     main = site.get_by_role("main")
     expect(main).to_contain_text("US-PIM-005")
     expect(main).to_contain_text(data["totals"]["date"])
-    for number, label in (("58", "user stories"), ("188", "test cases"), ("175", "automated tests"), ("5", "defects found")):
+    for number, label in (("66", "user stories"), ("218", "test cases"), ("205", "automated tests"), ("10", "defects found")):
         expect(main.locator(".figure").filter(has_text=label)).to_contain_text(number)
 
 
@@ -71,7 +71,7 @@ def test_walk_without_a_defect_ends_at_the_result(site):
     site.get_by_role("link", name="Screens Limited by Role").click()
     expect(site.locator(".steps a")).to_have_count(5)
     site.locator(".steps a").last.click()
-    expect(site.locator(".step")).to_contain_text("No defect found. This is the usual outcome: 182 of 188 test cases passed.")
+    expect(site.locator(".step")).to_contain_text("No defect found. This is the usual outcome: 207 of 218 test cases passed.")
 
 
 def test_every_section_opens(site, data):
@@ -131,14 +131,14 @@ def test_search(site):
 def test_traceability_filters(site, data):
     go(site, "traceability")
     rows = site.locator(".trace tbody tr")
-    expect(rows).to_have_count(188)
+    expect(rows).to_have_count(218)
     site.get_by_label("Epic").select_option(label="Performance Management")
     epic = next(e["id"] for e in data["epics"] if e["title"] == "Performance Management")
     expect(rows).to_have_count(sum(len(s["cases"]) for s in data["stories"] if s["epic"] == epic))
     site.get_by_label("Only with defects or unverified").check()
     expect(site.get_by_role("main")).to_contain_text("Every test case here passed.")
     site.get_by_label("Epic").select_option(label="All epics")
-    expect(rows).to_have_count(6)
+    expect(rows).to_have_count(11)
 
 
 def test_unknown_address(site):

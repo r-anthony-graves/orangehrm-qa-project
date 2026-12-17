@@ -26,6 +26,7 @@ Tools: Python, pytest, Playwright, pytest-html and Postman.
 - Signing in and out, and refused access
 - Every role: administrator, supervisor, employee, project admin, hiring manager, interviewer and reviewer
 - Required fields, formats, limits and duplicate records
+- Ordinary human mistakes, such as clicking twice, typing slips and working from an old screen
 - The REST API: sign-in, response format, validation, data changes and role limits
 
 ### Out of Scope

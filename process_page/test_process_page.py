@@ -170,8 +170,8 @@ def test_an_unknown_status_is_reported():
 
 # --- the project's own documents ---
 def test_the_real_documents(real):
-    assert (len(real.epics), len(real.requirements), len(real.scenarios)) == (17, 58, 89)
-    assert (len(real.cases), len(real.defects), len(real.tests), len(real.knowledge)) == (188, 5, 175, 175)
+    assert (len(real.epics), len(real.requirements), len(real.scenarios)) == (18, 66, 102)
+    assert (len(real.cases), len(real.defects), len(real.tests), len(real.knowledge)) == (218, 10, 205, 205)
     case = {c.id: c for c in real.cases}["TC-SITE-019"]
     assert case.requirement == "REQ-3.5"
     assert case.tests == ("tests/site/test_employee_profile.py::test_education_can_be_deleted",)
@@ -179,8 +179,8 @@ def test_the_real_documents(real):
 
 def test_real_totals(real):
     totals = real.totals
-    assert (totals.cases, totals.passed, totals.failed, totals.not_verified) == (188, 182, 5, 1)
-    assert (totals.results_passed, totals.results_expected_failures, totals.run_date) == (496, 5, "December 17, 2026")
+    assert (totals.cases, totals.passed, totals.failed, totals.not_verified) == (218, 207, 10, 1)
+    assert (totals.results_passed, totals.results_expected_failures, totals.run_date) == (532, 14, "December 17, 2026")
 
 
 def test_two_run_dates_are_reported():
@@ -341,13 +341,14 @@ def test_every_problem_is_listed_at_once(small):
 
 def test_real_results(real):
     data = link(real, ROOT)
-    assert Counter(c["result"] for c in data["cases"]) == {"Passed": 182, "Failed: known defect": 5, "Not verified": 1}
+    assert Counter(c["result"] for c in data["cases"]) == {"Passed": 207, "Failed: known defect": 10, "Not verified": 1}
     assert {c["id"] for c in data["cases"] if c["result"].startswith("Failed")} == {
-        "TC-API-024", "TC-API-025", "TC-SITE-019", "TC-SITE-020", "TC-SITE-045"}
+        "TC-API-024", "TC-API-025", "TC-SITE-019", "TC-SITE-020", "TC-SITE-045",
+        "TC-ERR-001", "TC-ERR-006", "TC-ERR-011", "TC-ERR-021", "TC-ERR-030"}
     assert [(w["story"], w["case"], w["defect"]) for w in data["walks"]] == [
         ("US-PIM-005", "TC-SITE-019", "BUG-ORANGEHRM-003"), ("US-API-003", "TC-API-024", "BUG-ORANGEHRM-002"),
-        ("US-SITE-002", "TC-SITE-121", None)]
-    assert (data["totals"]["stories"], data["totals"]["tests"], data["totals"]["defects"]) == (58, 175, 5)
+        ("US-SITE-002", "TC-SITE-121", None), ("US-ERR-001", "TC-ERR-001", "BUG-ORANGEHRM-006")]
+    assert (data["totals"]["stories"], data["totals"]["tests"], data["totals"]["defects"]) == (66, 205, 10)
 
 
 # --- showing the test plan ---
@@ -423,7 +424,7 @@ def test_build_writes_the_page(copy):
     raw = (copy / "docs/index.html").read_bytes()
     assert b"\r" not in raw and b"__DATA__" not in raw
     data = page_data(raw.decode("utf-8"))
-    assert len(data["cases"]) == 188 and "<h3>Scope</h3>" in data["plan"]
+    assert len(data["cases"]) == 218 and "<h3>Scope</h3>" in data["plan"]
     assert data["approach"].startswith("<p>Testing is based on risk") and "<h3>" not in data["approach"]
 
 

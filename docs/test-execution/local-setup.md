@@ -2,7 +2,7 @@
 
 This guide sets up a private copy of OrangeHRM on Windows, so you can run the whole test suite, including the tests that create and delete data.
 
-**The suite is designed for this setup.** Without it, the tests run against the [public demo](run-options.md#run-against-the-public-demo), where 453 of the 501 results are skipped. That's enough for a quick look, but not for a full run.
+**The suite is designed for this setup.** Without it, the tests run against the [public demo](run-options.md#run-against-the-public-demo), where 498 of the 546 results are skipped. That's enough for a quick look, but not for a full run.
 
 ## What you'll have
 
@@ -168,7 +168,7 @@ See [local test data](../database/seed-data.md) for what it creates. The script 
 python -m pytest -n 4 --dist loadgroup
 ```
 
-Expect **496 passed and 5 xfailed** in Chromium. The five expected failures are [known OrangeHRM defects](../knowledge-base/case-studies.md). Tests that change data clean up after themselves.
+Expect **532 passed and 14 xfailed** in Chromium. The expected failures come from ten [known OrangeHRM defects](../bug-reports/README.md). Tests that change data clean up after themselves.
 
 This takes about eight minutes. To run a smaller part, [run by role](run-options.md#run-by-role).
 

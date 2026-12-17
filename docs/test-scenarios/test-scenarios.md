@@ -214,12 +214,32 @@ This file contains high-level test scenarios derived from the OrangeHRM QA Portf
 
 ---
 
+## Epic 18: Human Error
+
+| Scenario ID | Requirement ID | Scenario Title | Priority | Test Type |
+|---|---|---|---|---|
+| TS-ERR-001 | REQ-18.1 | Verify: A double-click saves one employee with an ID, and books leave once. | High | Negative |
+| TS-ERR-002 | REQ-18.1 | Verify: A double-click saves one record when nothing in it has to be unique. | High | Negative |
+| TS-ERR-003 | REQ-18.2 | Verify: Impossible hours, amounts and entitlements are refused. | Medium | Boundary |
+| TS-ERR-004 | REQ-18.2 | Verify: A birth date in the future is refused. | Medium | Negative |
+| TS-ERR-005 | REQ-18.3 | Verify: Names in any language, HTML and stray spaces are handled. | Medium | Functional |
+| TS-ERR-006 | REQ-18.3 | Verify: A name with an emoji is saved or clearly refused. | Medium | Negative |
+| TS-ERR-007 | REQ-18.4 | Verify: Leave is counted in working days and limited to the balance. | High | Functional |
+| TS-ERR-008 | REQ-18.5 | Verify: An unfinished form saves nothing. | Medium | Negative |
+| TS-ERR-009 | REQ-18.6 | Verify: Cancelled leave and disabled accounts are caught on an old screen. | High | Negative |
+| TS-ERR-010 | REQ-18.6 | Verify: Saving from an old screen keeps another person's change. | High | Negative |
+| TS-ERR-011 | REQ-18.7 | Verify: Choices that contradict existing records aren't possible. | Medium | Negative |
+| TS-ERR-012 | REQ-18.8 | Verify: An import refuses bad rows, repeated people and incomplete files. | Medium | Negative |
+| TS-ERR-013 | REQ-18.8 | Verify: An import reports the values it can't read. | Medium | Negative |
+
+---
+
 ## Scenario Summary
 
 | Priority | Count |
 |---|---:|
-| High | 51 |
-| Medium | 32 |
+| High | 56 |
+| Medium | 40 |
 | Low | 6 |
 
 ## Notes
