@@ -86,7 +86,7 @@ class Defect:
     requirement: str
     cases: tuple[str, ...]
     file: Path
-    expected: str
+    expected: str  # Markdown, like ``actual``: reports use lists, tables and code
     actual: str
 
 
@@ -262,7 +262,7 @@ def read_defects(text: str, folder: Path) -> tuple[Defect, ...]:
         if not expected or not actual:
             raise DocumentError(f"{link[1]} has no expected or actual result")
         defects.append(Defect(link[1], plain(row[1]), row[2], row[4], row[5], _case_ids(row[6]), folder / link[2],
-                              plain(expected), plain(actual)))
+                              expected, actual))
     return tuple(defects)
 
 

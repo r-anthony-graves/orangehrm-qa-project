@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -79,7 +80,7 @@ def _test(docs: Documents, root: Path, node: str) -> dict:
     name = node.partition("::")[2]
     path, line = docs.tests[name]
     entry = docs.knowledge[name]
-    return {"name": name, "url": f"{_address(path, root)}#L{line}", "checks": entry.checks, "limits": entry.limits,
+    return {"name": name, "url": f"{_address(path, root)}#L{line}", "checks": entry.checks, "limits": "" if re.fullmatch(r"See BUG-[\w-]+\.", entry.limits) else entry.limits,
             "entry": f"{_address(entry.page, root)}#{entry.anchor}"}
 
 

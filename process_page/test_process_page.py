@@ -410,6 +410,21 @@ def test_build_writes_the_page(copy):
     assert data["approach"].startswith("<p>Testing is based on risk") and "<h3>" not in data["approach"]
 
 
+def test_a_table_in_a_defect_report_stays_a_table(copy):
+    defect = {d["id"]: d for d in page_data(command.render(copy))["defects"]}["BUG-ORANGEHRM-002"]
+    assert "<th>" in defect["actual"] and "|---" not in defect["actual"]
+
+
+def test_emphasis_is_shown_and_a_lone_star_is_kept():
+    assert inline("blames the *fields*, not 2 * 3", ROOT / "README.md", ROOT) == "blames the <em>fields</em>, not 2 * 3"
+
+
+def test_limits_that_only_name_the_defect_are_left_out(copy):
+    """The page already links the defect, so the sentence would say nothing new."""
+    limits = [t["limits"] for c in page_data(command.render(copy))["cases"] for t in c["tests"]]
+    assert any(limits) and [text for text in limits if text.startswith("See BUG-")] == []
+
+
 def test_the_same_documents_give_the_same_page(copy):
     assert command.render(copy) == command.render(copy)
 

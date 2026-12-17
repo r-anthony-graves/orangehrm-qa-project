@@ -14,19 +14,21 @@ from process_page.trace import GITHUB
 
 OUTSIDE = ("https://www.orangehrm.com/", "https://opensource-demo.orangehrmlive.com/",
            "https://github.com/r-anthony-graves/orangehrm-qa-project/")
-TOKEN = re.compile(r"`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)")
+TOKEN = re.compile(r"`([^`]+)`|\*\*(.+?)\*\*|\*([^\s*](?:[^*]*[^\s*])?)\*|\[([^\]]+)\]\(([^)\s]+)\)")
 
 
 def inline(text: str, source: Path, root: Path) -> str:
-    """One line of text: code, bold and links. Everything else is escaped."""
+    """One line of text: code, bold, emphasis and links. Everything else is escaped."""
     parts, end = [], 0
     for match in TOKEN.finditer(text):
         parts.append(escape(text[end:match.start()]))
-        code, bold, label, target = match.groups()
+        code, bold, emphasis, label, target = match.groups()
         if code is not None:
             parts.append(f"<code>{escape(code)}</code>")
         elif bold is not None:
             parts.append(f"<strong>{inline(bold, source, root)}</strong>")
+        elif emphasis is not None:
+            parts.append(f"<em>{inline(emphasis, source, root)}</em>")
         else:
             parts.append(f'<a href="{escape(_address(target, source, root))}">{inline(label, source, root)}</a>')
         end = match.end()

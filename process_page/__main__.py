@@ -22,6 +22,8 @@ def render(root: Path) -> str:
     """The finished page. The same documents always give the same text."""
     docs = load(root)
     data = link(docs, root)
+    for item, defect in zip(data["defects"], docs.defects, strict=True):
+        item["expected"], item["actual"] = (to_html(text, defect.file, root) for text in (defect.expected, defect.actual))
     data["plan"] = to_html(docs.plan, root / PLAN, root)
     if APPROACH not in docs.plan:
         raise DocumentError(f"{Path(PLAN).name} has no Test Approach section")
