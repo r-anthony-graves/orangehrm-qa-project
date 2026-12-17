@@ -2,32 +2,44 @@
 
 Reference for the ways to invoke the suite. Always run from the repository root (where `pytest.ini` lives).
 
+**The suite is designed for a local OrangeHRM.** Most tests create, change or delete data, so they're skipped anywhere else. The target comes from `BASE_URL` in a `.env` file in the repository root. Without that file, the tests use the public demo and most are skipped. See [Set up OrangeHRM locally](local-setup.md).
+
 ## Basic
 
 ```powershell
-python -m pytest                # full suite, chromium, ~3-4 min
+python -m pytest                # every test the target allows, chromium
 python -m pytest -v              # verbose, one line per test
 python -m pytest -v -s           # verbose + show print/log output live
 ```
 
 ## Run against the public demo
 
-This is the default, so it needs no configuration. The tests sign in to `https://opensource-demo.orangehrmlive.com` with the demo's published account (`Admin` / `admin123`):
+This is a quick look, not the full suite. It's what runs when there is no `.env` file. The tests sign in to `https://opensource-demo.orangehrmlive.com` with the demo's published account (`Admin` / `admin123`):
 
 ```powershell
 python -m pytest -n 3
 ```
 
-Expect **47 passed, 52 skipped and 1 xfailed** in Chromium. That was the result on December 16, 2026, in 72 seconds.
+Expect **47 passed, 436 skipped and 1 xfailed** in Chromium. That was the result on December 16, 2026, in just under three minutes.
 
-- The **52 skipped** tests create data or need prepared accounts, so they never run against the shared demo.
+- The **436 skipped** results are from tests that create data or need prepared accounts. They never run against the shared demo.
 - The **1 xfailed** test is a known OrangeHRM defect, [BUG-ORANGEHRM-001](../bug-reports/BUG-ORANGEHRM-001-nonexistent-employee-returns-422-instead-of-404.md).
 
 Anyone can change the demo's data and settings, so a failure there isn't always a product defect. See [how to read the results](../knowledge-base/reading-results.md).
 
+Postman cloud also uses the demo, through a separate read-only collection. See [Demo smoke, for Postman cloud](postman-collections.md#demo-smoke-for-postman-cloud).
+
 ## Run against a local OrangeHRM
 
-This runs every test, including the 52 skipped above. Follow [Set up OrangeHRM locally](local-setup.md) once, then use the same command. Expect **98 passed and 2 xfailed** in Chromium.
+This is the setup the suite is designed for, and it runs every test. Follow [Set up OrangeHRM locally](local-setup.md) once, start OrangeHRM, then run:
+
+```powershell
+python -m pytest -n 4 --dist loadgroup
+```
+
+Expect **479 passed and 5 xfailed** in Chromium. If OrangeHRM isn't running, the tests fail instead of being skipped.
+
+If the output stops for several minutes near the end, a browser driver may have crashed. This happened once on December 16, 2026, with 5 of 484 results left. Stop the run with Ctrl+C and run the unfinished tests again.
 
 ## Run the full-site tests
 

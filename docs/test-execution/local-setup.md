@@ -2,7 +2,7 @@
 
 This guide sets up a private copy of OrangeHRM on Windows, so you can run the whole test suite, including the tests that create and delete data.
 
-**You don't need this to try the project.** Without it, the tests run against the [public demo](run-options.md#run-against-the-public-demo). 48 of the 484 results come from tests that run there, and the other 52 are skipped.
+**The suite is designed for this setup.** Without it, the tests run against the [public demo](run-options.md#run-against-the-public-demo), where 436 of the 484 results are skipped. That's enough for a quick look, but not for a full run.
 
 ## What you'll have
 
@@ -165,10 +165,10 @@ See [local test data](../database/seed-data.md) for what it creates. The script 
 ## 8. Run the tests
 
 ```powershell
-python -m pytest -n 3
+python -m pytest -n 4 --dist loadgroup
 ```
 
-Expect **98 passed and 2 xfailed** in Chromium. The two expected failures are [known OrangeHRM defects](../knowledge-base/case-studies.md). Tests that change data clean up after themselves.
+Expect **479 passed and 5 xfailed** in Chromium. The five expected failures are [known OrangeHRM defects](../knowledge-base/case-studies.md). Tests that change data clean up after themselves.
 
 The `baseurl:` line at the top of the output still shows the public demo, because it's read from `pytest.ini`. The tests use `BASE_URL` from `.env`.
 

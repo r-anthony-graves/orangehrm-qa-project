@@ -4,6 +4,8 @@ Automated browser and API tests for [OrangeHRM](https://www.orangehrm.com/), an 
 
 **Tools:** Python, pytest, Playwright, Postman, Jira/Xray import files
 
+> **Designed for a local setup.** The tests are meant to run against your own copy of OrangeHRM, because most of them create, change and delete data. Without one, they run against OrangeHRM's public demo, where 436 of the 484 results are skipped. [Set up OrangeHRM locally](docs/test-execution/local-setup.md) to run everything.
+
 ## Results
 
 161 tests produce 484 results, because some run once for each of several inputs. Last full run: December 16, 2026, in Chromium against a local OrangeHRM 5.9.1.
@@ -37,15 +39,19 @@ Each expected failure is a test for one of the defects below. If a defect is fix
 
 ## Try it
 
-This runs the tests that are safe on OrangeHRM's public demo. It needs Python 3.10 or newer.
+For the full suite, [set up OrangeHRM locally](docs/test-execution/local-setup.md) first.
+
+For a quick look without that setup, run the few tests that are safe on OrangeHRM's public demo. You need Git and Python 3.10 or newer.
 
 ```powershell
+git clone https://github.com/r-anthony-graves/orangehrm-qa-project.git
+cd orangehrm-qa-project
 python -m pip install -r requirements.txt
 python -m playwright install
 python -m pytest -n 3
 ```
 
-Tests that change data are skipped there, which is most of the suite. To run everything, [set up OrangeHRM locally](docs/test-execution/local-setup.md).
+Expect about 47 passed, 436 skipped and 1 expected failure. The skipped tests aren't broken: they change data or need prepared accounts, so they only run locally.
 
 ## Limits
 
@@ -66,7 +72,7 @@ orangehrm-pycharm-qa-project/
 ├── tests/                      # Pytest test files
 │   ├── api/                    # API tests (no browser): auth, contract, validation, CRUD, roles
 │   └── site/                   # Full-site browser tests for every module (local OrangeHRM only)
-├── postman/                    # Postman API suite, user-story and API reference collections, specs, local environment
+├── postman/                    # Postman collections (local suites, plus a read-only demo smoke for Postman cloud), specs, environments
 ├── utils/                      # Screenshot/helper functions
 ├── artifacts/                  # Automation outputs
 │   ├── screenshots/

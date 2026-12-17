@@ -1,8 +1,9 @@
 # Postman Collections
 
-Three Postman collections, each one JSON file (Collection v2.1) under `postman/collections/`. Import them into Postman;
+Four Postman collections, each one JSON file (Collection v2.1) under `postman/collections/`. Import them into Postman;
 Local View does not open them in place.
 
+* `OrangeHRM - Demo Smoke`: a short read-only run against the public demo, for Postman cloud ([details](#demo-smoke-for-postman-cloud)).
 * `OrangeHRM - API Suite`: a short ordered run, from sign-in to teardown (next section).
 * `OrangeHRM - User Stories`: scenario tests, one folder per user story.
 * `OrangeHRM Open Source - REST API v2 docs`: the REST API v2 reference, 490 requests, one per operation in
@@ -11,8 +12,13 @@ Local View does not open them in place.
 
 Exhaustive role coverage lives in the pytest suite (`tests/api/`, see [run-options.md](run-options.md)).
 
-> **Local stack only.** All three collections contain `POST`, `PUT` and `DELETE` requests. Do not run them
-> against the public demo or any instance whose data you need.
+| Target | Collections |
+|--------|-------------|
+| Local OrangeHRM, which the test suite is designed for | API Suite, User Stories, REST API v2 docs |
+| Public demo, including Postman cloud | Demo Smoke only |
+
+> **Local stack only, except Demo Smoke.** The other three collections contain `POST`, `PUT` and `DELETE` requests.
+> Do not run them against the public demo or any instance whose data you need.
 
 ## API suite
 
@@ -55,6 +61,45 @@ Earlier the same day, the suite ran in the Postman app against OrangeHRM 5.9.1 w
 the other 97 checks passed and those two failed, so the two were removed. In a small stand-in runner, a wrong password
 made the suite fail, and pointed at the public demo it sent no requests. **Not verified:** Newman, and the shortened suite
 in the Postman app.
+
+## Demo smoke, for Postman cloud
+
+`postman/collections/OrangeHRM - Demo Smoke.postman_collection.json` has 19 requests in 5 folders. Postman's cloud can't
+reach an OrangeHRM on your own computer, so cloud runs and monitors use the public demo.
+
+| Folder | What it checks |
+|--------|----------------|
+| 01 Access and Sign-in | Anonymous calls are refused, Admin can sign in |
+| 02 Main Lists | Six lists from five modules load |
+| 03 Response Structure | Envelope, paging limit, expected fields, no password in user records |
+| 04 Input Validation | Bad parameters and unknown routes are rejected |
+| 05 Sign Out | Signing out closes the session |
+
+**It only reads.** The one `POST` is the sign-in form. A collection script refuses any other host and any other request
+that isn't a `GET`.
+
+**To run it in Postman cloud**
+
+1. In Postman, **Import** the collection file and `postman/environments/OrangeHRM Demo.postman_environment.json`.
+2. Run the whole collection with the `OrangeHRM Demo` environment to check the import.
+3. Create a monitor or scheduled run for the collection, using the same environment.
+
+The environment file holds the demo's published login (`Admin` / `admin123`). Never put a local or private password in it.
+
+To run it from a terminal:
+
+```powershell
+postman collection run "postman/collections/OrangeHRM - Demo Smoke.postman_collection.json" `
+  -e "postman/environments/OrangeHRM Demo.postman_environment.json" --no-report-events
+```
+
+**When it fails,** check the demo first. Anyone can change its data, settings or Admin password, and it can be slow or
+offline. If sign-in fails, the run stops there. Responses can include names that other visitors typed in, so check a run's
+results before sharing them.
+
+**Verified 2026-12-16** against the public demo with Postman CLI 1.102.0: 19 requests, 42 checks, 0 failed. It sent no
+requests when pointed at `localhost`, blocked a test `DELETE`, and stopped at sign-in with a wrong password.
+**Not verified:** the Postman app, a monitor or a scheduled cloud run.
 
 ## User story collection
 
