@@ -39,7 +39,40 @@ python -m pytest -n 4 --dist loadgroup
 
 Expect **479 passed and 5 xfailed** in Chromium. If OrangeHRM isn't running, the tests fail instead of being skipped.
 
-If the output stops for several minutes near the end, a browser driver may have crashed. This happened once on December 16, 2026, with 5 of 484 results left. Stop the run with Ctrl+C and run the unfinished tests again.
+To run a smaller part, [run by role](#run-by-role).
+
+**If the browser driver dies:** Playwright controls the browsers through a separate driver process, which sometimes stops in the middle of a run. The cause isn't known. Playwright 1.60.0 then waits forever, so `utils/playwright_guard.py` starts a new driver and the test is retried. You'll see `the Playwright driver process died` in the output. It isn't an OrangeHRM defect.
+
+**If a test is retried:** some tests count employees, so they can fail when another test adds one at the same moment. They pass on the retry.
+
+## Run by role
+
+Every test belongs to one group, named after the role whose work it checks. Run one group at a time to keep runs short:
+
+```powershell
+python -m pytest -m employee -n 4 --dist loadgroup
+```
+
+| Group | What it covers | Results | Time |
+|---|---|---:|---:|
+| `signed_out` | Sign-in, refused access and public pages | 18 | 8 s |
+| `specialist` | Project admin, hiring manager, interviewer and reviewer (API only) | 22 | 6 s |
+| `supervisor` | Approvals, reviews and what a supervisor can see | 15 | 44 s |
+| `employee` | What an employee does, and what they must not reach | 31 | 44 s |
+| `admin_lists` | Simple admin lists: add, edit, delete, validate | 114 | 2 min 10 s |
+| `admin_screens` | Every screen opens for the administrator | 124 | 1 min 27 s |
+| `admin_tasks` | Everything else the administrator does | 160 | 3 min 17 s |
+
+Times are from December 16, 2026, on a local OrangeHRM with four workers. The five expected failures are all in `admin_tasks`.
+
+- The groups don't overlap. Together they are the full suite.
+- About 80% of the results belong to the administrator, so that role has three groups. `-m admin` runs all three.
+- Combine groups with `or`: `-m "employee or supervisor"`.
+- A test that signs in as several people belongs to the role it's mainly about. For example, a leave approval is in `supervisor`.
+
+**In PyCharm,** choose a configuration from the run menu: `0 All tests`, or `1 Signed out` to `7 Admin tasks`. They're stored in `.run/`.
+
+**When you add a test** that signs in as someone other than the administrator, give it a role marker such as `@pytest.mark.employee`. Without one, pytest stops and names the test. Other tests are grouped automatically by `tests/conftest.py`.
 
 ## Run the full-site tests
 
@@ -72,6 +105,8 @@ Defined in `pytest.ini`:
 | `e2e` | end-to-end flows that exercise functionality, not just navigation |
 | `evidence` | requirement-driven screenshot capture for the QA portfolio |
 | `api` | API-level tests in `tests/api/` (no browser; applied automatically) |
+| `site` | full-site tests in `tests/site/` (local OrangeHRM only; applied automatically) |
+| role groups | one per test, see [Run by role](#run-by-role) |
 
 ```powershell
 python -m pytest -m smoke
@@ -86,14 +121,13 @@ API tests have three tiers, so the same command is safe against any target: read
 ## Parallel execution
 
 ```powershell
-python -m pytest -n 3            # fixed worker count (recommended)
-python -m pytest -n auto         # one worker per CPU core (pytest-xdist)
+python -m pytest -n 4 --dist loadgroup   # local OrangeHRM
+python -m pytest -n 3                    # public demo
 ```
 
-Prefer a fixed, small worker count (`-n 3` is what CI uses) over `-n auto`. The
-suite runs against the live public OrangeHRM demo, not a local server — `-n auto`
-on a many-core machine launches that many concurrent browsers against the shared
-demo site and reliably causes `Page.goto` timeouts. A fixed small number gets most
+Use `-n 4 --dist loadgroup` on a local OrangeHRM, and `-n 3` on the public demo. Avoid
+`-n auto`: on a many-core machine it launches that many browsers at once, which
+reliably causes `Page.goto` timeouts on the shared demo site. A fixed small number gets most
 of the speedup without overloading it.
 
 ## Browser

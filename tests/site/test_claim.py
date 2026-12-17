@@ -51,6 +51,7 @@ def _my_claim(page: Page, event: str):
 
 
 @pytest.mark.parametrize("decision, status", [("Approve", "Approved"), ("Reject", "Rejected")])
+@pytest.mark.supervisor
 def test_supervisor_decides_on_a_claim(hire, sign_in, claim_types, decision, status):
     boss = hire(login=True)
     employee = hire(login=True, supervisor=boss)
@@ -69,6 +70,7 @@ def test_supervisor_decides_on_a_claim(hire, sign_in, claim_types, decision, sta
     expect(_my_claim(own, claim_types[0])).to_contain_text(status)
 
 
+@pytest.mark.employee
 def test_employee_can_cancel_a_claim(hire, sign_in, claim_types):
     page = sign_in(hire(login=True))
     claim = _create_claim(page, claim_types[0])
@@ -77,6 +79,7 @@ def test_employee_can_cancel_a_claim(hire, sign_in, claim_types):
     expect(_my_claim(page, claim_types[0])).to_contain_text("Cancelled")
 
 
+@pytest.mark.employee
 def test_expense_can_be_edited_and_deleted(hire, sign_in, claim_types):
     page = sign_in(hire(login=True))
     claim = _create_claim(page, claim_types[0])
@@ -119,6 +122,7 @@ def test_claim_required_fields(logged_in_page, path, labels):
         expect(form.field_error(label)).to_have_text("Required")
 
 
+@pytest.mark.employee
 def test_expense_amount_must_be_a_number(hire, sign_in, claim_types):
     page = sign_in(hire(login=True))
     claim = _create_claim(page, claim_types[0])

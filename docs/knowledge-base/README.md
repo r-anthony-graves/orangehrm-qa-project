@@ -28,7 +28,7 @@ New to test reports? Start with [how to read the results](reading-results.md).
 
 The suite is designed for a local OrangeHRM, because most tests change data.
 
-- **Against your own copy (recommended):** [set up OrangeHRM locally](../test-execution/local-setup.md) to run every test.
+- **Against your own copy (recommended):** [set up OrangeHRM locally](../test-execution/local-setup.md) to run every test, or [one role at a time](../test-execution/run-options.md#run-by-role).
 - **Against the public demo (quick look):** install the project and run `python -m pytest -n 3`. 436 of the 484 results are skipped there. See [run options](../test-execution/run-options.md#run-against-the-public-demo).
 
 ## Best places to start

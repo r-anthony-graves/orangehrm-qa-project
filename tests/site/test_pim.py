@@ -37,6 +37,7 @@ def test_add_employee_through_the_form(logged_in_page, api_admin, undo, unique_s
     assert [e["lastName"] for e in _find(api_admin, first)] == ["Tester"]
 
 
+@pytest.mark.admin_tasks
 def test_add_employee_with_login_details(logged_in_page, api_admin, undo, sign_in, unique_suffix):
     first, password = f"Login{unique_suffix}", f"Temp-{unique_suffix}-Pw1!"
     undo.append(lambda: _delete_found(api_admin, first))
@@ -123,6 +124,7 @@ def test_several_employees_can_be_deleted_at_once(logged_in_page, api_admin, hir
     assert _find(api_admin, unique_suffix) == []
 
 
+@pytest.mark.employee
 def test_employee_changes_their_password(sign_in, hire, page, unique_suffix):
     person, new = hire(login=True), f"Changed-{unique_suffix}-Pw2!"
     own = sign_in(person)
@@ -140,6 +142,7 @@ def test_employee_changes_their_password(sign_in, hire, page, unique_suffix):
     page.wait_for_url("**/dashboard/index")
 
 
+@pytest.mark.employee
 def test_change_password_needs_the_current_one(sign_in, hire, unique_suffix):
     person, new = hire(login=True), f"Changed-{unique_suffix}-Pw2!"
     form = BasePage(sign_in(person)).go("pim/updatePassword")

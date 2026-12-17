@@ -11,6 +11,7 @@ from pages.login_page import LoginPage
 pytestmark = [pytest.mark.e2e, pytest.mark.regression]
 
 
+@pytest.mark.employee
 def test_back_button_after_logout_shows_no_data(hire, sign_in):
     """TS-LOGOUT-004: going back after signing out must not show the previous page's data."""
     person = hire(login=True)
@@ -86,6 +87,7 @@ def test_about_shows_the_version(logged_in_page):
     expect(logged_in_page.get_by_role("dialog").get_by_text("OrangeHRM OS 5.9.1")).to_be_visible()
 
 
+@pytest.mark.employee
 def test_employee_sees_only_their_own_menus(hire, sign_in):
     page = sign_in(hire(login=True))
     menu = page.locator(".oxd-main-menu-item")
@@ -98,6 +100,7 @@ def test_employee_sees_only_their_own_menus(hire, sign_in):
     "admin/viewSystemUsers", "pim/viewEmployeeList", "recruitment/viewCandidates", "leave/assignLeave",
     "maintenance/purgeEmployee", "performance/searchPerformanceReview", "time/viewProjects", "claim/viewEvents",
 ])
+@pytest.mark.employee
 def test_employee_cannot_open_admin_screens(hire, sign_in, path):
     """Typing the address directly must be refused, not only hidden from the menu."""
     page = sign_in(hire(login=True))

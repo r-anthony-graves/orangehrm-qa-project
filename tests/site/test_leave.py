@@ -45,6 +45,7 @@ def _my_leave(page: Page, comment: str):
     return leave.request_row(comment)
 
 
+@pytest.mark.supervisor
 def test_supervisor_rejects_a_leave_request(hire, sign_in, entitle, unique_suffix):
     boss = hire(login=True)
     employee = hire(login=True, supervisor=boss)
@@ -61,6 +62,7 @@ def test_supervisor_rejects_a_leave_request(hire, sign_in, entitle, unique_suffi
     expect(_my_leave(own.page, unique_suffix)).to_contain_text("Rejected")
 
 
+@pytest.mark.employee
 def test_employee_cancels_their_own_request(hire, sign_in, entitle, unique_suffix):
     employee = hire(login=True)
     entitle(employee)
@@ -71,6 +73,7 @@ def test_employee_cancels_their_own_request(hire, sign_in, entitle, unique_suffi
     expect(_my_leave(own.page, unique_suffix)).to_contain_text("Cancelled")
 
 
+@pytest.mark.employee
 def test_overlapping_leave_is_refused(hire, sign_in, entitle, unique_suffix):
     employee = hire(login=True)
     entitle(employee)
@@ -84,6 +87,7 @@ def test_overlapping_leave_is_refused(hire, sign_in, entitle, unique_suffix):
     expect(own.page.get_by_text("Overlapping Leave Request(s) Found")).to_be_visible()
 
 
+@pytest.mark.employee
 def test_apply_leave_required_fields(hire, sign_in, entitle):
     """TS-LEAVE-005 and TS-LEAVE-006: leave type and both dates must be given."""
     employee = hire(login=True)
@@ -94,6 +98,7 @@ def test_apply_leave_required_fields(hire, sign_in, entitle):
         expect(form.field_error(label)).to_have_text("Required")
 
 
+@pytest.mark.employee
 def test_apply_leave_rejects_dates_in_the_wrong_order(hire, sign_in, entitle):
     employee = hire(login=True)
     entitle(employee)
@@ -103,12 +108,14 @@ def test_apply_leave_rejects_dates_in_the_wrong_order(hire, sign_in, entitle):
     expect(form.field_error("To Date")).to_have_text("To date should be after from date")
 
 
+@pytest.mark.employee
 def test_employee_without_entitlement_cannot_apply(hire, sign_in):
     page = sign_in(hire(login=True))
     BasePage(page).go("leave/applyLeave")
     expect(page.get_by_text("No Leave Types with Leave Balance")).to_be_visible()
 
 
+@pytest.mark.admin_tasks
 def test_admin_assigns_leave(logged_in_page, hire, sign_in, entitle, unique_suffix):
     employee = hire(login=True)
     entitle(employee)
@@ -151,6 +158,7 @@ def test_entitlement_required_fields(logged_in_page):
         expect(form.field_error(label)).to_have_text("Required")
 
 
+@pytest.mark.admin_tasks
 def test_leave_reports_show_the_entitlement(logged_in_page, hire, sign_in, entitle):
     employee = hire(login=True)
     entitle(employee, 5)

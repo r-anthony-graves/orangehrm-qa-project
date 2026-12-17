@@ -76,6 +76,7 @@ def _open_submitted(page: Page, employee: Person) -> BasePage:
 
 
 @pytest.mark.parametrize("decision, status", [("Approve", "Approved"), ("Reject", "Rejected")])
+@pytest.mark.supervisor
 def test_supervisor_decides_on_a_timesheet(hire, worker, sign_in, activity, decision, status):
     boss = hire(login=True)
     employee = worker(supervisor=boss)
@@ -89,6 +90,7 @@ def test_supervisor_decides_on_a_timesheet(hire, worker, sign_in, activity, deci
     expect(own.get_by_text(f"Status: {status}")).to_be_visible()
 
 
+@pytest.mark.employee
 def test_timesheet_rejects_impossible_hours(hire, sign_in, activity):
     page = sign_in(hire(login=True))
     sheet = BasePage(page).go("time/viewMyTimesheet")
@@ -127,6 +129,7 @@ def test_project_required_fields(logged_in_page):
         expect(form.field_error(label)).to_have_text("Required")
 
 
+@pytest.mark.admin_tasks
 def test_time_reports_include_logged_hours(worker, sign_in, activity, logged_in_page):
     """The employee and project reports both count the hours on the timesheet."""
     project, task = activity
@@ -151,6 +154,7 @@ def _punch_in(page: Page, note: str) -> None:
     form.verify_toast("Successfully Saved")
 
 
+@pytest.mark.employee
 def test_punch_in_and_out_is_recorded(hire, sign_in, unique_suffix):
     page = sign_in(hire(login=True))
     _punch_in(page, f"in {unique_suffix}")
@@ -163,6 +167,7 @@ def test_punch_in_and_out_is_recorded(hire, sign_in, unique_suffix):
     expect(records.rows(f"in {unique_suffix}")).to_contain_text(f"out {unique_suffix}")
 
 
+@pytest.mark.supervisor
 def test_supervisor_sees_and_admin_deletes_an_attendance_record(hire, sign_in, logged_in_page, unique_suffix):
     boss = hire(login=True)
     employee = hire(login=True, supervisor=boss)
@@ -179,6 +184,7 @@ def test_supervisor_sees_and_admin_deletes_an_attendance_record(hire, sign_in, l
             expect(records.rows(f"in {unique_suffix}")).to_have_count(0)
 
 
+@pytest.mark.admin_tasks
 def test_attendance_summary_report(hire, sign_in, logged_in_page, unique_suffix):
     employee = hire(login=True)
     _punch_in(sign_in(employee), f"in {unique_suffix}")
@@ -205,6 +211,7 @@ def test_attendance_settings_are_saved(logged_in_page):
             form.save()
 
 
+@pytest.mark.employee
 def test_future_attendance_date_shows_no_records(hire, sign_in):
     page = sign_in(hire(login=True))
     records = BasePage(page).go("attendance/viewMyAttendanceRecord")
@@ -213,6 +220,7 @@ def test_future_attendance_date_shows_no_records(hire, sign_in):
     records.verify_no_records()
 
 
+@pytest.mark.admin_tasks
 def test_admin_corrects_an_attendance_record(hire, sign_in, logged_in_page, unique_suffix):
     employee = hire(login=True)
     _punch_in(sign_in(employee), f"in {unique_suffix}")
