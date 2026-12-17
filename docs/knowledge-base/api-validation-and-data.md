@@ -42,8 +42,8 @@ Source: [`test_api_validation.py`](../../tests/api/test_api_validation.py), [`te
 
 `test_invalid_employee_body_is_rejected_and_creates_nothing` · runs 5 times · TC-API-011 · REQ-11.3
 
-- **Checks:** creating an employee with missing names, or with names of 31 characters, returns 422 and names the invalid fields. The number of employees doesn't change.
-- **Why it matters:** an API can report an error and still save a partial record. Counting before and after rules that out.
+- **Checks:** creating an employee with missing names, or with names of 31 characters, returns 422 and names the invalid fields. Afterwards, no employee has the name that was sent, or a blank name.
+- **Why it matters:** an API can report an error and still save a partial record. Looking for the employee afterwards rules that out, even while other tests add people.
 - **Pass means:** every bad request was refused, explained and left no data behind.
 - **Fail means:** bad data was accepted, the wrong field was named, or a record was created anyway.
 - **Limits:** names one character over the limit are refused, but it doesn't check that 30 characters are accepted.

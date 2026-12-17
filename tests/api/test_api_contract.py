@@ -39,30 +39,48 @@ def test_employee_records_expose_the_documented_fields(api_admin):
         assert isinstance(employee["empNumber"], int)
 
 
+def _while_total_is_steady(api, read):
+    """Return the employee total and ``read()``, taken while nobody added or removed an employee.
+
+    Other tests, or other visitors to the public demo, change the total at any time. That isn't a defect, so the
+    reads are repeated until the total is the same before and after them.
+    """
+    def total() -> int:
+        return get_json(api, "pim/employees", limit=1)["meta"]["total"]
+
+    for _ in range(10):
+        before = total()
+        result = read()
+        if total() == before:
+            return before, result
+    pytest.fail("the number of employees changed during all 10 attempts")
+
+
 def test_pagination_pages_do_not_overlap_and_total_is_stable(api_admin):
     """TC-API-006: limit/offset return disjoint pages, and `total` does not change between pages."""
-    first = get_json(api_admin, "pim/employees", limit=2, offset=0)
-    if first["meta"]["total"] < 3:
+    total, (first, second) = _while_total_is_steady(api_admin, lambda: [
+        get_json(api_admin, "pim/employees", limit=2, offset=offset) for offset in (0, 2)])
+    if total < 3:
         pytest.skip("need at least 3 employees to compare two pages")
-    second = get_json(api_admin, "pim/employees", limit=2, offset=2)
 
     assert len(first["data"]) == 2
     assert 1 <= len(second["data"]) <= 2
     assert {e["empNumber"] for e in first["data"]}.isdisjoint({e["empNumber"] for e in second["data"]})
-    assert first["meta"]["total"] == second["meta"]["total"]
+    assert first["meta"]["total"] == second["meta"]["total"] == total
 
 
 def test_employee_count_matches_list_total(api_admin):
     """TC-API-007: /count and the list's meta.total agree (two code paths, one source of truth)."""
-    total = get_json(api_admin, "pim/employees", limit=1)["meta"]["total"]
-    count = get_json(api_admin, "pim/employees/count")["data"]["count"]
+    total, count = _while_total_is_steady(
+        api_admin, lambda: get_json(api_admin, "pim/employees/count")["data"]["count"])
 
     assert count == total
 
 
 def test_name_filter_returns_only_matching_employees(api_admin):
     """TC-API-008: `nameOrId` narrows the list, still includes the target, and excludes non-matches."""
-    target = get_json(api_admin, "pim/employees", limit=1)["data"][0]
+    # The oldest record on the page: the newest may belong to another test that is about to delete it.
+    target = min(get_json(api_admin, "pim/employees", limit=50)["data"], key=lambda e: e["empNumber"])
     term = target["lastName"]
 
     results = get_json(api_admin, "pim/employees", nameOrId=term, limit=50)["data"]

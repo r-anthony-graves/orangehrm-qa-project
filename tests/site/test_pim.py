@@ -23,6 +23,12 @@ def _delete_found(api, text: str) -> None:
         remove(api, "pim/employees", *numbers)
 
 
+def _use_own_id(form: BasePage, employee_id: str) -> None:
+    """Replace the suggested id. Two forms open at once are offered the same one, and the second save is refused."""
+    expect(form.field("Employee Id").locator("input")).not_to_have_value("")  # OrangeHRM did suggest one
+    form.fill_text("Employee Id", employee_id)
+
+
 def test_add_employee_through_the_form(logged_in_page, api_admin, undo, unique_suffix):
     """TC-PIM-003: the saved employee opens on their profile and is in the employee list."""
     first = f"Added{unique_suffix}"
@@ -30,6 +36,7 @@ def test_add_employee_through_the_form(logged_in_page, api_admin, undo, unique_s
     form = BasePage(logged_in_page).go("pim/addEmployee")
     logged_in_page.get_by_placeholder("First Name").fill(first)
     logged_in_page.get_by_placeholder("Last Name").fill("Tester")
+    _use_own_id(form, unique_suffix)
     form.save()
 
     logged_in_page.wait_for_url("**/pim/viewPersonalDetails/empNumber/*")
@@ -44,6 +51,7 @@ def test_add_employee_with_login_details(logged_in_page, api_admin, undo, sign_i
     form = BasePage(logged_in_page).go("pim/addEmployee")
     logged_in_page.get_by_placeholder("First Name").fill(first)
     logged_in_page.get_by_placeholder("Last Name").fill("Tester")
+    _use_own_id(form, unique_suffix)
     logged_in_page.locator(".oxd-switch-input").click()
     form.fill_text("Username", f"login.{unique_suffix}")
     form.fill_text("Password", password)

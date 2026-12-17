@@ -34,7 +34,7 @@ Source: [`test_pim.py`](../../tests/site/test_pim.py), [`test_employee_profile.p
 - **Why it matters:** it's the first step for every new hire.
 - **Pass means:** the employee was really stored.
 - **Fail means:** new employees can't be added through the browser.
-- **Limits:** It covers TC-PIM-003.
+- **Limits:** It covers TC-PIM-003. It checks that OrangeHRM suggests an employee ID, then uses its own, because two forms open at once are offered the same ID and the second save is refused.
 - **Latest result:** passed locally in Chromium (December 16, 2026).
 
 ### An employee can be added together with a login

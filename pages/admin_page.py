@@ -7,10 +7,12 @@ class AdminPage(BasePage):
     """Page object for Admin > User Management > Users (system users)."""
 
     LIST_URL = "/web/index.php/admin/viewSystemUsers"
+    LIST_API = "admin/users"
     ADD_URL = "/web/index.php/admin/saveSystemUser"
 
     def open_users(self):
-        self.page.goto(self.LIST_URL, wait_until="domcontentloaded")
+        with self.list_loads(self.LIST_API):
+            self.page.goto(self.LIST_URL, wait_until="domcontentloaded")
         self.verify_heading("User Management")
         expect(self.page.get_by_role("button", name="Search")).to_be_visible()
 
