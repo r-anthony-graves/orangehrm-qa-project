@@ -4,6 +4,8 @@ Reference for the ways to invoke the suite. Always run from the repository root 
 
 **The suite is designed for a local OrangeHRM.** Most tests create, change or delete data, so they're skipped anywhere else. The target comes from `BASE_URL` in a `.env` file in the repository root. Without that file, the tests use the public demo and most are skipped. See [Set up OrangeHRM locally](local-setup.md).
 
+To choose tests by their plain-English names and watch them run in a browser, use the [test runner page](test-runner.md).
+
 ## Basic
 
 ```powershell

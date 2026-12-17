@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OrangeHRM test runner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Layout: role filter on the left, tests grouped by area, run bar fixed to the bottom edge. */
+:root{
+  --ground:#f3f5f7; --panel:#ffffff; --ink:#1c2733; --muted:#596777; --line:#d8dfe6;
+  --accent:#c2480a; --accent-ink:#ffffff; --accent-soft:#fdeadf;
+  --good:#1b7444; --good-soft:#e0f2e7; --bad:#b3261e; --bad-soft:#fce5e3; --known:#7a3f9d; --known-soft:#f1e6f7; --busy:#1f5fa8; --busy-soft:#e1ecf9;
+  --display:"Trebuchet MS","Segoe UI",sans-serif; --body:"Segoe UI",system-ui,sans-serif; --mono:Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#12181f; --panel:#1a222b; --ink:#e6ecf2; --muted:#9dacba; --line:#2e3944;
+  --accent:#ff9254; --accent-ink:#26100a; --accent-soft:#3a251a;
+  --good:#74d09b; --good-soft:#1a3627; --bad:#ff9d94; --bad-soft:#472220; --known:#d0a1ec; --known-soft:#34233f; --busy:#8dbdf5; --busy-soft:#1c3049; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --ground:#12181f; --panel:#1a222b; --ink:#e6ecf2; --muted:#9dacba; --line:#2e3944;
+  --accent:#ff9254; --accent-ink:#26100a; --accent-soft:#3a251a;
+  --good:#74d09b; --good-soft:#1a3627; --bad:#ff9d94; --bad-soft:#472220; --known:#d0a1ec; --known-soft:#34233f; --busy:#8dbdf5; --busy-soft:#1c3049; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--ground);color:var(--ink);font:16px/1.5 var(--body);display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+.num{font-variant-numeric:tabular-nums}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:16px 24px;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between}
+h1{font-size:24px}
+header p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.tally{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:4px;padding:2px 9px;font-size:14px;font-weight:700;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.good{color:var(--good);background:var(--good-soft)} .known{color:var(--known);background:var(--known-soft)} .known i{border-radius:1px;transform:rotate(45deg)}
+.bad{color:var(--bad);background:var(--bad-soft)} .bad i{border-radius:0}
+.busy{color:var(--busy);background:var(--busy-soft)} .wait{color:var(--muted);background:var(--ground)}
+.shell{flex:1;min-height:0;display:grid;grid-template-columns:264px minmax(0,1fr)}
+nav{border-right:1px solid var(--line);padding:20px 12px;overflow:auto}
+nav h2{font-size:15px;padding:0 12px 8px}
+.roles{display:flex;flex-direction:column;gap:2px}
+.role{display:flex;justify-content:space-between;gap:12px;text-align:left;border:0;background:none;border-radius:6px;padding:8px 12px}
+.role:hover{background:var(--panel)}
+.role span:last-child{color:var(--muted)}
+.role[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.role[aria-pressed="true"] span:last-child{color:inherit}
+main{overflow:auto;padding:20px 24px 32px;min-width:0}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.tools input,.tools select{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:42px}
+.tools input{flex:1 1 240px;min-width:0}
+.area{margin-bottom:28px}
+.area-head{display:flex;gap:12px;align-items:center;padding:0 0 8px 13px}
+.area-head h2{font-size:18px;flex:1;min-width:0}
+.area-head span{color:var(--muted);font-size:14px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);flex:none;margin:0}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.test+.test{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:12px;align-items:center;padding:0 14px 0 12px}
+.open{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;border:0;background:none;text-align:left;padding:11px 0;min-width:0}
+.open:hover b{text-decoration:underline;text-underline-offset:3px}
+.open b{font-weight:400;font-size:17px}
+.open small{color:var(--muted);font-size:14px}
+.end{display:flex;gap:12px;align-items:center}
+.time{color:var(--muted);font-size:14px;min-width:58px;text-align:right}
+.detail{padding:2px 16px 18px 42px;display:grid;gap:12px;max-width:820px}
+.detail p{margin:0;max-width:65ch}
+.detail strong{display:block;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:4px 0 0;padding:0}
+.chips li{border:1px solid var(--line);border-radius:4px;padding:1px 8px;font-size:14px}
+.note{border-left:4px solid var(--line);padding-left:12px;overflow-wrap:anywhere;white-space:pre-wrap} .note.k{border-color:var(--known)} .note.b{border-color:var(--bad)}
+.chips .bad,.chips .known,.chips .busy{border-color:currentColor}
+.alert{background:var(--bad-soft);color:var(--bad);border-radius:8px;padding:12px 16px;margin:0 0 16px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto}
+a{color:var(--accent)}
+code{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+.none{background:var(--panel);border:1px dashed var(--line);border-radius:8px;padding:28px;color:var(--muted)}
+footer{background:var(--panel);border-top:1px solid var(--line);padding:12px 24px 14px;position:relative}
+.bar{position:absolute;left:0;right:0;top:-1px;height:4px;background:var(--line);visibility:hidden}
+.bar div{height:100%;width:0;background:var(--accent)}
+.running .bar,.finished .bar{visibility:visible}
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.run{background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;font-weight:700;padding:10px 20px;min-height:44px}
+.plain{background:none;border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-height:44px}
+.run:disabled,.plain:disabled{opacity:.5;cursor:default}
+.plain:hover{border-color:var(--muted)}
+#status{flex:1 1 260px;min-width:0}
+#status small{display:block;color:var(--muted);font-size:14px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:10px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;overflow-wrap:normal;background:var(--ground);border-radius:6px;padding:9px 12px}
+[hidden]{display:none!important}
+@media (max-width:800px){
+  html,body{height:auto} body{min-height:100%}
+  header{padding:14px 16px}
+  .shell{display:block} main{padding:16px;overflow:visible}
+  nav{border-right:0;border-bottom:1px solid var(--line);padding:12px 16px} nav h2{padding:0 0 6px}
+  .roles{flex-direction:row;overflow-x:auto;padding:4px 4px 8px} .role{white-space:nowrap;flex:none;border:1px solid var(--line)}
+  .time{display:none} .detail{padding-left:16px}
+  footer{position:sticky;bottom:0;padding:12px 16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>OrangeHRM test runner</h1><p id="target"></p></div>
+  <div class="tally" id="tally"></div>
+</header>
+<div class="shell">
+  <nav aria-label="Filter by role"><h2>Who the test is about</h2><div class="roles" id="roles"></div></nav>
+  <main id="main">
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search tests, such as timesheet or password" aria-label="Search tests">
+      <select id="show" aria-label="Show"><option value="all">All results</option><option value="failed">Failed only</option><option value="known">Known defects only</option><option value="api">API tests only</option><option value="ui">Browser tests only</option></select>
+    </div>
+    <div class="alert" id="alert" role="alert" hidden></div>
+    <div id="tests"></div>
+  </main>
+</div>
+<footer id="foot">
+  <div class="bar"><div id="fill"></div></div>
+  <div class="controls">
+    <button class="run" id="run" type="button"></button>
+    <button class="plain" id="force" type="button" hidden>End now</button>
+    <button class="plain" id="clear" type="button">Clear selection</button>
+    <div id="status" role="status"></div>
+  </div>
+  <div class="cmd"><code id="cmd" tabindex="0" aria-label="pytest command"></code><button class="plain" id="copy" type="button">Copy command</button></div>
+</footer>
+<script id="data" type="application/json">__DATA__</script>
+<script nonce="__NONCE__">
+const $=id=>document.getElementById(id), D=JSON.parse($('data').textContent), T=D.tests;
+const ROLES=[['all','All tests'],['signed_out','Signed out'],['employee','Employee'],['supervisor','Supervisor'],['specialist','Specialist roles'],['admin_tasks','Admin: daily tasks'],['admin_lists','Admin: shared lists'],['admin_screens','Admin: every screen']];
+for(const t of T)for(const v of t.variations)if(!ROLES.some(r=>r[0]===v.role))ROLES.push([v.role,v.role.replace(/_/g,' ')]);
+const LOOK={busy:['busy','Running'],wait:['wait','Waiting'],failed:['bad','Failed'],known:['known','Known defect'],skipped:['wait','Skipped'],none:['wait','Not run'],passed:['good','Passed']};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const secs=s=>s>=59.5?`${Math.floor(Math.round(s)/60)} min ${Math.round(s)%60} s`:s<1?'under 1 s':`${Math.round(s)} s`;
+const st={role:'all',q:'',show:'all',picked:new Set(),open:new Set()};
+const R={...D.last}, began=new Set(), retries={};  // latest results; what this run has started; retries in this run
+let run={id:0,status:'idle',planned:[],message:''}, plan=new Set(), next=0, lost=false, problem='', sending=false;
+
+const active=()=>run.status==='running'||run.status==='stopping';
+const varsOf=t=>st.role==='all'?t.variations:t.variations.filter(v=>v.role===st.role);
+const stateOf=id=>R[id]?R[id].s:active()&&plan.has(id)?(began.has(id)?'busy':run.status==='stopping'?'none':'wait'):'none';
+function statusOf(t){const all=varsOf(t).map(v=>stateOf(v.id));
+  if(all.includes('busy')||all.includes('wait')&&all.some(s=>s!=='wait'&&s!=='none'))return all.includes('failed')?'failed':'busy';
+  return ['failed','wait','known','none','skipped'].find(s=>all.includes(s))||'passed'}
+const total=t=>varsOf(t).reduce((a,v)=>a+(R[v.id]?R[v.id].t:0),0);
+function shown(){const q=st.q.trim().toLowerCase();
+  return T.filter(t=>{const v=varsOf(t); return v.length
+    &&(st.show==='all'||st.show==='api'&&t.api||st.show==='ui'&&!t.api||v.some(x=>stateOf(x.id)===st.show))
+    &&(!q||[t.name,t.area,t.checks,t.id,...v.map(x=>x.label)].join(' ').toLowerCase().includes(q))})}
+const chosen=list=>{const p=list.filter(t=>st.picked.has(t.id));return p.length?p:list};
+function pill(t){const [c,w]=LOOK[statusOf(t)], n=varsOf(t).reduce((a,v)=>a+(retries[v.id]||0),0);
+  return `<span class="pill ${c}"><i></i>${w}${n?`, ${n===1?'1 retry':n+' retries'}`:''}</span>`}
+function detail(t){const v=varsOf(t), notes=v.filter(x=>R[x.id]&&R[x.id].m&&R[x.id].s!=='passed');
+  const why=[...new Map(notes.map(x=>[R[x.id].s==='failed'?x.id:R[x.id].m,x])).values()].slice(0,5);
+  const head={failed:'Why it failed',known:'OrangeHRM defect this test found',skipped:'Why it was skipped'};
+  return `<div class="detail">${why.map(x=>`<p class="note ${R[x.id].s==='failed'?'b':R[x.id].s==='known'?'k':''}"><strong>${head[R[x.id].s]}${x.label&&R[x.id].s==='failed'?': '+esc(x.label):''}</strong>${esc(R[x.id].m)}</p>`).join('')}
+    ${t.checks?`<p><strong>What it checks</strong>${esc(t.checks)}</p>`:''}${t.why?`<p><strong>Why it matters</strong>${esc(t.why)}</p>`:''}
+    ${v.length>1?`<div><strong>Runs ${v.length} times, once for each</strong><ul class="chips">${v.map(x=>{const s=stateOf(x.id);return `<li class="${['failed','known','busy'].includes(s)?LOOK[s][0]:''}">${esc(x.label)}${['passed','none','wait'].includes(s)?'':': '+LOOK[s][1].toLowerCase()}</li>`}).join('')}</ul></div>`:''}
+    <p><strong>In the code</strong><code>${esc(t.file)}::${esc(t.id)}</code></p></div>`}
+function draw(){
+  const list=shown(), areas=[...new Set(list.map(t=>t.area))].sort(), focus=document.activeElement&&document.activeElement.id;
+  $('roles').innerHTML=ROLES.map(([k,n])=>`<button class="role" type="button" id="role-${k}" data-role="${k}" aria-pressed="${st.role===k}"><span>${esc(n)}</span><span class="num">${T.filter(t=>k==='all'||t.variations.some(v=>v.role===k)).length}</span></button>`).join('');
+  $('tests').innerHTML=areas.map((a,i)=>{const g=list.filter(t=>t.area===a);
+    return `<section class="area"><div class="area-head"><input type="checkbox" id="area-${i}" data-area="${esc(a)}" aria-label="Select all in ${esc(a)}" ${g.every(t=>st.picked.has(t.id))?'checked':''}><h2>${esc(a)}</h2><span>${plural(g.length,'test')}</span></div><div class="list">`+
+    g.map(t=>{const o=st.open.has(t.id), n=varsOf(t).length;
+      return `<div class="test"><div class="row"><input type="checkbox" id="pick-${t.id}" data-pick="${t.id}" aria-label="Select ${esc(t.name)}" ${st.picked.has(t.id)?'checked':''}>
+      <button class="open" type="button" id="open-${t.id}" data-open="${t.id}" aria-expanded="${o}"><b>${esc(t.name)}</b>${n>1?`<small>${n} variations</small>`:''}</button>
+      <div class="end"><span class="time num" id="time-${t.id}"></span><span id="pill-${t.id}"></span></div></div><div id="detail-${t.id}">${o?detail(t):''}</div></div>`}).join('')+'</div></section>'}).join('')
+    ||'<div class="none">No tests match. Clear the search, or choose "All tests" and "All results".</div>';
+  list.forEach(refresh); foot(); if(focus&&$(focus))$(focus).focus({preventScroll:true});
+}
+function refresh(t){const p=$('pill-'+t.id); if(!p)return; const h=pill(t); if(p.innerHTML!==h)p.innerHTML=h;
+  $('time-'+t.id).textContent=varsOf(t).some(v=>R[v.id])?secs(total(t)):'';
+  if(st.open.has(t.id)){const d=detail(t), e=$('detail-'+t.id); if(e.dataset.h!==d){e.dataset.h=d;e.innerHTML=d}}}
+function command(list,c){
+  if(!c.length)return '';
+  const inRole=T.filter(t=>varsOf(t).length);
+  return 'python -m pytest '+(c.length===inRole.length?'':c.map(t=>t.file+'::'+t.id).join(' ')+' ')+(st.role==='all'?'':`-m ${st.role} `)+`-n ${D.workers} --dist loadgroup`;
+}
+function counts(ids){const c={passed:0,known:0,failed:0,skipped:0,none:0}; for(const id of ids)c[R[id]?R[id].s:'none']++; return c}
+function foot(){
+  const list=shown(), c=chosen(list), n=c.length, picked=list.some(t=>st.picked.has(t.id)), on=active(), all=T.flatMap(t=>t.variations.map(v=>v.id));
+  const x=counts(all), chip=(k,w,cls)=>`<span class="pill ${cls} num"><i></i>${x[k]} ${w}</span>`;
+  $('tally').innerHTML=chip('passed','passed','good')+chip('known',x.known===1?'known defect':'known defects','known')+chip('failed','failed',x.failed?'bad':'wait')+(x.skipped?chip('skipped','skipped','wait'):'')+(x.none?chip('none','not run','wait'):'');
+  $('run').textContent=on?(run.status==='stopping'?'Stopping':'Stop'):picked?`Run ${plural(n,'selected test')}`:`Run ${n===T.length?'all ':''}${plural(n,'test')}`;
+  $('run').disabled=lost||sending||run.status==='stopping'||!on&&!n; $('clear').hidden=!picked||on; $('force').hidden=run.status!=='stopping'; $('force').disabled=lost;
+  const cmd=command(list,c)||'No tests to run'; if($('cmd').textContent!==cmd)$('cmd').textContent=cmd; $('copy').disabled=!n;
+  const planned=[...plan], done=planned.filter(id=>R[id]).length, y=counts(planned), bar=on||run.id&&run.status!=='idle';
+  $('foot').className=bar?(on?'running':'finished'):''; $('fill').style.width=planned.length?100*done/planned.length+'%':'0';
+  const parts=[`${y.passed} passed`,y.known&&plural(y.known,'known defect'),y.skipped&&`${y.skipped} skipped`,`${y.failed} failed`,!on&&y.none&&`${y.none} not run`].filter(Boolean).join(', ');
+  const ids=c.flatMap(t=>varsOf(t).map(v=>v.id)), known=ids.every(id=>R[id]), guess=Math.max(1,ids.reduce((a,id)=>a+(R[id]?R[id].t:0),0)/D.workers);
+  let main,small='';
+  if(lost){main="Can't reach the test runner";small='Start it again with "python -m runner". This page will reconnect if it uses the same address.'}
+  else if(run.status==='stopping'){main=`Stopping: ${parts}`;small='Waiting for the running tests to finish and remove their data. End now skips that and can leave data behind.'}
+  else if(on){main=`${done} of ${plural(planned.length,'result')}`;small=parts}
+  else if(run.id&&!picked){main=({finished:'Finished',stopped:'Stopped',broken:'Ended early'}[run.status]||'Ready')+': '+parts;small=`<a href="/report" target="_blank" rel="noopener">Open the full report</a> for logs and screenshots of the latest complete run`}
+  else{main=plural(ids.length,'result')+(known&&n?`, about ${secs(guess)} with ${D.workers} at once`:'');small=D.local?'These tests add and delete data in your local OrangeHRM.':'This is the public demo, so tests that change data are skipped.'}
+  const h=esc(main)+`<small>${small}</small>`; if($('status').dataset.h!==h){$('status').dataset.h=h;$('status').innerHTML=h}
+  const a=problem||(run.status==='broken'?run.message:''); $('alert').hidden=!a; if($('alert').textContent!==a)$('alert').textContent=a;
+}
+async function poll(){
+  try{
+    const r=await fetch(`/api/state?run=${run.id}&after=${next}`,{signal:AbortSignal.timeout(8000)}); if(!r.ok)throw new Error(r.status);
+    const s=await r.json(), fresh=s.run.id!==run.id, changed=fresh||s.run.status!==run.status, touched=new Set();
+    if(fresh){plan=new Set(s.run.planned);began.clear();for(const k in retries)delete retries[k];for(const id of plan)delete R[id]}
+    for(const e of s.events){touched.add(e.id);
+      if(e.e==='start')began.add(e.id); else if(e.e==='retry')retries[e.id]=(retries[e.id]||0)+1; else R[e.id]=e}
+    run=s.run; next=s.next; const was=lost; lost=false;
+    if(changed||was||touched.size&&!['all','api','ui'].includes(st.show))draw();
+    else if(touched.size){T.filter(t=>t.variations.some(v=>touched.has(v.id))).forEach(refresh);foot()}
+  }catch(e){if(!lost){lost=true;foot()}}
+  clearTimeout(poll.t); poll.t=setTimeout(poll,active()?500:2500);
+}
+async function send(path,body){
+  sending=true;problem='';foot();
+  try{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Runner-Token':D.token},body:JSON.stringify(body)});
+    if(!r.ok)problem=(await r.json()).error}
+  catch(e){problem="The test runner didn't answer. Check that it's still running."}
+  sending=false; foot(); if(problem)$('main').scrollTop=0; await poll();
+}
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-role]'), o=e.target.closest('[data-open]');
+  if(r){st.role=r.dataset.role;draw();$('main').scrollTop=0}
+  if(o){const id=o.dataset.open;st.open.has(id)?st.open.delete(id):st.open.add(id);draw()}
+});
+document.addEventListener('change',e=>{const d=e.target.dataset; if(!d.pick&&!d.area)return;
+  const ids=d.pick?[d.pick]:shown().filter(t=>t.area===d.area).map(t=>t.id);
+  ids.forEach(id=>e.target.checked?st.picked.add(id):st.picked.delete(id)); draw()});
+$('search').addEventListener('input',e=>{st.q=e.target.value;draw()});
+$('show').addEventListener('change',e=>{st.show=e.target.value;draw()});
+$('run').addEventListener('click',()=>active()?send('/api/stop',{}):send('/api/run',{tests:chosen(shown()).map(t=>t.id),role:st.role}));
+$('force').addEventListener('click',()=>send('/api/stop',{force:true}));
+$('clear').addEventListener('click',()=>{st.picked.clear();draw()});
+$('copy').addEventListener('click',async()=>{let ok=true;try{await navigator.clipboard.writeText($('cmd').textContent)}catch{ok=false}
+  $('copy').textContent=ok?'Copied':'Select and copy it';setTimeout(()=>$('copy').textContent='Copy command',1800)});
+$('target').textContent=`${D.local?'Local OrangeHRM':'Public OrangeHRM'} at ${D.target}, Chromium, ${D.workers} at once`;
+draw(); poll();
+</script>
+</body>
+</html>
