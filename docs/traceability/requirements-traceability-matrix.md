@@ -115,7 +115,7 @@ Run on 2026-12-16, on Windows 11:
 | API (Epic 11) | 21 passed, 47 skipped, 1 expected failure | 67 passed, 2 expected failures |
 | Full-site browser tests, Chromium | Not run there (they change data) | 398 passed, 3 expected failures |
 
-- **Skipped on the demo:** tests that create data or need seeded accounts run only locally. In the browser these are TC-ADMIN-006, TC-LEAVE-004/005, TC-MYINFO-003/TC-UI-002, TC-PIM-007 and TC-REC-004.
+- **Skipped on the demo:** tests that create data or need seeded accounts run only locally. A test case can be proved by one of these tests even when a simpler check of the same screen runs on the demo. Each written test case says which target it runs against.
 - **Expected failures:** TC-API-024 (BUG-ORANGEHRM-002, local only), TC-API-025 (BUG-ORANGEHRM-001) and TC-SITE-019, 020 and 045 (BUG-ORANGEHRM-003 to 005) stay marked as strict `xfail` until the defects are fixed.
 - **Not verified:** three scenarios, listed below. The automated tests linked to them pass, but that doesn't prove these scenarios.
 

@@ -8,12 +8,12 @@ Source: [`test_requirement_screenshots.py`](../../tests/test_requirement_screens
 
 `test_navigation_menu_requirement_screenshot` · TC-DASH-002 · REQ-2.2
 
-- **Checks:** Admin, PIM, Leave, Time, Recruitment and My Info are all visible in the menu.
+- **Checks:** Admin, PIM, Leave, Time, Recruitment and My Info are all visible in the menu, and clicking each one opens its page.
 - **Why it matters:** a missing menu item cuts people off from part of the system.
-- **Pass means:** an administrator can see all six modules.
-- **Fail means:** a module is missing, renamed or turned off.
-- **Limits:** it checks that they're visible, not that each one opens.
-- **Latest result:** passed on the public demo and locally, in Chromium, Firefox and WebKit (December 16, 2026).
+- **Pass means:** an administrator can see and open all six modules.
+- **Fail means:** a module is missing, renamed or turned off, or its page didn't open.
+- **Limits:** it checks the heading of each page, not everything on it.
+- **Latest result:** passed on the public demo and locally, in Chromium, Firefox and WebKit (December 17, 2026).
 
 ### Employee screens
 
@@ -30,12 +30,12 @@ Source: [`test_requirement_screenshots.py`](../../tests/test_requirement_screens
 
 `test_admin_requirement_screenshots` · TC-ADMIN-002, TC-ADMIN-003, TC-ADMIN-005 · REQ-4.1, REQ-4.2, REQ-4.3
 
-- **Checks:** the user list has a **Search** button, **Add** opens the Add User form, and saving it empty shows "Required".
+- **Checks:** the user list has a **Search** button and columns for username, role, employee name and status, **Add** opens the Add User form, and saving it empty shows "Required".
 - **Why it matters:** an incomplete account could have no role or no owner.
 - **Pass means:** the screens open, and the empty form was stopped.
 - **Fail means:** a screen didn't open, or the empty form wasn't flagged.
 - **Limits:** one "Required" message is enough to pass, so it doesn't prove that every field is checked.
-- **Latest result:** passed on the public demo and locally, in Chromium, Firefox and WebKit (December 16, 2026).
+- **Latest result:** passed on the public demo and locally, in Chromium, Firefox and WebKit (December 17, 2026).
 
 ### Leave screens
 

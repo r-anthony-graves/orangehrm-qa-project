@@ -19,10 +19,12 @@ This document contains detailed QA test cases for the OrangeHRM QA portfolio pro
 | Preconditions | User is on OrangeHRM login page |
 | Test Data | Username: Admin, Password: admin123 |
 | Screenshot Required | Yes |
+| Runs against | Any |
+| Automated by | `tests/test_login.py::test_valid_login` |
 
 ### Test Steps
 
-1. Open the OrangeHRM demo site.
+1. Open OrangeHRM.
 2. Enter valid username `Admin`.
 3. Enter valid password `admin123`.
 4. Click the Login button.
@@ -34,11 +36,11 @@ The system logs in successfully and displays the Dashboard page.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 
@@ -53,10 +55,12 @@ _Not Run_
 | Preconditions | User is on OrangeHRM login page |
 | Test Data | Username: wronguser, Password: wrongpassword |
 | Screenshot Required | Yes |
+| Runs against | Any |
+| Automated by | `tests/test_login.py::test_invalid_login` |
 
 ### Test Steps
 
-1. Open the OrangeHRM demo site.
+1. Open OrangeHRM.
 2. Enter invalid username.
 3. Enter invalid password.
 4. Click the Login button.
@@ -68,11 +72,11 @@ The system displays an invalid credentials message and keeps the user on the log
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 
@@ -87,10 +91,12 @@ _Not Run_
 | Preconditions | User is on OrangeHRM login page |
 | Test Data | Username: blank, Password: admin123 |
 | Screenshot Required | Yes |
+| Runs against | Local + seed |
+| Automated by | `tests/site/test_sign_in_and_dashboard.py::test_one_blank_sign_in_field` |
 
 ### Test Steps
 
-1. Open the OrangeHRM demo site.
+1. Open OrangeHRM.
 2. Leave the username field blank.
 3. Enter a password.
 4. Click the Login button.
@@ -101,11 +107,11 @@ The system displays a required field message for the username field and does not
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 
@@ -120,11 +126,12 @@ _Not Run_
 | Preconditions | User is on OrangeHRM login page |
 | Test Data | Username: Admin, Password: blank |
 | Screenshot Required | Yes |
-| Automated In | `tests/site/test_sign_in_and_dashboard.py::test_one_blank_sign_in_field` |
+| Runs against | Local + seed |
+| Automated by | `tests/site/test_sign_in_and_dashboard.py::test_one_blank_sign_in_field` |
 
 ### Test Steps
 
-1. Open the OrangeHRM demo site.
+1. Open OrangeHRM.
 2. Enter a valid username.
 3. Leave the password field blank.
 4. Click the Login button.
@@ -156,6 +163,8 @@ Pass (December 16, 2026)
 | Preconditions | User has valid credentials |
 | Test Data | Admin / admin123 |
 | Screenshot Required | Yes |
+| Runs against | Local + seed |
+| Automated by | `tests/test_dashboard.py::test_dashboard_loads_after_login`, `tests/site/test_sign_in_and_dashboard.py::test_dashboard_widgets_are_shown`, `tests/test_requirement_screenshots.py::test_navigation_menu_requirement_screenshot` |
 
 ### Test Steps
 
@@ -171,11 +180,11 @@ Dashboard page loads successfully with visible dashboard content and navigation 
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 
@@ -190,6 +199,8 @@ _Not Run_
 | Preconditions | User is logged in |
 | Test Data | Admin / admin123 |
 | Screenshot Required | Yes |
+| Runs against | Any |
+| Automated by | `tests/test_requirement_screenshots.py::test_navigation_menu_requirement_screenshot` |
 
 ### Test Steps
 
@@ -205,11 +216,11 @@ Each selected module page loads correctly and does not display a blank or broken
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 
@@ -226,6 +237,8 @@ _Not Run_
 | Preconditions | User is logged in |
 | Test Data | Admin / admin123 |
 | Screenshot Required | Yes |
+| Runs against | Any |
+| Automated by | `tests/test_navigation.py::test_pim_navigation` |
 
 ### Test Steps
 
@@ -239,11 +252,11 @@ The PIM module opens successfully and PIM-related page content is visible.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 
@@ -258,12 +271,14 @@ _Not Run_
 | Preconditions | User is logged in and on PIM module |
 | Test Data | None |
 | Screenshot Required | Yes |
+| Runs against | Local + seed |
+| Automated by | `tests/site/test_pim.py::test_add_employee_through_the_form` |
 
 ### Test Steps
 
 1. Log in using valid credentials.
 2. Open the PIM module.
-3. Click Add Employee.
+3. Open the Add Employee page.
 4. Observe the Add Employee form.
 
 ### Expected Result
@@ -272,11 +287,11 @@ The Add Employee page opens and displays employee name fields and Save button.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 
@@ -291,7 +306,8 @@ _Not Run_
 | Preconditions | User is logged in and Add Employee page is open |
 | Test Data | First Name: QA, Last Name: Tester |
 | Screenshot Required | Yes |
-| Automated In | `tests/site/test_pim.py::test_add_employee_through_the_form` |
+| Runs against | Local + seed |
+| Automated by | `tests/site/test_pim.py::test_add_employee_through_the_form` |
 
 ### Test Steps
 
@@ -326,6 +342,8 @@ Pass (December 16, 2026)
 | Preconditions | User is logged in and Add Employee page is open |
 | Test Data | First Name: blank, Last Name: blank |
 | Screenshot Required | Yes |
+| Runs against | Local + seed |
+| Automated by | `tests/site/test_pim.py::test_add_employee_required_names` |
 
 ### Test Steps
 
@@ -340,11 +358,11 @@ The system displays validation messages and does not save the employee record.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 
@@ -359,6 +377,8 @@ _Not Run_
 | Preconditions | User is logged in and PIM module is open |
 | Test Data | Existing employee name or employee ID |
 | Screenshot Required | Yes |
+| Runs against | Local + seed |
+| Automated by | `tests/site/test_pim.py::test_employee_search_returns_only_matches`, `tests/site/test_pim.py::test_employee_search_with_no_match` |
 
 ### Test Steps
 
@@ -374,11 +394,44 @@ Matching employee records are displayed. If no match exists, a clear no-records 
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
+
+---
+
+## TC-PIM-006: Open an Employee's Profile
+
+| Field | Details |
+|---|---|
+| Requirement ID | REQ-3.4 |
+| Scenario ID | TS-PIM-009 |
+| Priority | Medium |
+| Test Type | Functional |
+| Preconditions | User is logged in as Admin; an employee exists |
+| Test Data | A temporary employee |
+| Screenshot Required | Yes |
+| Runs against | Local |
+| Automated by | `tests/test_personal_details.py::test_pim_edit_employee_saves_changes` |
+
+### Test Steps
+
+1. Open the employee's profile.
+2. Wait for the Personal Details form to load.
+
+### Expected Result
+
+The profile opens with the employee's details ready to edit.
+
+### Actual Result
+
+As expected.
+
+### Status
+
+Pass (December 16, 2026)
 
 ---
 
@@ -395,6 +448,8 @@ _Not Run_
 | Preconditions | User is logged in as Admin |
 | Test Data | Admin / admin123 |
 | Screenshot Required | Yes |
+| Runs against | Any |
+| Automated by | `tests/test_navigation.py::test_admin_navigation` |
 
 ### Test Steps
 
@@ -408,11 +463,11 @@ The Admin module opens and displays system user management content.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 
@@ -427,6 +482,8 @@ _Not Run_
 | Preconditions | User is logged in as Admin and Admin module is open |
 | Test Data | None |
 | Screenshot Required | Yes |
+| Runs against | Any |
+| Automated by | `tests/test_requirement_screenshots.py::test_admin_requirement_screenshots` |
 
 ### Test Steps
 
@@ -440,11 +497,11 @@ The system users list or search results area displays correctly.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 
@@ -459,6 +516,8 @@ _Not Run_
 | Preconditions | User is logged in as Admin and Add User page is open |
 | Test Data | Blank required fields |
 | Screenshot Required | Yes |
+| Runs against | Local + seed |
+| Automated by | `tests/test_requirement_screenshots.py::test_admin_requirement_screenshots`, `tests/site/test_admin_settings.py::test_settings_required_fields` |
 
 ### Test Steps
 
@@ -474,11 +533,11 @@ Required field messages appear and the incomplete user record is not saved.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 
@@ -493,7 +552,8 @@ _Not Run_
 | Preconditions | User is logged in as Admin |
 | Test Data | Existing username; a username that does not exist |
 | Screenshot Required | Yes |
-| Automated | `tests/test_admin_users.py::test_search_system_users_by_username`, `::test_search_with_no_match_shows_no_records` |
+| Runs against | Any |
+| Automated by | `tests/test_admin_users.py::test_search_system_users_by_username`, `tests/test_admin_users.py::test_search_with_no_match_shows_no_records` |
 
 ### Test Steps
 
@@ -507,11 +567,45 @@ The matching user is listed; an unknown username shows No Records Found.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
+Pass (December 16, 2026)
+
+---
+
+## TC-ADMIN-005: Open the Add User Page
+
+| Field | Details |
+|---|---|
+| Requirement ID | REQ-4.2 |
+| Scenario ID | TS-ADMIN-004 |
+| Priority | High |
+| Test Type | Functional |
+| Preconditions | User is logged in as Admin |
+| Test Data | None |
+| Screenshot Required | Yes |
+| Runs against | Any |
+| Automated by | `tests/test_requirement_screenshots.py::test_admin_requirement_screenshots` |
+
+### Test Steps
+
+1. Open the Admin module.
+2. Click Add.
+3. Observe the page heading.
+
+### Expected Result
+
+The Add User page opens.
+
+### Actual Result
+
+As expected.
+
+### Status
+
+Pass (December 16, 2026)
 
 ---
 
@@ -526,7 +620,8 @@ _Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 | Preconditions | User is logged in as Admin; local instance only |
 | Test Data | Role ESS, existing employee, Enabled, new username and valid password |
 | Screenshot Required | Yes |
-| Automated | `tests/test_admin_users.py::test_create_system_user_then_find_it` (local only; deletes the user afterwards) |
+| Runs against | Local |
+| Automated by | `tests/test_admin_users.py::test_create_system_user_then_find_it` |
 
 ### Test Steps
 
@@ -541,11 +636,11 @@ The user is saved and appears in the list.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
+Pass (December 16, 2026)
 
 ---
 
@@ -560,7 +655,8 @@ _Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 | Preconditions | User is logged in as Admin and Add User page is open |
 | Test Data | Password and Confirm Password that differ |
 | Screenshot Required | Yes |
-| Automated | `tests/test_admin_users.py::test_add_user_password_mismatch_is_rejected` |
+| Runs against | Any |
+| Automated by | `tests/test_admin_users.py::test_add_user_password_mismatch_is_rejected` |
 
 ### Test Steps
 
@@ -574,11 +670,11 @@ Passwords do not match is shown and the user is not created.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
+Pass (December 16, 2026)
 
 ---
 
@@ -593,7 +689,8 @@ _Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 | Preconditions | User is logged in as Admin |
 | Test Data | Candidate name that matches nobody |
 | Screenshot Required | Yes |
-| Automated | `tests/test_recruitment.py::test_candidate_search_with_no_match_then_reset` |
+| Runs against | Any |
+| Automated by | `tests/test_recruitment.py::test_candidate_search_with_no_match_then_reset` |
 
 ### Test Steps
 
@@ -607,11 +704,11 @@ No Records Found is shown; Reset clears the filter.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
+Pass (December 16, 2026)
 
 ---
 
@@ -626,7 +723,8 @@ _Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 | Preconditions | User is logged in as Admin; local instance only |
 | Test Data | First name, unique last name, valid email |
 | Screenshot Required | Yes |
-| Automated | `tests/test_recruitment.py::test_add_candidate_saves_the_record` (local only; deletes the candidate) |
+| Runs against | Local |
+| Automated by | `tests/test_recruitment.py::test_add_candidate_saves_the_record` |
 
 ### Test Steps
 
@@ -641,11 +739,11 @@ A success message appears and the candidate is listed.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
+Pass (December 16, 2026)
 
 ---
 
@@ -660,7 +758,8 @@ _Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 | Preconditions | User is logged in as Admin |
 | Test Data | not-a-date |
 | Screenshot Required | Yes |
-| Automated | `tests/test_recruitment.py::test_invalid_filter_date_is_rejected` |
+| Runs against | Any |
+| Automated by | `tests/test_recruitment.py::test_invalid_filter_date_is_rejected` |
 
 ### Test Steps
 
@@ -673,11 +772,11 @@ A valid-date (yyyy-mm-dd) error is shown.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
+Pass (December 16, 2026)
 
 ---
 
@@ -692,7 +791,8 @@ _Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 | Preconditions | User is logged in as Admin |
 | Test Data | not-an-email |
 | Screenshot Required | Yes |
-| Automated | `tests/test_recruitment.py::test_add_candidate_invalid_email_is_rejected` |
+| Runs against | Any |
+| Automated by | `tests/test_recruitment.py::test_add_candidate_invalid_email_is_rejected` |
 
 ### Test Steps
 
@@ -706,11 +806,11 @@ The expected-format error is shown and nothing is saved.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
+Pass (December 16, 2026)
 
 ---
 
@@ -725,7 +825,8 @@ _Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 | Preconditions | User is logged in as Admin |
 | Test Data | Partly filled Add Candidate form |
 | Screenshot Required | Yes |
-| Automated | `tests/test_recruitment.py::test_cancel_add_candidate_returns_to_list_without_saving` |
+| Runs against | Any |
+| Automated by | `tests/test_recruitment.py::test_cancel_add_candidate_returns_to_list_without_saving` |
 
 ### Test Steps
 
@@ -739,11 +840,11 @@ The candidate list opens and nothing is saved.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
+Pass (December 16, 2026)
 
 ---
 
@@ -758,7 +859,8 @@ _Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 | Preconditions | User is logged in as Admin; local instance only |
 | Test Data | A new middle name (original restored afterwards) |
 | Screenshot Required | Yes |
-| Automated | `tests/test_personal_details.py::test_my_info_update_persists_after_reload` |
+| Runs against | Local |
+| Automated by | `tests/test_personal_details.py::test_my_info_update_persists_after_reload` |
 
 ### Test Steps
 
@@ -772,11 +874,11 @@ A success message appears and the new value is still shown after reload. This al
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
+Pass (December 16, 2026)
 
 ---
 
@@ -791,7 +893,8 @@ _Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 | Preconditions | User is logged in as Admin; local instance only |
 | Test Data | Same as TC-MYINFO-003 |
 | Screenshot Required | Yes |
-| Automated | `tests/test_personal_details.py::test_my_info_update_persists_after_reload` |
+| Runs against | Local |
+| Automated by | `tests/test_personal_details.py::test_my_info_update_persists_after_reload` |
 
 ### Test Steps
 
@@ -804,11 +907,11 @@ The change is saved and confirmed.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
+Pass (December 16, 2026)
 
 ---
 
@@ -823,7 +926,8 @@ _Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 | Preconditions | User is logged in as Admin; local instance only |
 | Test Data | Throwaway employee created through the API |
 | Screenshot Required | Yes |
-| Automated | `tests/test_personal_details.py::test_pim_edit_employee_saves_changes` |
+| Runs against | Local |
+| Automated by | `tests/test_personal_details.py::test_pim_edit_employee_saves_changes` |
 
 ### Test Steps
 
@@ -837,11 +941,11 @@ A success message appears and the change persists.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Pass_ (2026-12-15, local OrangeHRM 5.9.1)
+Pass (December 16, 2026)
 
 ---
 
@@ -858,6 +962,8 @@ _Pass_ (2026-12-15, local OrangeHRM 5.9.1)
 | Preconditions | User is logged in |
 | Test Data | Admin / admin123 |
 | Screenshot Required | Yes |
+| Runs against | Local + seed |
+| Automated by | `tests/test_requirement_screenshots.py::test_leave_requirement_screenshots`, `tests/site/test_sign_in_and_dashboard.py::test_leave_options_are_shown` |
 
 ### Test Steps
 
@@ -871,11 +977,11 @@ The Leave module opens and displays leave-related page content.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 
@@ -890,6 +996,8 @@ _Not Run_
 | Preconditions | User is logged in and Apply Leave page is open |
 | Test Data | Missing leave type and/or date |
 | Screenshot Required | Yes |
+| Runs against | Local + seed |
+| Automated by | `tests/site/test_leave.py::test_apply_leave_required_fields` |
 
 ### Test Steps
 
@@ -905,11 +1013,45 @@ The system displays validation messages and does not submit an incomplete leave 
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
+
+---
+
+## TC-LEAVE-003: Open the Apply Leave Page
+
+| Field | Details |
+|---|---|
+| Requirement ID | REQ-5.2 |
+| Scenario ID | TS-LEAVE-003 |
+| Priority | Medium |
+| Test Type | Functional |
+| Preconditions | User is logged in |
+| Test Data | None |
+| Screenshot Required | Yes |
+| Runs against | Any |
+| Automated by | `tests/test_requirement_screenshots.py::test_leave_requirement_screenshots` |
+
+### Test Steps
+
+1. Open the Leave module.
+2. Open the Apply Leave page.
+3. Observe the page heading and the Leave Type field.
+
+### Expected Result
+
+The Apply Leave page opens and shows the Leave Type field.
+
+### Actual Result
+
+As expected.
+
+### Status
+
+Pass (December 16, 2026)
 
 ---
 
@@ -924,7 +1066,8 @@ _Not Run_
 | Preconditions | Local OrangeHRM with seed data; `seed.ess4` reports to `seed.supervisor` and has Annual Leave entitlement |
 | Test Data | Annual Leave, one free weekday at least three weeks ahead, unique comment |
 | Screenshot Required | Yes |
-| Automated In | `tests/test_leave_workflow.py` |
+| Runs against | Local + seed |
+| Automated by | `tests/test_leave_workflow.py::test_supervisor_approves_employee_leave_request` |
 
 ### Test Steps
 
@@ -940,11 +1083,11 @@ A success message is shown and the request is listed as Pending Approval.
 
 ### Actual Result
 
-Matched the expected result on the local seeded instance (2026-12-15).
+As expected.
 
 ### Status
 
-_Pass_
+Pass (December 16, 2026)
 
 ---
 
@@ -959,7 +1102,8 @@ _Pass_
 | Preconditions | Local OrangeHRM with seed data; `seed.ess4` reports to `seed.supervisor` and has Annual Leave entitlement; TC-LEAVE-004 has been completed |
 | Test Data | The pending request from TC-LEAVE-004 |
 | Screenshot Required | Yes |
-| Automated In | `tests/test_leave_workflow.py` |
+| Runs against | Local + seed |
+| Automated by | `tests/test_leave_workflow.py::test_supervisor_approves_employee_leave_request` |
 
 ### Test Steps
 
@@ -975,11 +1119,11 @@ The request leaves the supervisor's pending queue and the employee sees it as Sc
 
 ### Actual Result
 
-Matched the expected result on the local seeded instance (2026-12-15).
+As expected.
 
 ### Status
 
-_Pass_
+Pass (December 16, 2026)
 
 ---
 
@@ -996,6 +1140,8 @@ _Pass_
 | Preconditions | User is logged in |
 | Test Data | Admin / admin123 |
 | Screenshot Required | Yes |
+| Runs against | Any |
+| Automated by | `tests/test_requirement_screenshots.py::test_recruitment_requirement_screenshots` |
 
 ### Test Steps
 
@@ -1009,11 +1155,11 @@ The Recruitment module opens and displays candidate-related content.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 
@@ -1028,6 +1174,8 @@ _Not Run_
 | Preconditions | User is logged in and Recruitment module is open |
 | Test Data | None |
 | Screenshot Required | Yes |
+| Runs against | Local |
+| Automated by | `tests/test_recruitment.py::test_add_candidate_saves_the_record` |
 
 ### Test Steps
 
@@ -1041,11 +1189,11 @@ The Add Candidate page opens and required candidate fields are visible.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 
@@ -1062,6 +1210,8 @@ _Not Run_
 | Preconditions | User is logged in |
 | Test Data | Admin / admin123 |
 | Screenshot Required | Yes |
+| Runs against | Any |
+| Automated by | `tests/test_requirement_screenshots.py::test_my_info_requirement_screenshots` |
 
 ### Test Steps
 
@@ -1075,11 +1225,45 @@ The My Info module opens and displays personal information in a readable format.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
+
+---
+
+## TC-MYINFO-002: Edit Personal Information
+
+| Field | Details |
+|---|---|
+| Requirement ID | REQ-7.2 |
+| Scenario ID | TS-MYINFO-003 |
+| Priority | Medium |
+| Test Type | Functional |
+| Preconditions | User is logged in |
+| Test Data | A new middle name |
+| Screenshot Required | Yes |
+| Runs against | Local |
+| Automated by | `tests/test_personal_details.py::test_my_info_update_persists_after_reload` |
+
+### Test Steps
+
+1. Open My Info.
+2. Change the middle name.
+3. Click Save.
+
+### Expected Result
+
+The field can be edited, and a message confirms the change was saved.
+
+### Actual Result
+
+As expected.
+
+### Status
+
+Pass (December 16, 2026)
 
 ---
 
@@ -1096,6 +1280,8 @@ _Not Run_
 | Preconditions | User is on a form with required fields |
 | Test Data | Required fields left blank |
 | Screenshot Required | Yes |
+| Runs against | Local + seed |
+| Automated by | `tests/test_requirement_screenshots.py::test_validation_and_usability_requirement_screenshots`, `tests/site/test_admin_settings.py::test_settings_required_fields` |
 
 ### Test Steps
 
@@ -1110,11 +1296,45 @@ Validation messages appear near the related fields and the form is not saved.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
+
+---
+
+## TC-VAL-004: Password Rules Are Enforced
+
+| Field | Details |
+|---|---|
+| Requirement ID | REQ-8.2 |
+| Scenario ID | TS-VAL-005 |
+| Priority | Medium |
+| Test Type | Validation |
+| Preconditions | User is logged in as Admin |
+| Test Data | Two different passwords |
+| Screenshot Required | Yes |
+| Runs against | Any |
+| Automated by | `tests/test_requirement_screenshots.py::test_validation_and_usability_requirement_screenshots` |
+
+### Test Steps
+
+1. Open the Add User form.
+2. Enter a password, and a different one to confirm it.
+3. Click Save.
+
+### Expected Result
+
+The form says "Passwords do not match".
+
+### Actual Result
+
+As expected.
+
+### Status
+
+Pass (December 16, 2026)
 
 ---
 
@@ -1131,6 +1351,8 @@ _Not Run_
 | Preconditions | User is logged in |
 | Test Data | None |
 | Screenshot Required | Yes |
+| Runs against | Any |
+| Automated by | None |
 
 ### Test Steps
 
@@ -1144,11 +1366,45 @@ Pages display consistent navigation, readable text, and no broken layout.
 
 ### Actual Result
 
-_To be completed during execution._
+The screenshots were taken, but nobody has reviewed the layout yet.
 
 ### Status
 
-_Not Run_
+Not Verified (December 16, 2026)
+
+---
+
+## TC-UI-004: Reset Clears the Search
+
+| Field | Details |
+|---|---|
+| Requirement ID | REQ-9.2 |
+| Scenario ID | TS-UI-006 |
+| Priority | Medium |
+| Test Type | Functional |
+| Preconditions | User is logged in as Admin |
+| Test Data | A username that does not exist |
+| Screenshot Required | Yes |
+| Runs against | Any |
+| Automated by | `tests/test_admin_users.py::test_reset_clears_the_user_search` |
+
+### Test Steps
+
+1. Open Admin > Users.
+2. Search for a username that does not exist, so the list is empty.
+3. Click Reset.
+
+### Expected Result
+
+The Username field is empty and the full list is shown again.
+
+### Actual Result
+
+As expected.
+
+### Status
+
+Pass (December 16, 2026)
 
 ---
 
@@ -1165,6 +1421,8 @@ _Not Run_
 | Preconditions | User is logged in |
 | Test Data | Admin / admin123 |
 | Screenshot Required | Yes |
+| Runs against | Any |
+| Automated by | `tests/test_navigation.py::test_logout` |
 
 ### Test Steps
 
@@ -1179,11 +1437,11 @@ The system logs the user out and redirects to the login page.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 
@@ -1198,6 +1456,8 @@ _Not Run_
 | Preconditions | User has logged out |
 | Test Data | Protected dashboard URL |
 | Screenshot Required | Yes |
+| Runs against | Any |
+| Automated by | `tests/test_requirement_screenshots.py::test_logout_restricted_access_requirement_screenshot` |
 
 ### Test Steps
 
@@ -1213,11 +1473,11 @@ The system requires login again and does not expose protected user data.
 
 ### Actual Result
 
-_To be completed during execution._
+As expected.
 
 ### Status
 
-_Not Run_
+Pass (December 16, 2026)
 
 ---
 

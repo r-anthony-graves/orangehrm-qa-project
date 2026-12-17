@@ -17,6 +17,10 @@ def test_navigation_menu_requirement_screenshot(logged_in_page, mock_data):
 
     take_requirement_screenshot(logged_in_page, "REQ-2.2", "TC-DASH-002", "navigation_menu_access")
 
+    # A visible menu item could still lead nowhere, so open each one. My Info lands under PIM.
+    for module_name in mock_data["navigation_modules"]:
+        nav.open_module(module_name, "PIM" if module_name == "My Info" else None)
+
 
 @pytest.mark.evidence
 def test_pim_requirement_screenshots(logged_in_page):
@@ -53,6 +57,8 @@ def test_admin_requirement_screenshots(logged_in_page):
     nav.open_module("Admin")
 
     expect(page.get_by_role("button", name="Search")).to_be_visible()
+    for column in ("Username", "User Role", "Employee Name", "Status"):
+        expect(page.get_by_role("columnheader", name=column)).to_be_visible()
     take_requirement_screenshot(page, "REQ-4.1", "TC-ADMIN-002", "system_users_list")
 
     base.click_button("Add")
