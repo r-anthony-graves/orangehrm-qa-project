@@ -22,6 +22,8 @@ OrangeHRM is a good project for a QA portfolio because it includes realistic bus
 
 ## Requirement 1.1: Valid User Login
 
+**User story US-LOGIN-001:** As a registered user, I want to log in with a valid username and password so that I can reach my OrangeHRM dashboard.
+
 **Requirement:**
 The system shall allow a registered user to log in using a valid username and password.
 
@@ -37,6 +39,8 @@ The system shall allow a registered user to log in using a valid username and pa
 
 ## Requirement 1.2: Invalid Login Error
 
+**User story US-LOGIN-002:** As a system owner, I want incorrect credentials to be rejected with an error so that protected data is not exposed.
+
 **Requirement:**
 The system shall prevent login when the user enters an incorrect username or password.
 
@@ -51,6 +55,8 @@ The system shall prevent login when the user enters an incorrect username or pas
 
 ## Requirement 1.3: Required Login Fields
 
+**User story US-LOGIN-003:** As a user, I want to be told when the username or password is missing so that I can correct the form before signing in.
+
 **Requirement:**
 The system shall require both username and password fields before login.
 
@@ -63,6 +69,8 @@ The system shall require both username and password fields before login.
 ---
 
 ## Requirement 1.4: Password Recovery and Change
+
+**User story US-LOGIN-004:** As a user, I want to change my own password so that my account stays secure.
 
 **Requirement:**
 Users shall be able to change their own password and open the password reset page.
@@ -79,6 +87,8 @@ Users shall be able to change their own password and open the password reset pag
 
 ## Requirement 2.1: Dashboard Loads After Login
 
+**User story US-DASH-001:** As a logged-in user, I want to see the dashboard after signing in so that I know the login worked and can start work.
+
 **Requirement:**
 The system shall display the dashboard after a successful login.
 
@@ -93,6 +103,8 @@ The system shall display the dashboard after a successful login.
 
 ## Requirement 2.2: Navigation Menu Access
 
+**User story US-DASH-002:** As a logged-in user, I want to open my available modules from the side menu so that I can move around the application.
+
 **Requirement:**
 The system shall allow users to navigate to available OrangeHRM modules from the side menu.
 
@@ -106,6 +118,8 @@ The system shall allow users to navigate to available OrangeHRM modules from the
 ---
 
 ## Requirement 2.3: Shortcuts and Menu Search
+
+**User story US-DASH-003:** As a logged-in user, I want shortcuts to my common tasks so that I can reach them quickly.
 
 **Requirement:**
 The dashboard shortcuts, menu search and About window shall work as labelled.
@@ -122,6 +136,8 @@ The dashboard shortcuts, menu search and About window shall work as labelled.
 
 ## Requirement 3.1: Add New Employee
 
+**User story US-PIM-001:** As an HR administrator, I want to add a new employee so that their record exists from day one.
+
 **Requirement:**
 The system shall allow an authorized user to add a new employee in the PIM module.
 
@@ -137,6 +153,8 @@ The system shall allow an authorized user to add a new employee in the PIM modul
 
 ## Requirement 3.2: Required Employee Fields
 
+**User story US-PIM-003:** As an HR administrator, I want mandatory employee fields to be enforced so that incomplete records are not saved.
+
 **Requirement:**
 The system shall require mandatory fields when adding a new employee.
 
@@ -150,6 +168,8 @@ The system shall require mandatory fields when adding a new employee.
 ---
 
 ## Requirement 3.3: Search Employee
+
+**User story US-PIM-002:** As an HR administrator, I want to search employees by name or employee id so that I can find a record quickly.
 
 **Requirement:**
 The system shall allow an authorized user to search for an employee by name or employee ID.
@@ -165,6 +185,8 @@ The system shall allow an authorized user to search for an employee by name or e
 
 ## Requirement 3.4: Edit Employee Information
 
+**User story US-PIM-004:** As an HR administrator, I want to update an employee's information so that records stay accurate.
+
 **Requirement:**
 The system shall allow an authorized user to update employee information.
 
@@ -178,6 +200,8 @@ The system shall allow an authorized user to update employee information.
 ---
 
 ## Requirement 3.5: Employee Profile Records
+
+**User story US-PIM-005:** As an HR administrator, I want to maintain every part of an employee's profile so that the record is complete.
 
 **Requirement:**
 Authorized users shall be able to maintain every section of an employee's profile.
@@ -193,6 +217,8 @@ Authorized users shall be able to maintain every section of an employee's profil
 
 ## Requirement 3.6: Ending Employment and Deleting Employees
 
+**User story US-PIM-006:** As an HR administrator, I want to end or remove employee records so that the list shows who really works here.
+
 **Requirement:**
 Authorized users shall be able to terminate, reactivate and delete employees.
 
@@ -205,6 +231,8 @@ Authorized users shall be able to terminate, reactivate and delete employees.
 ---
 
 ## Requirement 3.7: Employee Reports
+
+**User story US-PIM-007:** As an HR administrator, I want to define my own employee reports so that I can answer questions without exporting everything.
 
 **Requirement:**
 Authorized users shall be able to define, run and delete employee reports.
@@ -220,6 +248,8 @@ Authorized users shall be able to define, run and delete employee reports.
 
 ## Requirement 4.1: View System Users
 
+**User story US-ADMIN-001:** As a system administrator, I want to view system user accounts so that I can manage who has access.
+
 **Requirement:**
 The system shall allow an authorized admin user to view system user accounts.
 
@@ -233,6 +263,8 @@ The system shall allow an authorized admin user to view system user accounts.
 ---
 
 ## Requirement 4.2: Add System User
+
+**User story US-ADMIN-002:** As a system administrator, I want to create a system user with a role and status so that a person can sign in with the right access.
 
 **Requirement:**
 The system shall allow an authorized admin user to create a new system user account.
@@ -249,6 +281,8 @@ The system shall allow an authorized admin user to create a new system user acco
 
 ## Requirement 4.3: Required Fields for New User
 
+**User story US-ADMIN-003:** As a system administrator, I want required user fields and matching passwords to be enforced so that broken accounts are not created.
+
 **Requirement:**
 The system shall validate required fields when creating a new user.
 
@@ -263,6 +297,8 @@ The system shall validate required fields when creating a new user.
 
 ## Requirement 4.4: Disable and Delete System Users
 
+**User story US-ADMIN-004:** As a system administrator, I want to disable or delete accounts so that people who leave lose access.
+
 **Requirement:**
 Admin users shall be able to withdraw a user's access.
 
@@ -274,6 +310,8 @@ Admin users shall be able to withdraw a user's access.
 ---
 
 ## Requirement 4.5: Shared Lists
+
+**User story US-ADMIN-005:** As a system administrator, I want to maintain the lists other screens choose from so that users pick from correct options.
 
 **Requirement:**
 Authorized users shall be able to maintain the lists used across OrangeHRM, such as job titles, leave types and locations.
@@ -287,6 +325,8 @@ Authorized users shall be able to maintain the lists used across OrangeHRM, such
 ---
 
 ## Requirement 4.6: Organization and System Settings
+
+**User story US-ADMIN-006:** As a system administrator, I want to configure OrangeHRM for my organization so that it matches how we work.
 
 **Requirement:**
 Admin users shall be able to maintain the organization's details and system settings.
@@ -303,6 +343,8 @@ Admin users shall be able to maintain the organization's details and system sett
 
 ## Requirement 5.1: View Leave Module
 
+**User story US-LEAVE-001:** As a user, I want to open the Leave module so that I can do my leave tasks.
+
 **Requirement:**
 The system shall allow users to access the Leave module.
 
@@ -315,6 +357,8 @@ The system shall allow users to access the Leave module.
 ---
 
 ## Requirement 5.2: Apply for Leave
+
+**User story US-LEAVE-002:** As an employee, I want to submit a leave request so that my time off can be approved.
 
 **Requirement:**
 The system shall allow an eligible user to submit a leave request.
@@ -331,6 +375,8 @@ The system shall allow an eligible user to submit a leave request.
 
 ## Requirement 5.3: Required Leave Fields
 
+**User story US-LEAVE-003:** As an employee, I want to be told which leave fields are missing so that I do not submit an incomplete request.
+
 **Requirement:**
 The system shall require mandatory fields before submitting a leave request.
 
@@ -344,6 +390,8 @@ The system shall require mandatory fields before submitting a leave request.
 ---
 
 ## Requirement 5.4: Approve Leave Request
+
+**User story US-LEAVE-004:** As a supervisor, I want to approve a direct report's leave request so that their time off is confirmed.
 
 **Requirement:**
 The system shall allow a supervisor to approve a leave request submitted by a direct report.
@@ -360,6 +408,8 @@ The system shall allow a supervisor to approve a leave request submitted by a di
 
 ## Requirement 5.5: Reject, Cancel and Assign Leave
 
+**User story US-LEAVE-005:** As a supervisor, I want to reject leave that can't be granted so that the employee knows where they stand.
+
 **Requirement:**
 Leave shall be rejected, cancelled or assigned by the people allowed to do so.
 
@@ -372,6 +422,8 @@ Leave shall be rejected, cancelled or assigned by the people allowed to do so.
 ---
 
 ## Requirement 5.6: Leave Entitlements, Reports and Settings
+
+**User story US-LEAVE-006:** As an HR administrator, I want to manage how much leave people have so that balances are right.
 
 **Requirement:**
 Authorized users shall be able to manage entitlements and see leave balances.
@@ -388,6 +440,8 @@ Authorized users shall be able to manage entitlements and see leave balances.
 
 ## Requirement 6.1: View Recruitment Candidates
 
+**User story US-REC-001:** As a recruiter, I want to view candidate records so that I can follow the hiring pipeline.
+
 **Requirement:**
 The system shall allow authorized users to view candidate records in the Recruitment module.
 
@@ -401,6 +455,8 @@ The system shall allow authorized users to view candidate records in the Recruit
 ---
 
 ## Requirement 6.2: Add Candidate
+
+**User story US-REC-002:** As a recruiter, I want to add a candidate so that their application is tracked.
 
 **Requirement:**
 The system shall allow an authorized user to add a new candidate.
@@ -417,6 +473,8 @@ The system shall allow an authorized user to add a new candidate.
 
 ## Requirement 6.3: Manage Vacancies
 
+**User story US-REC-003:** As a recruiter, I want to manage vacancies so that candidates can apply for real positions.
+
 **Requirement:**
 Authorized users shall be able to add, edit and delete vacancies.
 
@@ -428,6 +486,8 @@ Authorized users shall be able to add, edit and delete vacancies.
 ---
 
 ## Requirement 6.4: Hiring Process
+
+**User story US-REC-004:** As a recruiter, I want to move candidates through each hiring step so that everyone knows where they stand.
 
 **Requirement:**
 Recruiters shall be able to take a candidate from application to a final decision.
@@ -443,6 +503,8 @@ Recruiters shall be able to take a candidate from application to a final decisio
 
 ## Requirement 6.5: Public Job Applications
 
+**User story US-REC-005:** As a job applicant, I want to apply online without an account so that I can be considered for the job.
+
 **Requirement:**
 Anyone shall be able to apply for a published vacancy without signing in.
 
@@ -457,6 +519,8 @@ Anyone shall be able to apply for a published vacancy without signing in.
 
 ## Requirement 7.1: View Personal Information
 
+**User story US-MYINFO-001:** As a logged-in user, I want to view my personal information so that I can check what HR holds about me.
+
 **Requirement:**
 The system shall allow a logged-in user to view their personal information.
 
@@ -470,6 +534,8 @@ The system shall allow a logged-in user to view their personal information.
 ---
 
 ## Requirement 7.2: Update Personal Information
+
+**User story US-MYINFO-002:** As a logged-in user, I want to update my editable personal details so that my record stays current.
 
 **Requirement:**
 The system shall allow a user to update editable personal information fields.
@@ -487,6 +553,8 @@ The system shall allow a user to update editable personal information fields.
 
 ## Requirement 8.1: Required Field Validation
 
+**User story US-VAL-001:** As a user, I want clear messages when required fields are blank so that I know what to fix.
+
 **Requirement:**
 The system shall display validation messages when required fields are left blank.
 
@@ -500,6 +568,8 @@ The system shall display validation messages when required fields are left blank
 ---
 
 ## Requirement 8.2: Invalid Data Validation
+
+**User story US-VAL-002:** As a user, I want invalid formats to be refused so that bad data does not reach the system.
 
 **Requirement:**
 The system shall prevent users from entering invalid data where specific formats are required.
@@ -517,6 +587,8 @@ The system shall prevent users from entering invalid data where specific formats
 
 ## Requirement 9.1: Page Layout Consistency
 
+**User story US-UI-001:** As a user, I want a consistent layout across modules so that I do not have to relearn each screen.
+
 **Requirement:**
 The system shall display a consistent layout across OrangeHRM modules.
 
@@ -530,6 +602,8 @@ The system shall display a consistent layout across OrangeHRM modules.
 ---
 
 ## Requirement 9.2: Button and Link Functionality
+
+**User story US-UI-002:** As a user, I want buttons and links to do what their labels say so that I can trust the interface.
 
 **Requirement:**
 The system shall ensure buttons and links perform their expected actions.
@@ -548,6 +622,8 @@ The system shall ensure buttons and links perform their expected actions.
 
 ## Requirement 10.1: User Logout
 
+**User story US-LOGOUT-001:** As a logged-in user, I want to log out so that my session ends.
+
 **Requirement:**
 The system shall allow a logged-in user to log out successfully.
 
@@ -561,6 +637,8 @@ The system shall allow a logged-in user to log out successfully.
 ---
 
 ## Requirement 10.2: Restricted Access After Logout
+
+**User story US-LOGOUT-002:** As a system owner, I want protected pages to be blocked after logout so that nobody can reuse a closed session.
 
 **Requirement:**
 The system shall prevent access to protected pages after logout.
@@ -577,6 +655,8 @@ The system shall prevent access to protected pages after logout.
 
 ## Requirement 11.1: Authenticated API Access
 
+**User story US-API-001:** As a system owner, I want the REST API to serve data only to authenticated callers so that data cannot be read anonymously.
+
 **Requirement:**
 The system shall only serve REST API data to authenticated users.
 
@@ -590,6 +670,8 @@ The system shall only serve REST API data to authenticated users.
 ---
 
 ## Requirement 11.2: Consistent API Response Contract
+
+**User story US-API-002:** As an API consumer, I want list responses to follow one documented structure so that my client can parse them reliably.
 
 **Requirement:**
 The system shall return list data in a consistent, documented JSON structure.
@@ -606,6 +688,8 @@ The system shall return list data in a consistent, documented JSON structure.
 
 ## Requirement 11.3: API Input Validation
 
+**User story US-API-003:** As an API consumer, I want invalid input to be rejected naming the offending field so that I can fix the request.
+
 **Requirement:**
 The system shall reject invalid API input with an error that names the offending field.
 
@@ -621,6 +705,8 @@ The system shall reject invalid API input with an error that names the offending
 
 ## Requirement 11.4: Data Lifecycle and Integrity
 
+**User story US-API-004:** As an API consumer, I want data to stay consistent across create, read, update and delete so that integrations can rely on it.
+
 **Requirement:**
 The system shall keep data consistent across create, read, update and delete operations.
 
@@ -635,6 +721,8 @@ The system shall keep data consistent across create, read, update and delete ope
 ---
 
 ## Requirement 11.5: Role-Based API Access
+
+**User story US-API-005:** As a system owner, I want API access and data limited by user role so that users see only what they are allowed to.
 
 **Requirement:**
 The system shall limit API access and data to what each user role allows.
@@ -655,6 +743,8 @@ The system shall limit API access and data to what each user role allows.
 
 ## Requirement 12.1: Timesheets
 
+**User story US-TIME-001:** As an employee, I want to submit my hours for approval so that my work is recorded.
+
 **Requirement:**
 Employees shall be able to submit timesheets for their supervisor's decision.
 
@@ -666,6 +756,8 @@ Employees shall be able to submit timesheets for their supervisor's decision.
 ---
 
 ## Requirement 12.2: Projects and Activities
+
+**User story US-TIME-002:** As a project administrator, I want to set up projects and activities so that people can log time against them.
 
 **Requirement:**
 Authorized users shall be able to maintain projects and their activities.
@@ -680,6 +772,8 @@ Authorized users shall be able to maintain projects and their activities.
 
 ## Requirement 12.3: Time and Attendance Reports
 
+**User story US-TIME-003:** As a manager, I want reports of hours worked so that I can see where time goes.
+
 **Requirement:**
 Reports shall show the hours that were recorded.
 
@@ -691,6 +785,8 @@ Reports shall show the hours that were recorded.
 ---
 
 ## Requirement 12.4: Attendance
+
+**User story US-TIME-004:** As an employee, I want to punch in and out so that my attendance is recorded.
 
 **Requirement:**
 Employees shall be able to punch in and out, and authorized users to view and correct the records.
@@ -708,6 +804,8 @@ Employees shall be able to punch in and out, and authorized users to view and co
 
 ## Requirement 13.1: Submit Expense Claims
 
+**User story US-CLAIM-001:** As an employee, I want to claim my work expenses so that I get paid back.
+
 **Requirement:**
 Employees shall be able to create claims, record expenses and cancel a claim.
 
@@ -720,6 +818,8 @@ Employees shall be able to create claims, record expenses and cancel a claim.
 ---
 
 ## Requirement 13.2: Decide and Assign Claims
+
+**User story US-CLAIM-002:** As a supervisor, I want to approve or reject my team's claims so that only valid expenses are paid.
 
 **Requirement:**
 Supervisors shall decide on claims, and administrators shall be able to create them for employees.
@@ -734,6 +834,8 @@ Supervisors shall decide on claims, and administrators shall be able to create t
 # Epic 14: Performance Management
 
 ## Requirement 14.1: Performance Reviews
+
+**User story US-PERF-001:** As an HR administrator, I want to run performance reviews so that employees get structured feedback.
 
 **Requirement:**
 Administrators shall be able to start reviews that the employee and their supervisor complete.
@@ -750,6 +852,8 @@ Administrators shall be able to start reviews that the employee and their superv
 
 ## Requirement 14.2: Performance Trackers
 
+**User story US-PERF-002:** As a supervisor, I want to log progress during the year so that reviews are based on evidence.
+
 **Requirement:**
 Reviewers shall be able to log notes about an employee's performance over time.
 
@@ -765,6 +869,8 @@ Reviewers shall be able to log notes about an employee's performance over time.
 
 ## Requirement 15.1: Employee Directory
 
+**User story US-DIR-001:** As an employee, I want to look up colleagues so that I know who to contact.
+
 **Requirement:**
 Users shall be able to find colleagues in the directory.
 
@@ -776,6 +882,8 @@ Users shall be able to find colleagues in the directory.
 ---
 
 ## Requirement 15.2: Buzz News Feed
+
+**User story US-BUZZ-001:** As an employee, I want to share news with colleagues so that we stay connected.
 
 **Requirement:**
 Users shall be able to post, like and comment in Buzz.
@@ -791,6 +899,8 @@ Users shall be able to post, like and comment in Buzz.
 
 ## Requirement 16.1: Protected Maintenance Area
 
+**User story US-MAINT-001:** As a system owner, I want maintenance tasks to need the password again so that an unattended session can't destroy data.
+
 **Requirement:**
 Maintenance shall ask for the administrator's password again.
 
@@ -801,6 +911,8 @@ Maintenance shall ask for the administrator's password again.
 ---
 
 ## Requirement 16.2: Purge and Export Personal Data
+
+**User story US-MAINT-002:** As a data protection officer, I want personal data to be purged or exported on request so that we meet privacy obligations.
 
 **Requirement:**
 Administrators shall be able to purge and export personal data.
@@ -817,6 +929,8 @@ Administrators shall be able to purge and export personal data.
 
 ## Requirement 17.1: Every Screen Opens
 
+**User story US-SITE-001:** As a user, I want every screen to open without errors so that I can rely on the whole application.
+
 **Requirement:**
 Every screen shall open without an error.
 
@@ -829,6 +943,8 @@ Every screen shall open without an error.
 ---
 
 ## Requirement 17.2: Screens Limited by Role
+
+**User story US-SITE-002:** As a system owner, I want screens limited by role so that employees can't reach administrator functions.
 
 **Requirement:**
 Employees shall not be able to see or open administrator screens.
