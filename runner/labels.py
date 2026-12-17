@@ -18,7 +18,7 @@ EXACT = {
     "leave/defineWorkWeek": "Work week", "leave/defineLeavePeriod": "Leave period",
     "pim/viewEmployeeList": "Employee list", "pim/employees/count": "Employee count",
     "viewSalaryList": "Salary", "viewReportToDetails": "Report-to",
-    "id": "ID", "kpi": "KPI", "oauth-client": "OAuth client",
+    "id": "ID", "employee-without-id": "Employee without an ID", "kpi": "KPI", "oauth-client": "OAuth client",
     "Approve-Approved": "Approve", "Reject-Rejected": "Reject",
     "Sh0rt!-Should have at least 8 characters": "Too short",
     "alllowercase1!-minimum 1 upper-case letter": "No capital letter",

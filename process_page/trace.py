@@ -11,7 +11,8 @@ from process_page.documents import Case, DocumentError, Documents
 
 GITHUB = "https://github.com/r-anthony-graves/orangehrm-qa-project/blob/master/"
 # Story and test case of each walk-through the page offers by name. The first one opens with the page.
-WALKS = (("US-PIM-005", "TC-SITE-019"), ("US-API-003", "TC-API-024"), ("US-SITE-002", "TC-SITE-121"))
+WALKS = (("US-PIM-005", "TC-SITE-019"), ("US-API-003", "TC-API-024"), ("US-SITE-002", "TC-SITE-121"),
+         ("US-ERR-001", "TC-ERR-001"))
 
 PASSED, FAILED, NOT_VERIFIED = "Passed", "Failed: known defect", "Not verified"
 RESULTS = {"Pass": PASSED, "Fail": FAILED, "Not Verified": NOT_VERIFIED}

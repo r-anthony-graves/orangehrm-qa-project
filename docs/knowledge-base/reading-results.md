@@ -31,7 +31,7 @@ The public demo is shared, so a test that created or deleted records there would
 2. **Tests that change data** run only against a local OrangeHRM.
 3. **Role tests** also need accounts created by the [seed script](../database/seed-data.md).
 
-On the demo, 453 of the 501 results are skipped for this reason. Run locally, none are.
+On the demo, 498 of the 546 results are skipped for this reason. Run locally, none are.
 
 ## Why failed tests are retried
 
@@ -39,7 +39,7 @@ The suite retries a failed test up to twice, because the demo can be slow. This 
 
 ## Why known defects stay in the suite
 
-The five known defects are marked as strict expected failures. The suite stays usable, the defects stay visible in every report, and the tests raise an alert as soon as the behaviour changes.
+The ten known defects are marked as strict expected failures. The suite stays usable, the defects stay visible in every report, and the tests raise an alert as soon as the behaviour changes.
 
 ## Where the evidence is
 

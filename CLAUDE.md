@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A pytest + Playwright browser and API suite for OrangeHRM, paired with a manual-QA portfolio under `docs/`. **It is designed for a local OrangeHRM** (`BASE_URL` in a gitignored `.env` in the repo root; see `docs/test-execution/local-setup.md`). Without `.env` it falls back to the public demo (`https://opensource-demo.orangehrmlive.com`), where every test that writes data or needs seeded accounts is skipped (453 of 501 results) and the rest are subject to demo-site latency and occasional flakiness. There is no application source here. If many tests are skipped, check `.env` first; if they fail to connect, check that local OrangeHRM is running.
+A pytest + Playwright browser and API suite for OrangeHRM, paired with a manual-QA portfolio under `docs/`. **It is designed for a local OrangeHRM** (`BASE_URL` in a gitignored `.env` in the repo root; see `docs/test-execution/local-setup.md`). Without `.env` it falls back to the public demo (`https://opensource-demo.orangehrmlive.com`), where every test that writes data or needs seeded accounts is skipped (498 of 546 results) and the rest are subject to demo-site latency and occasional flakiness. There is no application source here. If many tests are skipped, check `.env` first; if they fail to connect, check that local OrangeHRM is running.
 
 ## Commands
 

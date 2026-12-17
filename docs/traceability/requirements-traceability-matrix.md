@@ -4,7 +4,7 @@
 
 This traceability matrix connects requirements to test scenarios, test cases, priority, and evidence. It supports coverage analysis and helps confirm that each requirement has at least one related test.
 
-Last full run: 2026-12-17. All 501 automated results were as expected: 496 passed and 5 were expected failures from known defects (see [Latest Results](#latest-results)). Rows marked **Pass** are backed by an automated test in `tests/`. Rows marked **Not Verified** have a test that opens the screen or captures a screenshot, but doesn't check the scenario itself. Rows marked **Fail** have an open defect.
+Last full run: 2026-12-17. All 546 automated results were as expected: 532 passed and 14 were expected failures from known defects (see [Latest Results](#latest-results)). Rows marked **Pass** are backed by an automated test in `tests/`. Rows marked **Not Verified** have a test that opens the screen or captures a screenshot, but doesn't check the scenario itself. Rows marked **Fail** have an open defect.
 
 ---
 
@@ -102,6 +102,19 @@ Last full run: 2026-12-17. All 501 automated results were as expected: 496 passe
 | REQ-16.2 | Purge and Export Personal Data | Epic 16 Maintenance | High | TS-MAINT-002 | TC-SITE-101 to TC-SITE-104 | Test report | Pass |
 | REQ-17.1 | Every Screen Opens | Epic 17 Site-Wide Checks | High | TS-SITE-001 | TC-SITE-105 | Test report | Pass |
 | REQ-17.2 | Screens Limited by Role | Epic 17 Site-Wide Checks | High | TS-SITE-002 | TC-SITE-106, TC-SITE-107, TC-SITE-121 | Test report | Pass |
+| REQ-18.1 | Clicking Twice | Epic 18 Human Error | High | TS-ERR-001 | TC-ERR-002, TC-ERR-003 | Test report | Pass |
+| REQ-18.1 | A double-click saves one record when nothing in it has to be unique | Epic 18 Human Error | High | TS-ERR-002 | TC-ERR-001 | Test report | Fail (BUG-ORANGEHRM-006) |
+| REQ-18.2 | Typing Slips | Epic 18 Human Error | Medium | TS-ERR-003 | TC-ERR-004, TC-ERR-005, TC-ERR-007, TC-ERR-008 | Test report | Pass |
+| REQ-18.2 | A birth date in the future is refused | Epic 18 Human Error | Medium | TS-ERR-004 | TC-ERR-006 | Test report | Fail (BUG-ORANGEHRM-010) |
+| REQ-18.3 | Messy Text | Epic 18 Human Error | Medium | TS-ERR-005 | TC-ERR-009, TC-ERR-010, TC-ERR-012 | Test report | Pass |
+| REQ-18.3 | A name with an emoji is saved or clearly refused | Epic 18 Human Error | Medium | TS-ERR-006 | TC-ERR-011 | Test report | Fail (BUG-ORANGEHRM-009) |
+| REQ-18.4 | Asking for Too Much Leave | Epic 18 Human Error | High | TS-ERR-007 | TC-ERR-013, TC-ERR-014, TC-ERR-015, TC-ERR-016, TC-ERR-017, TC-ERR-018 | Test report | Pass |
+| REQ-18.5 | Leaving Partway | Epic 18 Human Error | Medium | TS-ERR-008 | TC-ERR-019 | Test report | Pass |
+| REQ-18.6 | Working From an Old Screen | Epic 18 Human Error | High | TS-ERR-009 | TC-ERR-020, TC-ERR-022 | Test report | Pass |
+| REQ-18.6 | Saving from an old screen keeps another person's change | Epic 18 Human Error | High | TS-ERR-010 | TC-ERR-021 | Test report | Fail (BUG-ORANGEHRM-007) |
+| REQ-18.7 | Choosing the Wrong Person or Record | Epic 18 Human Error | Medium | TS-ERR-011 | TC-ERR-023, TC-ERR-024, TC-ERR-025, TC-ERR-026 | Test report | Pass |
+| REQ-18.8 | Choosing the Wrong File | Epic 18 Human Error | Medium | TS-ERR-012 | TC-ERR-027, TC-ERR-028, TC-ERR-029 | Test report | Pass |
+| REQ-18.8 | An import reports the values it can't read | Epic 18 Human Error | Medium | TS-ERR-013 | TC-ERR-030 | Test report | Fail (BUG-ORANGEHRM-008) |
 
 ## Latest Results
 
@@ -113,10 +126,10 @@ Run on 2026-12-16, on Windows 11. The local Chromium and API tests ran again on 
 | Browser, Firefox | 26 passed, 5 skipped | 31 passed |
 | Browser, WebKit | 26 passed, 5 skipped | 31 passed |
 | API (Epic 11) | 21 passed, 47 skipped, 1 expected failure | 67 passed, 2 expected failures |
-| Full-site browser tests, Chromium | Not run there (they change data) | 398 passed, 3 expected failures |
+| Full-site browser tests, Chromium | Not run there (they change data) | 434 passed, 12 expected failures |
 
 - **Skipped on the demo:** tests that create data or need seeded accounts run only locally. A test case can be proved by one of these tests even when a simpler check of the same screen runs on the demo. Each written test case says which target it runs against.
-- **Expected failures:** TC-API-024 (BUG-ORANGEHRM-002, local only), TC-API-025 (BUG-ORANGEHRM-001) and TC-SITE-019, 020 and 045 (BUG-ORANGEHRM-003 to 005) stay marked as strict `xfail` until the defects are fixed.
+- **Expected failures:** TC-API-024 (BUG-ORANGEHRM-002, local only), TC-API-025 (BUG-ORANGEHRM-001), TC-SITE-019, 020 and 045 (BUG-ORANGEHRM-003 to 005), and TC-ERR-001, 006, 011, 021 and 030 (BUG-ORANGEHRM-006 to 010) stay marked as strict `xfail` until the defects are fixed.
 - **Not verified:** three scenarios, listed below. The automated tests linked to them pass, but that doesn't prove these scenarios.
 
 | Scenario | Not yet checked |
@@ -131,9 +144,9 @@ See the [test execution summary](../test-execution/test-execution-summary.md) fo
 
 | Coverage Area | Count |
 |---|---:|
-| Requirements Covered | 58 |
-| Test Scenarios Mapped | 89 |
-| Detailed Test Cases Created | 188 |
+| Requirements Covered | 66 |
+| Test Scenarios Mapped | 102 |
+| Detailed Test Cases Created | 218 |
 | Future Test Cases Identified | 0 |
 | Screenshot Evidence Required | Yes |
 

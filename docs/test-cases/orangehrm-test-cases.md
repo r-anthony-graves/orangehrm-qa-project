@@ -1652,3 +1652,33 @@ These test cases are automated only (`python -m pytest -m site`) and live in `te
 | TC-SITE-119 | REQ-14.1 | TS-PERF-001 | A reviewer saves a draft within the rating limits | Boundary | Local + seed | `test_performance.py::test_reviewer_saves_a_draft_within_the_rating_limits` |
 | TC-SITE-120 | REQ-14.1 | TS-PERF-001 | A review can't be completed without a final rating | Negative | Local + seed | `test_performance.py::test_review_cannot_be_completed_without_a_final_rating` |
 | TC-SITE-121 | REQ-17.2 | TS-SITE-002 | Specialists reach only their own screens (4 cases) | Security | Local + seed | `test_specialist_access.py::test_specialist_reaches_only_their_own_screens` |
+| TC-ERR-001 | REQ-18.1 | TS-ERR-002 | A double-click adds one record (4 cases) | Negative | Local + seed | `test_human_error.py::test_double_click_adds_one_record` |
+| TC-ERR-002 | REQ-18.1 | TS-ERR-001 | A double-click adds one employee when there's an ID | Negative | Local + seed | `test_human_error.py::test_double_click_adds_one_employee_with_an_id` |
+| TC-ERR-003 | REQ-18.1 | TS-ERR-001 | A double-click books leave once | Negative | Local + seed | `test_human_error.py::test_double_click_books_leave_once` |
+| TC-ERR-004 | REQ-18.2 | TS-ERR-003 | Timesheet hours stay within a day (5 cases) | Boundary | Local + seed | `test_human_error.py::test_timesheet_hours_limits` |
+| TC-ERR-005 | REQ-18.2 | TS-ERR-003 | Expense amounts stay within limits (4 cases) | Boundary | Local + seed | `test_human_error.py::test_expense_amount_limits` |
+| TC-ERR-006 | REQ-18.2 | TS-ERR-004 | A birth date in the future is refused | Negative | Local + seed | `test_human_error.py::test_birth_date_in_the_future_is_refused` |
+| TC-ERR-007 | REQ-18.2 | TS-ERR-003 | An entitlement over the limit is refused | Boundary | Local + seed | `test_human_error.py::test_entitlement_over_the_limit_is_refused` |
+| TC-ERR-008 | REQ-18.2 | TS-ERR-003 | An entitlement can't drop below the days used | Negative | Local + seed | `test_human_error.py::test_entitlement_cannot_drop_below_the_days_used` |
+| TC-ERR-009 | REQ-18.3 | TS-ERR-005 | Names from any language are kept (3 cases) | Functional | Local + seed | `test_human_error.py::test_names_from_any_language_are_kept` |
+| TC-ERR-010 | REQ-18.3 | TS-ERR-005 | HTML in a name is shown as text | Security | Local + seed | `test_human_error.py::test_html_in_a_name_is_shown_as_text` |
+| TC-ERR-011 | REQ-18.3 | TS-ERR-006 | A name with an emoji is handled | Negative | Local + seed | `test_human_error.py::test_emoji_in_a_name_is_handled` |
+| TC-ERR-012 | REQ-18.3 | TS-ERR-005 | A space before a username is removed | Negative | Local + seed | `test_human_error.py::test_space_before_a_username_is_removed` |
+| TC-ERR-013 | REQ-18.4 | TS-ERR-007 | The leave balance is the limit | Boundary | Local + seed | `test_human_error.py::test_leave_balance_is_the_limit` |
+| TC-ERR-014 | REQ-18.4 | TS-ERR-007 | Weekends don't use leave | Functional | Local + seed | `test_human_error.py::test_weekends_do_not_use_leave` |
+| TC-ERR-015 | REQ-18.4 | TS-ERR-007 | Leave on a weekend only is refused | Negative | Local + seed | `test_human_error.py::test_weekend_only_leave_is_refused` |
+| TC-ERR-016 | REQ-18.4 | TS-ERR-007 | Holidays don't use leave | Functional | Local + seed | `test_human_error.py::test_holidays_do_not_use_leave` |
+| TC-ERR-017 | REQ-18.4 | TS-ERR-007 | Two half days make one day | Functional | Local + seed | `test_human_error.py::test_two_half_days_make_one_day` |
+| TC-ERR-018 | REQ-18.4 | TS-ERR-007 | Leave across the year end needs both years | Boundary | Local + seed | `test_human_error.py::test_leave_across_the_year_end_needs_both_years` |
+| TC-ERR-019 | REQ-18.5 | TS-ERR-008 | A half-filled form saves nothing (3 cases) | Negative | Local + seed | `test_human_error.py::test_half_filled_form_saves_nothing` |
+| TC-ERR-020 | REQ-18.6 | TS-ERR-009 | Cancelled leave can't be approved from an old screen | Negative | Local + seed | `test_human_error.py::test_cancelled_leave_cannot_be_approved_from_an_old_screen` |
+| TC-ERR-021 | REQ-18.6 | TS-ERR-010 | Saving from an old screen keeps the other change | Negative | Local + seed | `test_human_error.py::test_saving_from_an_old_screen_keeps_the_other_change` |
+| TC-ERR-022 | REQ-18.6 | TS-ERR-009 | A disabled account is signed out | Security | Local + seed | `test_human_error.py::test_disabled_account_is_signed_out` |
+| TC-ERR-023 | REQ-18.7 | TS-ERR-011 | Nobody can be their own supervisor | Negative | Local + seed | `test_human_error.py::test_nobody_can_be_their_own_supervisor` |
+| TC-ERR-024 | REQ-18.7 | TS-ERR-011 | Two people can't supervise each other | Negative | Local + seed | `test_human_error.py::test_supervisors_cannot_form_a_circle` |
+| TC-ERR-025 | REQ-18.7 | TS-ERR-011 | Administrators can't delete their own account | Negative | Local + seed | `test_human_error.py::test_own_account_cannot_be_deleted` |
+| TC-ERR-026 | REQ-18.7 | TS-ERR-011 | A deleted job title stays on the employee | Functional | Local + seed | `test_human_error.py::test_deleted_job_title_stays_on_the_employee` |
+| TC-ERR-027 | REQ-18.8 | TS-ERR-012 | An import names the row that failed | Negative | Local + seed | `test_human_error.py::test_import_names_the_failing_row` |
+| TC-ERR-028 | REQ-18.8 | TS-ERR-012 | An import refuses the same person twice | Negative | Local + seed | `test_human_error.py::test_import_refuses_the_same_person_twice` |
+| TC-ERR-029 | REQ-18.8 | TS-ERR-012 | An import refuses a missing column | Negative | Local + seed | `test_human_error.py::test_import_refuses_a_missing_column` |
+| TC-ERR-030 | REQ-18.8 | TS-ERR-013 | An import reports values it can't read (2 cases) | Negative | Local + seed | `test_human_error.py::test_import_reports_values_it_cannot_read` |

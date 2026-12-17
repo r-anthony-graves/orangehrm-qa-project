@@ -17,9 +17,13 @@
 
 ## Summary
 
-Of 188 test cases, 182 passed and five failed because of known, open defects. One was run but isn't verified, because it needs a person to review the layout.
+Of 218 test cases, 207 passed and ten failed because of known, open defects. One was run but isn't verified, because it needs a person to review the layout.
 
-The most important open issue is **BUG-ORANGEHRM-002** (High severity): an incomplete API request can erase an employee's job details while reporting success.
+Three open defects have High severity:
+
+- **BUG-ORANGEHRM-006:** a double-click on Save can enter an expense twice, so it can be paid twice.
+- **BUG-ORANGEHRM-007:** saving from a screen opened earlier erases another person's change.
+- **BUG-ORANGEHRM-002:** an incomplete API request can erase an employee's job details while reporting success.
 
 ---
 
@@ -27,9 +31,9 @@ The most important open issue is **BUG-ORANGEHRM-002** (High severity): an incom
 
 | Metric | Count |
 |---|---:|
-| Total test cases | 188 |
-| Passed | 182 |
-| Failed (known defects) | 5 |
+| Total test cases | 218 |
+| Passed | 207 |
+| Failed (known defects) | 10 |
 | Not verified | 1 |
 | Blocked | 0 |
 | Not run | 0 |
@@ -41,6 +45,11 @@ The most important open issue is **BUG-ORANGEHRM-002** (High severity): an incom
 | TC-SITE-019 | Failed | BUG-ORANGEHRM-003 |
 | TC-SITE-020 | Failed | BUG-ORANGEHRM-004 |
 | TC-SITE-045 | Failed | BUG-ORANGEHRM-005 |
+| TC-ERR-001 | Failed | BUG-ORANGEHRM-006 |
+| TC-ERR-006 | Failed | BUG-ORANGEHRM-010 |
+| TC-ERR-011 | Failed | BUG-ORANGEHRM-009 |
+| TC-ERR-021 | Failed | BUG-ORANGEHRM-007 |
+| TC-ERR-030 | Failed | BUG-ORANGEHRM-008 |
 | TC-UI-001 | Not verified | Layout screenshots need a person to review them |
 
 The [traceability matrix](../traceability/requirements-traceability-matrix.md#latest-results) lists the three layout scenarios that aren't verified.
@@ -57,7 +66,7 @@ These counts are manual test cases from the matrix. The next table counts automa
 | Browser, Firefox | 26 passed, 5 skipped | 31 passed |
 | Browser, WebKit | 26 passed, 5 skipped | 31 passed |
 | API | 21 passed, 47 skipped, 1 expected failure | 67 passed, 2 expected failures |
-| Full-site browser tests, Chromium | Not run there (they change data) | 398 passed, 3 expected failures |
+| Full-site browser tests, Chromium | Not run there (they change data) | 434 passed, 12 expected failures |
 
 Skipped tests create data or need prepared accounts, so they don't run on the shared demo. All of them ran locally.
 
@@ -82,9 +91,9 @@ Earlier the same day, TC-VAL-002 failed on the demo because the site's date form
 | Severity | Open |
 |---|---:|
 | Critical | 0 |
-| High | 1 |
-| Medium | 3 |
-| Low | 1 |
+| High | 3 |
+| Medium | 4 |
+| Low | 3 |
 
 | Defect | Severity | Priority | Status |
 |---|---|---|---|
@@ -93,6 +102,11 @@ Earlier the same day, TC-VAL-002 failed on the demo because the site's date form
 | [BUG-ORANGEHRM-003](../bug-reports/BUG-ORANGEHRM-003-education-record-cannot-be-deleted.md): education records can't be deleted | Medium | Medium | New |
 | [BUG-ORANGEHRM-004](../bug-reports/BUG-ORANGEHRM-004-membership-without-amount-cannot-be-edited.md): a membership without an amount can't be edited | Medium | Medium | New |
 | [BUG-ORANGEHRM-005](../bug-reports/BUG-ORANGEHRM-005-organization-unit-without-description-cannot-be-edited.md): an organization unit with only a name can't be edited | Medium | Medium | New |
+| [BUG-ORANGEHRM-006](../bug-reports/BUG-ORANGEHRM-006-double-clicking-save-creates-duplicate-records.md): a double-click saves the record twice | High | High | New |
+| [BUG-ORANGEHRM-007](../bug-reports/BUG-ORANGEHRM-007-saving-from-an-old-screen-erases-another-change.md): saving from an old screen erases another person's change | High | High | New |
+| [BUG-ORANGEHRM-008](../bug-reports/BUG-ORANGEHRM-008-employee-import-drops-unreadable-values.md): an import drops values it can't read | Medium | Medium | New |
+| [BUG-ORANGEHRM-009](../bug-reports/BUG-ORANGEHRM-009-emoji-in-a-name-causes-a-server-error.md): an emoji in a name causes a server error | Low | Low | New |
+| [BUG-ORANGEHRM-010](../bug-reports/BUG-ORANGEHRM-010-future-birth-date-is-accepted.md): a birth date in the future is accepted | Low | Low | New |
 
 ---
 
@@ -101,6 +115,7 @@ Earlier the same day, TC-VAL-002 failed on the demo because the site's date form
 - The full-site tests were run in Chromium only, and only against a local OrangeHRM.
 - Email, LDAP sign-in and team-chat notifications weren't tested beyond their forms, because they need other servers.
 - Three layout scenarios need a person to review the screenshots.
+- OrangeHRM closes a half-filled form without a warning, and accepts expenses dated more than a year ahead. Neither is reported as a defect, because no requirement forbids it.
 - Performance, accessibility and Linux weren't tested.
 - Some passing tests only confirm that a screen opens. The **Limits** notes in the [test knowledge base](../knowledge-base/README.md) say what each test doesn't prove.
 

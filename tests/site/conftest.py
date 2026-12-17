@@ -12,15 +12,16 @@ from datetime import date, timedelta
 from typing import Any, Callable, Iterator
 
 import pytest
-from playwright.sync_api import APIRequestContext, Page
+from playwright.sync_api import APIRequestContext, Page, Playwright
 
 from pages.login_page import LoginPage
-from utils.api_client import API, expect_status, get_json
+from utils.api_client import API, expect_status, get_json, open_session
 
 logger = logging.getLogger(__name__)
 
 ESS_ROLE = 2
 DIRECT_REPORTING = "Direct"
+LEAVE_TYPE = "Annual Leave"
 
 
 # One test switches the Buzz module off for a moment. With ``--dist loadgroup`` these never run side by side.
@@ -53,7 +54,7 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
             item.add_marker(pytest.mark.site)
             if any(word in item.nodeid for word in USES_BUZZ):
                 item.add_marker(pytest.mark.xdist_group("buzz"))
-            elif "holiday]" in item.nodeid:
+            elif "holiday]" in item.nodeid or "test_holidays_" in item.nodeid:
                 # A precaution: a saved holiday was sometimes missing from OrangeHRM's list when these ran side
                 # by side. The cause isn't proven. See "Open question" in docs/knowledge-base/shared-lists-and-settings.md.
                 item.add_marker(pytest.mark.xdist_group("holiday"))
@@ -158,6 +159,37 @@ def worker(api_admin, undo, hire) -> Callable[..., Person]:
         return person
 
     return _worker
+
+
+@pytest.fixture
+def entitle(api_admin) -> Callable[..., None]:
+    """Give an employee annual leave for one year: this one, unless another is given."""
+    def _entitle(person: Person, days: int = 5, year: int | None = None) -> None:
+        types = get_json(api_admin, "leave/leave-types", limit=0)["data"]
+        year = year or date.today().year
+        expect_status(api_admin.post(f"{API}/leave/leave-entitlements", data={
+            "empNumber": person.number, "leaveTypeId": next(t["id"] for t in types if t["name"] == LEAVE_TYPE),
+            "fromDate": f"{year}-01-01", "toDate": f"{year}-12-31", "entitlement": days}), 200)
+    return _entitle
+
+
+@pytest.fixture
+def claim_types(create, unique_suffix) -> tuple[str, str]:
+    """A temporary (event, expense type)."""
+    event = create("claim/events", name=f"Event {unique_suffix}", description="", status=True)
+    expense = create("claim/expenses/types", name=f"Expense {unique_suffix}", description="", status=True)
+    return event["name"], expense["name"]
+
+
+@pytest.fixture
+def api_for(playwright: Playwright, base_url: str, undo: list) -> Callable[[Person], APIRequestContext]:
+    """An API session signed in as a temporary person, for preparing what they would have done earlier."""
+    def _open(person: Person) -> APIRequestContext:
+        session = open_session(playwright, base_url, person.username, person.password)
+        undo.append(session.dispose)
+        return session
+
+    return _open
 
 
 # --- specialist roles: each is held only through a project, a vacancy, an interview or a review ---

@@ -956,6 +956,130 @@ Employees shall not be able to see or open administrator screens.
 
 ---
 
+# Epic 18: Human Error
+
+## Requirement 18.1: Clicking Twice
+
+**User story US-ERR-001:** As an employee, I want a double-click on Save to count once so that nothing is entered twice by accident.
+
+**Requirement:**
+A double-click on a Save, Create or Apply button shall save one record.
+
+**Acceptance Criteria:**
+
+* One employee, candidate, claim or expense is saved.
+* Leave is booked once.
+
+---
+
+## Requirement 18.2: Typing Slips
+
+**User story US-ERR-002:** As an employee, I want impossible numbers and dates pointed out so that I can correct them before they are saved.
+
+**Requirement:**
+The system shall refuse numbers and dates that can't be right, and say what is allowed.
+
+**Acceptance Criteria:**
+
+* Hours in a day stay under 24, and minutes under 60.
+* Expense amounts are above zero and have at most two decimals.
+* Leave entitlements stay within the limit and above the days already used.
+* A birth date isn't in the future.
+
+---
+
+## Requirement 18.3: Messy Text
+
+**User story US-ERR-003:** As an HR administrator, I want names kept exactly as people write them so that records are correct in any language.
+
+**Requirement:**
+The system shall store text as it was typed, or say which part of it isn't allowed.
+
+**Acceptance Criteria:**
+
+* Accents, apostrophes and other alphabets are kept.
+* HTML in a name is shown as text.
+* A space typed before a username doesn't stop the person from signing in.
+* Characters that can't be stored are explained.
+
+---
+
+## Requirement 18.4: Asking for Too Much Leave
+
+**User story US-ERR-004:** As an employee, I want to be told when I ask for more leave than I have so that I don't plan time off I can't take.
+
+**Requirement:**
+Leave shall be counted in working days and limited to the balance of each leave year.
+
+**Acceptance Criteria:**
+
+* A request above the balance is refused.
+* Weekends and holidays aren't counted.
+* Half days add up to a whole day.
+* Leave across two years needs enough days in both.
+
+---
+
+## Requirement 18.5: Leaving Partway
+
+**User story US-ERR-005:** As an HR administrator, I want an unfinished form to save nothing so that half-entered records don't appear.
+
+**Requirement:**
+Leaving a form before saving shall not create a record.
+
+**Acceptance Criteria:**
+
+* Refreshing the page, going back and cancelling all leave no record behind.
+
+---
+
+## Requirement 18.6: Working From an Old Screen
+
+**User story US-ERR-006:** As a supervisor, I want to be stopped when my screen is out of date so that I don't undo something that has just changed.
+
+**Requirement:**
+An action from a screen that is out of date shall not override a newer change.
+
+**Acceptance Criteria:**
+
+* Leave that has been cancelled can't be approved.
+* Another person's change isn't erased.
+* A disabled account can't continue to the next page.
+
+---
+
+## Requirement 18.7: Choosing the Wrong Person or Record
+
+**User story US-ERR-007:** As an HR administrator, I want choices that make no sense to be unavailable so that a slip doesn't break the reporting line or lock me out.
+
+**Requirement:**
+The system's forms shall not offer or accept a choice that contradicts existing records.
+
+**Acceptance Criteria:**
+
+* Nobody can be their own supervisor.
+* Two people can't supervise each other.
+* An administrator can't delete their own account.
+* Deleting a job title doesn't remove it from the people who hold it.
+
+---
+
+## Requirement 18.8: Choosing the Wrong File
+
+**User story US-ERR-008:** As an HR administrator, I want an import to say what it couldn't read so that I can correct the file.
+
+**Requirement:**
+An import shall add only correct rows, and report every row or value it couldn't use.
+
+**Acceptance Criteria:**
+
+* Rows with a missing name are counted and numbered.
+* The same employee ID isn't imported twice.
+* A file with a missing column is refused.
+* Values that can't be read are reported.
+
+---
+
 # Requirement Priority
 
 ## High Priority
