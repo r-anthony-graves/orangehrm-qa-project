@@ -5,12 +5,17 @@ python -m pytest process_page -o addopts=
 
 from __future__ import annotations
 
+import json
+import logging
+import re
+import shutil
 from collections import Counter
 from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
+from process_page import __main__ as command
 from process_page import trace
 from process_page.documents import (
     ROOT, Case, Defect, Documents, DocumentError, Knowledge, Requirement, Row, Scenario, Totals, load, read_cases, read_matrix,
@@ -373,3 +378,81 @@ def test_unsupported_formatting_is_refused_with_its_line(text):
 def test_the_real_test_plan_can_be_shown(real):
     html = to_html(real.plan, DOC, ROOT)
     assert "<h3>Test Approach</h3>" in html and "Jira" not in html and "5.9.1" in html
+
+
+# --- building the page ---
+ALLOWED = re.compile(r"#|https://github\.com/r-anthony-graves/orangehrm-qa-project|https://www\.orangehrm\.com/|https://opensource-demo\.orangehrmlive\.com")
+
+
+@pytest.fixture
+def copy(tmp_path: Path, monkeypatch) -> Path:
+    """A copy of what the page is built from, so a test can damage it."""
+    for folder in ("docs", "tests"):
+        shutil.copytree(ROOT / folder, tmp_path / folder, ignore=shutil.ignore_patterns("__pycache__", "images", "index.html"))
+    for file in ("scripts/seed_local_data.py", "README.md"):
+        (tmp_path / file).parent.mkdir(exist_ok=True)
+        shutil.copy(ROOT / file, tmp_path / file)
+    files = trace.tracked_files(ROOT)
+    monkeypatch.setattr(trace, "tracked_files", lambda root: files)
+    return tmp_path
+
+
+def page_data(html: str) -> dict:
+    return json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', html, re.S)[1])
+
+
+def test_build_writes_the_page(copy):
+    assert command.main([], copy) == 0
+    raw = (copy / "docs/index.html").read_bytes()
+    assert b"\r" not in raw and b"__DATA__" not in raw
+    data = page_data(raw.decode("utf-8"))
+    assert len(data["cases"]) == 188 and "<h3>Scope</h3>" in data["plan"]
+    assert data["approach"].startswith("<p>Testing is based on risk") and "<h3>" not in data["approach"]
+
+
+def test_the_same_documents_give_the_same_page(copy):
+    assert command.render(copy) == command.render(copy)
+
+
+def test_a_problem_leaves_the_old_page_alone(copy, caplog):
+    page, plan = copy / "docs/index.html", copy / "docs/test-plan/orangehrm-test-plan.md"
+    page.write_bytes(b"old page")
+    plan.write_text("<b>x</b>", encoding="utf-8")
+    assert command.main([], copy) == 1
+    assert page.read_bytes() == b"old page" and "orangehrm-test-plan.md, line 1" in caplog.text
+    assert [p.name for p in page.parent.glob("*.tmp")] == []
+
+
+def test_check_passes_on_a_current_page_with_windows_line_endings(copy):
+    command.main([], copy)
+    page = copy / "docs/index.html"
+    page.write_bytes(page.read_bytes().replace(b"\n", b"\r\n"))
+    assert command.main(["--check"], copy) == 0
+
+
+def test_check_reports_an_old_page_without_writing(copy, caplog):
+    page = copy / "docs/index.html"
+    page.write_bytes(b"old page")
+    assert command.main(["--check"], copy) == 1
+    assert page.read_bytes() == b"old page" and "python -m process_page" in caplog.text
+
+
+def test_check_reports_a_missing_page(copy, caplog):
+    assert command.main(["--check"], copy) == 1
+    assert not (copy / "docs/index.html").exists() and "python -m process_page" in caplog.text
+
+
+def test_document_text_cannot_end_the_script(copy):
+    requirements = copy / "docs/requirements/orangehrm-requirements.md"
+    requirements.write_text(requirements.read_text(encoding="utf-8").replace("Valid User Login", "Login </script><script>alert(1)", 1), encoding="utf-8")
+    html = command.render(copy)
+    assert "alert(1)" in html and "</script><script>alert(1)" not in html
+    assert page_data(html)["stories"][0]["title"] == "Login </script><script>alert(1)"
+
+
+def test_the_page_is_self_contained():
+    html = command.render(ROOT)
+    for forbidden in ("src=", "@import", "url(", "fetch(", "XMLHttpRequest", "<form", "document.cookie", "@gmail", "localhost", "F:\\", "C:\\"):
+        assert forbidden not in html, forbidden
+    addresses = re.findall(r'href=\\?"([^"\\]+)', html) + re.findall(r"https?://[^\s\"'<>\\)`]+", html)
+    assert addresses and [a for a in addresses if not ALLOWED.match(a)] == []

@@ -42,7 +42,7 @@ Tools: Python, pytest, Playwright, pytest-html and Postman.
 Testing is based on risk. Work that affects people's pay, leave, personal data or access gets the deepest tests, including what must be refused.
 
 - **Through the browser,** tests do a task the way a person would, then check the outcome, often as a second person. For example, an employee asks for leave, a supervisor approves it, and the employee sees it approved.
-- **Through the API,** tests check rules that are slow or impossible to check on screen, such as every combination of role and record.
+- **Through the API,** tests check rules that are slow or impossible to check on screen, such as which records each role can read.
 - **Each test makes its own data** and removes it afterwards, so tests don't depend on each other.
 - **A known defect keeps its failing test.** The test is marked as an expected failure, and reports it when the defect is fixed.
 
@@ -56,7 +56,7 @@ Testing is based on risk. Work that affects people's pay, leave, personal data o
 | Security | Check sign-in, refused access and role limits. |
 | Navigation and UI | Confirm that every screen opens and shows the right controls. |
 | Regression | Run the whole suite again after a change. |
-| Exploratory | Look for problems without a script, guided by [charters](../exploratory-testing/exploratory-charters.md). |
+| Exploratory | Look for problems without a script. Five [charters](../exploratory-testing/exploratory-charters.md) are written, but no session has been recorded yet. |
 
 ## Test Environment
 
@@ -139,4 +139,4 @@ Each defect gets a report in `docs/bug-reports/` with steps to reproduce, expect
 
 ## Roles and Responsibilities
 
-This is a one-person project. Ray Graves wrote the requirements, test cases and tests, ran them, and reported the defects. No second person has reviewed the layout screenshots, so that test case is marked "Not verified".
+This is a one-person project. Ray Graves is responsible for the requirements, tests, results and defect reports. No second person has reviewed the layout screenshots, so that test case is marked "Not verified".
