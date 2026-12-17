@@ -12,7 +12,7 @@ What OrangeHRM 5.9.1 does when someone books leave, and what it leaves for a com
 | Weekends don't use leave | Friday to Monday uses 2 days | `test_weekends_do_not_use_leave` |
 | Leave needs at least one working day | Saturday to Sunday is refused with "No Working Days Selected" | `test_weekend_only_leave_is_refused` |
 | Holidays don't use leave | Tuesday to Thursday around a Wednesday holiday uses 2 days | `test_holidays_do_not_use_leave` |
-| A day can be split | A morning and an afternoon are two requests and use 1 day. The same half can't be booked twice | `test_two_half_days_make_one_day` |
+| A day can be split | A morning and an afternoon are two requests and use up 1 day. The same half can't be booked twice | `test_two_half_days_make_one_day` |
 | Leave can't overlap | A second request for the same day is refused | `test_overlapping_leave_is_refused` |
 | Each leave year has its own balance | Leave across December 31 needs enough days in both years | `test_leave_across_the_year_end_needs_both_years` |
 | Days already used can't be taken away | An entitlement can't be set below the days used | `test_entitlement_cannot_drop_below_the_days_used` |

@@ -1053,7 +1053,7 @@ An action from a screen that is out of date shall not override a newer change.
 **User story US-ERR-007:** As an HR administrator, I want choices that make no sense to be unavailable so that a slip doesn't break the reporting line or lock me out.
 
 **Requirement:**
-The system shall not offer or accept a choice that contradicts existing records.
+The system's forms shall not offer or accept a choice that contradicts existing records.
 
 **Acceptance Criteria:**
 

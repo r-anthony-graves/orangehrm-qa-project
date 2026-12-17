@@ -39,8 +39,11 @@ def enter(label: str, value: str) -> Fill:
 
 
 def date_this_year(label: str) -> Fill:
-    """One random date per test run: the holiday list shows only the current year by default."""
-    day = date(date.today().year, random.randint(1, 12), random.randint(1, 28))
+    """One random date per test run: the holiday list shows only the current year by default.
+
+    Not in June, when other tests count the working days in a leave request.
+    """
+    day = date(date.today().year, random.choice([1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12]), random.randint(1, 28))
     return lambda form: form.set_date(label, day)
 
 

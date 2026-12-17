@@ -66,6 +66,10 @@ Captured on the local instance, 2026-12-17:
 POST /api/v2/pim/employees  {"firstName":"Slipe955b21😀", "lastName":"Mistake", ...}
 HTTP 500  {"error":{"status":"500", "message":"Unexpected Error Occurred"}}
 
+Searching the employee list for Sam😀:
+GET /api/v2/pim/employees?nameOrId=Sam%F0%9F%98%80&includeEmployees=onlyCurrent
+HTTP 500  {"error":{"status":"500", "message":"Unexpected Error Occurred"}}
+
 orangehrm.log: 1366 Incorrect string value: '\xF0\x9F\x98\x80' for column `orangehrm_db`.`hs_hr_employee`.`emp_firstname`
 ```
 

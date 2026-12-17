@@ -25,7 +25,7 @@ Source: [`test_human_error.py`](../../tests/site/test_human_error.py) · [All pa
 
 - **Checks:** a double-click on Save adds one employee when an employee ID is filled in.
 - **Why it matters:** duplicate people are hard to tell apart and tedious to clean up.
-- **Pass means:** the ID stopped the second copy.
+- **Pass means:** only one person was added.
 - **Fail means:** one person is in the system twice.
 - **Limits:** the test types its own ID instead of using the suggested one.
 - **Latest result:** passed locally in Chromium (December 17, 2026).
@@ -79,9 +79,9 @@ Source: [`test_human_error.py`](../../tests/site/test_human_error.py) · [All pa
 
 - **Checks:** 10,000 days of leave shows "Should be less than 10000".
 - **Why it matters:** an extra zero would give someone years of leave.
-- **Pass means:** the limit is enforced.
+- **Pass means:** the form points out the number.
 - **Fail means:** any number of days can be granted.
-- **Limits:** the limit is far above what anyone needs, so most slips would still be accepted.
+- **Limits:** it checks the form's message and doesn't try to save. The limit is far above what anyone needs, so most slips would still be accepted.
 - **Latest result:** passed locally in Chromium (December 17, 2026).
 
 ### An entitlement can't drop below the days used
@@ -184,7 +184,7 @@ Source: [`test_human_error.py`](../../tests/site/test_human_error.py) · [All pa
 
 `test_two_half_days_make_one_day` · TC-ERR-017 · REQ-18.4
 
-- **Checks:** with one day left, a morning is accepted, the same morning is refused, and the afternoon is accepted.
+- **Checks:** with one day left, a morning is accepted, the same morning is refused, the afternoon is accepted, and nothing is left for the next day.
 - **Why it matters:** half days are easy to book twice.
 - **Pass means:** the halves fit together and can't overlap.
 - **Fail means:** half days are double-booked or miscounted.
@@ -249,10 +249,10 @@ Source: [`test_human_error.py`](../../tests/site/test_human_error.py) · [All pa
 `test_nobody_can_be_their_own_supervisor` · TC-ERR-023 · REQ-18.7
 
 - **Checks:** typing a person's own name as their supervisor finds no match.
-- **Why it matters:** they could approve their own leave.
+- **Why it matters:** the person who checks the work should be someone else.
 - **Pass means:** the form doesn't offer the choice.
 - **Fail means:** people can supervise themselves.
-- **Limits:** it checks the form, not the API.
+- **Limits:** it checks the form. Tried by hand, the API did accept it, but then refused to let that person approve their own leave.
 - **Latest result:** passed locally in Chromium (December 17, 2026).
 
 ### Two people can't supervise each other

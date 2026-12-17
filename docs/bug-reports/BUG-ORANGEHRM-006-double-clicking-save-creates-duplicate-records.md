@@ -85,4 +85,4 @@ New
 
 **Suggested fix:** ignore Save while a save is running. For money, also have the server refuse a repeat of the same request.
 
-**Impact:** an employee can be paid twice for one expense unless the approver notices. Duplicate people and candidates have to be found and deleted by hand. Records with a unique value are safe: an employee with an Employee Id is saved once, and so is a leave request.
+**Impact:** an employee can be paid twice for one expense unless the approver notices. Duplicate people and candidates have to be found and deleted by hand. An employee with an Employee Id was saved only once, because the ID must be unique. Leave was booked only once, because the second request overlaps the first.

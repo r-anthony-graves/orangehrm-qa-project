@@ -54,7 +54,7 @@ Medium
 
 ## Expected Result
 
-The import names the row and the value it couldn't read, as it does for a missing last name.
+The import reports the row, as it does when the last name is missing. Naming the value as well would help.
 
 ## Actual Result
 

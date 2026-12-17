@@ -1,7 +1,8 @@
 """Human error: what OrangeHRM does with the ordinary mistakes busy people make.
 
 Each test asks whether a mistake is prevented, pointed out, or can be undone. Known defects are strict expected
-failures. They accept only a failed check, so a broken step isn't mistaken for the defect.
+failures that accept only ``KnownDefect``, which a test raises at its last check. A broken step or a failed clean-up
+therefore still fails.
 """
 
 from __future__ import annotations
@@ -23,8 +24,12 @@ pytestmark = [pytest.mark.e2e, pytest.mark.regression]
 ADMIN_ROLE = 1
 
 
+class KnownDefect(Exception):
+    """OrangeHRM did the wrong thing this test is about."""
+
+
 def known_defect(number: int, problem: str) -> pytest.MarkDecorator:
-    return pytest.mark.xfail(strict=True, raises=AssertionError, reason=f"BUG-ORANGEHRM-{number:03}: {problem}")
+    return pytest.mark.xfail(strict=True, raises=KnownDefect, reason=f"BUG-ORANGEHRM-{number:03}: {problem}")
 
 
 def monday(year: int) -> date:
@@ -37,10 +42,15 @@ def _employees(api, text: str) -> list[dict[str, Any]]:
     return get_json(api, "pim/employees", nameOrId=text, limit=0)["data"]
 
 
+def _remove_all(api, path: str, ids: list[int]) -> None:
+    if ids:
+        remove(api, path, *ids)
+
+
 @pytest.fixture
 def new_name(api_admin, undo, unique_suffix) -> str:
     """A first name for an employee added through a form. Everyone found by it is deleted afterwards."""
-    undo.append(lambda: [remove(api_admin, "pim/employees", e["empNumber"]) for e in _employees(api_admin, unique_suffix)])
+    undo.append(lambda: _remove_all(api_admin, "pim/employees", [e["empNumber"] for e in _employees(api_admin, unique_suffix)]))
     return f"Slip{unique_suffix}"
 
 
@@ -89,7 +99,7 @@ def _twice_candidate(get: Callable[[str], Any]) -> int:
     def found() -> list[int]:
         return [c["id"] for c in get_json(api, "recruitment/candidates", limit=0)["data"] if c["firstName"] == name]
 
-    get("undo").append(lambda: [remove(api, "recruitment/candidates", number) for number in found()])
+    get("undo").append(lambda: _remove_all(api, "recruitment/candidates", found()))
     form = BasePage(page).go("recruitment/addCandidate")
     page.get_by_placeholder("First Name").fill(name)
     page.get_by_placeholder("Last Name").fill("Mistake")
@@ -145,9 +155,9 @@ def _twice_expense(get: Callable[[str], Any]) -> int:
 ])
 def test_double_click_adds_one_record(request, save_twice):
     saved = save_twice(request.getfixturevalue)
-    if not saved:
-        raise RuntimeError("nothing was saved, so this says nothing about duplicates")
-    assert saved == 1, f"one double-click saved {saved} records"
+    assert saved, "nothing was saved, so this says nothing about duplicates"
+    if saved > 1:
+        raise KnownDefect(f"one double-click saved {saved} records")
 
 
 def test_double_click_adds_one_employee_with_an_id(logged_in_page, api_admin, new_name, unique_suffix):
@@ -209,7 +219,9 @@ def test_birth_date_in_the_future_is_refused(logged_in_page, api_admin, hire):
     form.click_button("Save")
     _answer(logged_in_page)
     stored = get_json(api_admin, f"pim/employees/{number}/personal-details")["data"]["birthday"]
-    assert stored != later.isoformat(), "a birth date one year ahead was saved"
+    if stored == later.isoformat():
+        raise KnownDefect("a birth date one year ahead was saved")
+    assert stored is None
 
 
 def test_entitlement_over_the_limit_is_refused(logged_in_page):
@@ -261,7 +273,8 @@ def test_emoji_in_a_name_is_handled(logged_in_page, new_name, unique_suffix):
     """Saving it or refusing it with a clear message are both fine. An unexpected error isn't."""
     _add_employee_form(logged_in_page, f"{new_name}😀", unique_suffix).click_button("Save")
     _answer(logged_in_page)
-    expect(logged_in_page.get_by_text("Unexpected Error Occurred")).to_have_count(0, timeout=1000)
+    if logged_in_page.get_by_text("Unexpected Error Occurred").count():
+        raise KnownDefect("the server failed instead of saving the name or refusing it")
 
 
 @pytest.mark.admin_tasks
@@ -331,7 +344,7 @@ def test_leave_balance_is_the_limit(on_leave):
 
 @pytest.mark.employee
 def test_weekends_do_not_use_leave(on_leave):
-    _, page = on_leave(5)
+    _, page = on_leave(10)  # the list also shows the balance, which must not be 2.00 whatever is counted
     friday = monday(date.today().year) + timedelta(days=4)
     _apply(page, ACCEPTED, friday, friday + timedelta(days=3))
     expect(_my_leave(page)).to_contain_text("2.00")
@@ -347,7 +360,7 @@ def test_weekend_only_leave_is_refused(on_leave):
 @pytest.mark.employee
 def test_holidays_do_not_use_leave(on_leave, create, unique_suffix):
     """The holiday is in September, so it can't change the June leave of tests running at the same time."""
-    _, page = on_leave(5)
+    _, page = on_leave(10)  # the list also shows the balance, which must not be 2.00 whatever is counted
     wednesday = date(date.today().year, 9, 8)
     wednesday += timedelta(days=(2 - wednesday.weekday()) % 7)
     create("leave/holidays", name=f"Holiday {unique_suffix}", date=wednesday.isoformat(), recurring=False, length=0)
@@ -365,6 +378,7 @@ def test_two_half_days_make_one_day(on_leave):
     LeavePage(page).click_button("Apply")
     expect(page.get_by_text("Overlapping Leave Request(s) Found")).to_be_visible()
     _apply(page, ACCEPTED, day, half="Half Day - Afternoon")
+    _apply(page, TOO_MUCH, day + timedelta(days=1))
     expect(_my_leave(page)).to_have_count(2)
 
 
@@ -431,7 +445,9 @@ def test_saving_from_an_old_screen_keeps_the_other_change(logged_in_page, api_ad
     _answer(old)
 
     stored = get_json(api_admin, f"pim/employees/{employee.number}/personal-details")["data"]
-    assert stored["middleName"] == "Newname", "the employee's own change was erased"
+    assert stored["drivingLicenseNo"] == "X123"
+    if stored["middleName"] != "Newname":
+        raise KnownDefect("the employee's own change was erased")
 
 
 @pytest.mark.employee
@@ -548,7 +564,13 @@ def test_import_refuses_a_missing_column(logged_in_page, api_admin, csv_columns,
 @known_defect(8, "an import drops values it can't read and reports success")
 @pytest.mark.parametrize("column, value", [("date_of_birth", "2026-13-45"), ("gender", "Femail")],
                          ids=["impossible-birth-date", "misspelled-gender"])
-def test_import_reports_values_it_cannot_read(logged_in_page, csv_columns, new_name, column, value):
+def test_import_reports_values_it_cannot_read(logged_in_page, api_admin, csv_columns, new_name, column, value):
     said = import_file(logged_in_page, ",".join(csv_columns),
                        csv_row(csv_columns, first_name=new_name, last_name="Mistake", **{column: value}))
-    assert "Failed" in said, f"the import only said: {said!r}"
+    if "Failed" in said:
+        return  # reported, as it should be
+    assert "1 Record Successfully Imported" in said
+    number = _employees(api_admin, new_name)[0]["empNumber"]
+    stored = get_json(api_admin, f"pim/employees/{number}/personal-details")["data"]
+    assert stored["birthday"] is None and stored["gender"] is None
+    raise KnownDefect(f"{value} was left out, and the import only said: {said!r}")
