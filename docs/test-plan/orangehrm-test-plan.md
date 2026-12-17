@@ -2,261 +2,141 @@
 
 ## Document Purpose
 
-This test plan defines the testing strategy for the OrangeHRM QA portfolio project. It explains what will be tested, how testing will be performed, what evidence will be captured, and how test artifacts are organized.
-
----
+This plan says what is tested in OrangeHRM, how, where, and what is left out. The [testing process page](https://github.com/r-anthony-graves/orangehrm-qa-project/blob/master/README.md#testing-process) shows how it connects to the user stories, test cases and results.
 
 ## Project Overview
 
-The project validates key workflows in the OrangeHRM demo application using a mix of manual QA documentation and automated browser checks.
+OrangeHRM is an open-source HR system. The project tests OrangeHRM 5.9.1 through its browser screens and its REST API, with automated tests backed by written requirements and test cases.
 
-Application under test:
-
-`https://opensource-demo.orangehrmlive.com`
-
-Primary tools:
-
-- Python
-- pytest
-- Playwright
-- pytest-html
-- PyCharm
-
----
+Tools: Python, pytest, Playwright, pytest-html and Postman.
 
 ## Test Objectives
 
-- Confirm that core OrangeHRM workflows behave as expected.
-- Validate login, logout, navigation, form validation, and module access.
-- Capture screenshot evidence for each mapped requirement.
-- Maintain traceability between requirements, scenarios, test cases, evidence, and defects.
-- Produce portfolio-ready QA documentation and automation artifacts.
-
----
+- Confirm that each business task works from start to finish, such as hiring a person or approving leave.
+- Confirm that people see and change only what their role allows.
+- Confirm that wrong or missing input is refused, and nothing is saved.
+- Find defects, and report them so that someone else can reproduce them.
+- Keep every requirement linked to its test cases, results and defects.
 
 ## Scope
 
-## In Scope
+### In Scope
 
-- Login and authentication
-- Invalid login handling
-- Required-field validation
-- Dashboard loading
-- Main navigation menu access
-- PIM module access and employee form validation
-- Admin module access and user form validation
-- Leave module access and apply leave page evidence
-- Recruitment module access and add candidate page evidence
-- My Info module access
-- UI layout and button/link checks
-- Logout and restricted-access behavior
-- Screenshot evidence grouped by requirement
-- REST API checks: authentication, response contract, input validation, data integrity and role-based access (functional authorization checks, not penetration testing). Read-only against the public demo; changes and role checks only against a local instance
+- All 12 modules: Admin, PIM, Leave, Time, Recruitment, My Info, Performance, Dashboard, Directory, Maintenance, Claim and Buzz
+- Signing in and out, and refused access
+- Every role: administrator, supervisor, employee, project admin, hiring manager, interviewer and reviewer
+- Required fields, formats, limits and duplicate records
+- The REST API: sign-in, response format, validation, data changes and role limits
 
-## Out of Scope
+### Out of Scope
 
-- Performance testing
-- Security penetration testing
-- Database validation
-- Mobile app testing
+- Performance and load testing
+- Penetration testing. Role checks are functional, and don't look for ways to break in.
+- Direct checks of the database
+- Mobile apps
 - Paid OrangeHRM features
-- Permanent data changes that cannot be cleaned up safely
-
----
+- Email, LDAP sign-in and team-chat notifications, which need other servers. At most, their forms are checked.
 
 ## Test Approach
 
-Testing uses a risk-based approach. High-priority workflows such as login, logout, required-field validation, employee management, and admin user management receive the most attention.
+Testing is based on risk. Work that affects people's pay, leave, personal data or access gets the deepest tests, including what must be refused.
 
-Automated tests are used for repeatable browser checks and screenshot capture. Manual documentation supports requirements analysis, test case design, exploratory testing, defect reporting, and traceability.
-
-Some evidence tests intentionally stop at page access, form display, or validation states instead of saving records. This keeps the public OrangeHRM demo environment clean and avoids unnecessary test data.
-
----
+- **Through the browser,** tests do a task the way a person would, then check the outcome, often as a second person. For example, an employee asks for leave, a supervisor approves it, and the employee sees it approved.
+- **Through the API,** tests check rules that are slow or impossible to check on screen, such as every combination of role and record.
+- **Each test makes its own data** and removes it afterwards, so tests don't depend on each other.
+- **A known defect keeps its failing test.** The test is marked as an expected failure, and reports it when the defect is fixed.
 
 ## Test Types
 
-| Test Type | Purpose |
+| Test type | Purpose |
 |---|---|
-| Functional Testing | Confirm user workflows such as login, navigation, and logout. |
-| Negative Testing | Confirm invalid inputs are handled correctly. |
-| Validation Testing | Confirm required field and invalid data messages appear. |
-| UI Testing | Review layout, readability, and page consistency. |
-| Regression Testing | Re-run automated tests after changes to confirm existing behavior still works. |
-| Evidence Capture | Store screenshots for each requirement and test case mapping. |
-
----
+| Functional | Confirm that a task works and its result is saved. |
+| Negative and validation | Confirm that wrong or missing input is refused with a clear message. |
+| Boundary | Check values at the edge of what's allowed. |
+| Security | Check sign-in, refused access and role limits. |
+| Navigation and UI | Confirm that every screen opens and shows the right controls. |
+| Regression | Run the whole suite again after a change. |
+| Exploratory | Look for problems without a script, guided by [charters](../exploratory-testing/exploratory-charters.md). |
 
 ## Test Environment
 
-| Item | Details |
-|---|---|
-| Application | OrangeHRM Demo |
-| URL | `https://opensource-demo.orangehrmlive.com` |
-| Browser | Chromium by default |
-| Operating System | Windows |
-| Language | Python |
-| Test Runner | pytest |
-| Browser Automation | Playwright |
-| Report Tool | pytest-html |
+| Target | Used for | Data |
+|---|---|---|
+| Local OrangeHRM 5.9.1 on Windows 11 | Every test. This is the main target. | Prepared accounts and records |
+| OrangeHRM's public demo | Read-only checks. Tests that change data are skipped there. | Shared by everyone, so it can change at any time |
 
-Default test credentials:
+The full suite runs in Chromium. The core browser tests also ran in Firefox and WebKit. The full-site tests have only been run in Chromium.
 
-| Field | Value |
-|---|---|
-| Username | `Admin` |
-| Password | `admin123` |
+Sign-in details come from a local `.env` file that is never committed. Without it, the tests use the demo's published account.
 
-Credentials can be overridden using environment variables in a local `.env` file.
+## Test Organization
 
----
+Every test belongs to one group, named after the role whose work it checks, so a small part can be run on its own. See [Run by role](../test-execution/run-options.md#run-by-role).
 
 ## Entry Criteria
 
-- Project dependencies are installed.
-- Playwright browser binaries are installed.
-- OrangeHRM demo site is reachable.
-- Test credentials are available.
-- Requirements and test cases are documented.
-- Test data needs are understood before running workflows that create or update records.
-
----
+- OrangeHRM is running, and its sign-in page opens.
+- The Python packages and Playwright's browsers are installed.
+- For the full suite, the [prepared data](../database/seed-data.md) is loaded with `scripts/seed_local_data.py`.
+- Each requirement has acceptance criteria and at least one test case.
 
 ## Exit Criteria
 
-- Planned test cases have been executed or marked with a clear status.
-- Screenshot evidence has been captured for mapped requirements.
-- HTML test report has been generated.
-- Failed tests have related notes or defect reports.
-- Traceability matrix is updated with execution status and evidence paths.
-- Test execution summary is completed.
-
----
+- Every test case has a result: passed, failed or not verified.
+- Every failure has a defect report, or is explained and fixed.
+- Any test that needed a retry has been looked at.
+- The traceability matrix and execution summary match the last run.
 
 ## Test Execution
 
-Install dependencies:
+Start OrangeHRM ([setup](../test-execution/local-setup.md)), then run everything from the repository root:
 
 ```powershell
-python -m pip install -r requirements.txt
-python -m playwright install
+python -m pytest -n 4 --dist loadgroup
 ```
 
-Run all tests:
+Run one role's tests:
 
 ```powershell
-python -m pytest
+python -m pytest -m employee -n 4 --dist loadgroup
 ```
 
-Run only requirement evidence screenshots:
+To choose tests by name and watch them run, use the [test runner page](../test-execution/test-runner.md). All options are in [run options](../test-execution/run-options.md).
 
-```powershell
-python -m pytest tests/test_requirement_screenshots.py
-```
+## Test Evidence
 
-Run one test file:
+| Path | What it holds |
+|---|---|
+| `artifacts/reports/` | The HTML and JUnit reports of the last run |
+| `artifacts/screenshots/` | A screenshot of each failure |
+| `evidence/screenshots/` | Screenshots taken for a requirement, in a folder named after it |
 
-```powershell
-python -m pytest tests/test_login.py
-```
-
----
-
-## Artifact Guide
-
-The project creates two main categories of artifacts: automation artifacts and QA evidence.
-
-## Automation Artifacts
-
-Automation artifacts are generated by pytest and Playwright during test execution. They are useful for debugging and reviewing automated test results.
-
-| Path | Created By | Purpose |
-|---|---|---|
-| `artifacts/reports/orangehrm_report.html` | pytest-html | Self-contained HTML test report showing pass/fail results. |
-| `artifacts/test-results/` | Playwright/pytest | Runtime files created during browser test execution. |
-| `artifacts/screenshots/` | Failure screenshot fixture | Screenshots captured automatically when a test fails. |
-
-## QA Evidence Artifacts
-
-QA evidence artifacts are portfolio-facing files that support the requirements and traceability matrix.
-
-| Path | Created By | Purpose |
-|---|---|---|
-| `evidence/screenshots/<Requirement ID>/` | Requirement screenshot helper | Requirement-based screenshot evidence. |
-| `evidence/screen-recordings/` | Manual tester | Optional screen recordings for manual test evidence. |
-
-Requirement screenshot example:
-
-```text
-evidence/screenshots/REQ-1.1/tc-login-001_dashboard_after_valid_login_YYYYMMDD_HHMMSS.png
-```
-
-The folder name identifies the requirement. The file name identifies the test case, screen state, and capture timestamp.
-
----
+These files are created by each run and aren't committed.
 
 ## Test Deliverables
 
-- Requirements document
-- Project scope
-- Test plan
-- Jira-style epics, user stories, and acceptance criteria
-- Test scenarios
-- Test cases
-- Requirements traceability matrix
-- Bug report template
-- Exploratory testing charters
-- Test execution summary
-- HTML automation report
-- Requirement-based screenshot evidence
-
----
-
-## Roles and Responsibilities
-
-| Role | Responsibility |
-|---|---|
-| QA Tester | Designs and executes test cases, captures evidence, reports defects. |
-| QA Reviewer | Reviews test coverage, traceability, and execution summary. |
-| Automation Tester | Maintains Playwright/pytest automation and screenshot capture. |
-
----
+- [Requirements](../requirements/orangehrm-requirements.md) with user stories and acceptance criteria
+- [Test scenarios](../test-scenarios/test-scenarios.md) and [test cases](../test-cases/orangehrm-test-cases.md)
+- [Traceability matrix](../traceability/requirements-traceability-matrix.md)
+- [Execution summary](../test-execution/test-execution-summary.md)
+- [Defect reports](../bug-reports/README.md)
+- [Test knowledge base](../knowledge-base/README.md), which explains each test and its limits
+- The testing process page, built from these documents
 
 ## Risks and Mitigations
 
 | Risk | Mitigation |
 |---|---|
-| OrangeHRM demo site is unavailable or slow. | Re-run tests later and document blocked status if needed. |
-| Demo data changes between runs. | Prefer validation and navigation checks over permanent data changes. |
-| UI text or selectors change. | Update page objects and locators when the application changes. |
-| Application Control blocks executable shims. | Run tools through Python module commands, such as `python -m pytest`. |
-| Screenshots become hard to trace. | Store evidence under requirement folders and include test case IDs in filenames. |
-
----
+| The public demo is slow, down or changed by someone else. | Use local OrangeHRM as the main target, and only read from the demo. |
+| A test leaves data behind and disturbs another. | Each test removes what it made, even when it fails. |
+| A screen changes and many tests break. | Shared page objects hold the screen details, so one fix is enough. |
+| A retry hides a real problem. | Retries are counted, and their causes are looked into. |
+| A test passes without proving much. | The knowledge base states each test's limits. New checks are tried against a planted fault. |
 
 ## Defect Management
 
-Defects should be documented using:
+Each defect gets a report in `docs/bug-reports/` with steps to reproduce, expected and actual results, severity, and the requirement and test case it belongs to. Its test stays in the suite as an expected failure until the defect is fixed.
 
-`docs/bug-reports/orangehrm-bug-report-template.md`
+## Roles and Responsibilities
 
-Each defect should include:
-
-- Defect ID
-- Related requirement ID
-- Related test case ID
-- Steps to reproduce
-- Expected result
-- Actual result
-- Screenshot or evidence path
-- Severity and priority
-- Status
-
----
-
-## Approval
-
-| Name | Role | Approval Date |
-|---|---|---|
-|  | QA Tester |  |
-|  | QA Reviewer |  |
+This is a one-person project. Ray Graves wrote the requirements, test cases and tests, ran them, and reported the defects. No second person has reviewed the layout screenshots, so that test case is marked "Not verified".

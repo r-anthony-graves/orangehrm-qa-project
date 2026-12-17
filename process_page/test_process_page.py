@@ -16,6 +16,7 @@ from process_page.documents import (
     ROOT, Case, Defect, Documents, DocumentError, Knowledge, Requirement, Row, Scenario, Totals, load, read_cases, read_matrix,
     read_requirements,
 )
+from process_page.markup import inline, to_html
 from process_page.trace import GITHUB, link
 
 REQUIREMENT = """# Epic 9: User Interface
@@ -325,3 +326,50 @@ def test_real_results(real):
         ("US-PIM-005", "TC-SITE-019", "BUG-ORANGEHRM-003"), ("US-API-003", "TC-API-024", "BUG-ORANGEHRM-002"),
         ("US-SITE-002", "TC-SITE-121", None)]
     assert (data["totals"]["stories"], data["totals"]["tests"], data["totals"]["defects"]) == (58, 175, 5)
+
+
+# --- showing the test plan ---
+DOC = ROOT / "docs/test-plan/orangehrm-test-plan.md"
+
+
+def test_text_is_escaped():
+    assert inline("a < b & `</script>`", DOC, ROOT) == "a &lt; b &amp; <code>&lt;/script&gt;</code>"
+
+
+def test_bold_and_code_are_kept():
+    assert inline("**Never** run `a ** b` here", DOC, ROOT) == "<strong>Never</strong> run <code>a ** b</code> here"
+
+
+@pytest.mark.parametrize("target, address", [
+    ("../traceability/requirements-traceability-matrix.md", GITHUB + "docs/traceability/requirements-traceability-matrix.md"),
+    ("../test-execution/run-options.md#run-by-role", GITHUB + "docs/test-execution/run-options.md#run-by-role"),
+    ("https://www.orangehrm.com/", "https://www.orangehrm.com/"),
+])
+def test_links_are_turned_into_public_addresses(target, address):
+    assert inline(f"See [it]({target}).", DOC, ROOT) == f'See <a href="{address}">it</a>.'
+
+
+@pytest.mark.parametrize("target", ["javascript:alert(1)", "http://www.orangehrm.com/", "https://example.com", "https://www.orangehrm.com.example.com/",
+                                    "//example.com", "../no-such-file.md", "../../../outside.md"])
+def test_other_addresses_are_refused(target):
+    with pytest.raises(DocumentError, match="link"):
+        inline(f"[x]({target})", DOC, ROOT)
+
+
+def test_headings_lists_tables_and_code():
+    text = "# Plan\n\nOne\ntwo.\n\n- a\n- **b**\n\n1. c\n\n| H |\n|---|\n| <x> |\n\n---\n\n```powershell\na < b\n\n# c\n```\n"
+    assert to_html(text, DOC, ROOT) == (
+        "<h2>Plan</h2>\n<p>One two.</p>\n<ul><li>a</li><li><strong>b</strong></li></ul>\n<ol><li>c</li></ol>\n"
+        '<div class="scroll"><table><thead><tr><th>H</th></tr></thead><tbody><tr><td>&lt;x&gt;</td></tr></tbody></table></div>\n'
+        "<pre><code>a &lt; b\n\n# c</code></pre>")
+
+
+@pytest.mark.parametrize("text", ["<b>x</b>", "![x](y.png)", "- a\n  - b", "> quote", "```\nnever closed"])
+def test_unsupported_formatting_is_refused_with_its_line(text):
+    with pytest.raises(DocumentError, match="orangehrm-test-plan.md, line [34]"):
+        to_html("Fine.\n\n" + text, DOC, ROOT)
+
+
+def test_the_real_test_plan_can_be_shown(real):
+    html = to_html(real.plan, DOC, ROOT)
+    assert "<h3>Test Approach</h3>" in html and "Jira" not in html and "5.9.1" in html
