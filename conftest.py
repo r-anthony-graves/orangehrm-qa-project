@@ -15,13 +15,14 @@ from playwright.sync_api import APIRequestContext, Playwright
 
 from pages.dashboard_page import DashboardPage
 from pages.login_page import LoginPage
-from utils import screenshot_helper
+from utils import playwright_guard, screenshot_helper
 from utils.api_client import API, ApiLoginError, is_local, open_session
 
 
 logger = logging.getLogger(__name__)
 
 load_dotenv()
+playwright_guard.install()
 
 SEED_SCRIPT = Path(__file__).resolve().parent / "scripts" / "seed_local_data.py"
 SCREENSHOT_DIR = Path("artifacts/screenshots")
@@ -179,6 +180,12 @@ def logged_in_page(new_context, mock_data, _cached_login_state):
 
     yield page
     context.close()
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_runtest_setup(item):
+    """Start this test (or retry) with a new browser if the previous driver died."""
+    playwright_guard.restart_if_dead(item)
 
 
 def _capture_failure_screenshot(item):
