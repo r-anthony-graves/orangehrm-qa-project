@@ -16,6 +16,12 @@ Automated browser and API tests for [OrangeHRM](https://www.orangehrm.com/), an 
 
 Each expected failure is a test for one of the defects below. If a defect is fixed, its test reports it.
 
+## Test runner
+
+I also built a local web page for choosing tests by plain-English name, running them and watching the results arrive. It starts with `python -m runner`. [How it works](docs/test-execution/test-runner.md)
+
+[![The test runner page during a run: 6 of 18 results are in, and tests are marked Passed, Running or Waiting](docs/test-execution/images/test-runner.png)](docs/test-execution/test-runner.md)
+
 ## Defects found
 
 | Defect | Severity |
@@ -35,7 +41,7 @@ Each expected failure is a test for one of the defects below. If a defect is fix
 | Access control | [API tests for each role](docs/knowledge-base/api-roles.md) and [screens blocked by role](docs/knowledge-base/site-wide-checks.md#employees-cant-open-administrator-screens-by-address) |
 | What each test checks, and what it doesn't prove | [Test knowledge base](docs/knowledge-base/README.md) |
 | Requirements linked to tests and results | [Traceability matrix](docs/traceability/requirements-traceability-matrix.md) |
-| Test code | [Full-site tests](tests/site/), [API tests](tests/api/) and [page objects](pages/) |
+| Test code | [Full-site tests](tests/site/), [API tests](tests/api/), [page objects](pages/) and the [test runner](runner/) |
 
 ## Try it
 
