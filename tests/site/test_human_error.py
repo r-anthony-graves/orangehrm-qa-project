@@ -20,6 +20,8 @@ from utils.api_client import API, expect_status, get_json
 
 pytestmark = [pytest.mark.e2e, pytest.mark.regression]
 
+ADMIN_ROLE = 1
+
 
 def known_defect(number: int, problem: str) -> pytest.MarkDecorator:
     return pytest.mark.xfail(strict=True, raises=AssertionError, reason=f"BUG-ORANGEHRM-{number:03}: {problem}")
@@ -446,3 +448,107 @@ def test_disabled_account_is_signed_out(logged_in_page, hire, sign_in):
 
     page.goto("/web/index.php/pim/viewMyDetails")
     page.wait_for_url("**/auth/login")
+
+
+# --- 18.7 the wrong person or button ---
+def _supervisor_options(page: Page, employee: Person, typed: str):
+    """What the form offers when this text is typed as the employee's supervisor."""
+    form = BasePage(page).go(f"pim/viewReportToDetails/empNumber/{employee.number}")
+    page.get_by_role("button", name="Add").first.click()
+    with page.expect_response(lambda r: "/api/v2/pim/employees" in r.url and typed in r.url):
+        form.field("Name").locator("input").press_sequentially(typed, delay=30)
+    return page.get_by_role("option")
+
+
+def test_nobody_can_be_their_own_supervisor(logged_in_page, hire):
+    person = hire()
+    expect(_supervisor_options(logged_in_page, person, person.first)).to_have_text("No Records Found")
+
+
+def test_supervisors_cannot_form_a_circle(logged_in_page, hire):
+    boss, stranger = hire(), hire()
+    report = hire(supervisor=boss)
+    expect(_supervisor_options(logged_in_page, boss, stranger.first)).to_contain_text(stranger.name)
+    expect(_supervisor_options(logged_in_page, boss, report.first)).to_have_text("No Records Found")
+
+
+@pytest.mark.admin_tasks
+def test_own_account_cannot_be_deleted(api_admin, hire, sign_in, unique_suffix):
+    admin = hire()
+    admin = Person(admin.number, admin.first, admin.last, f"admin.{unique_suffix}", f"Temp-{unique_suffix}-Pw1!")
+    expect_status(api_admin.post(f"{API}/admin/users", data={
+        "username": admin.username, "password": admin.password, "status": True, "userRoleId": ADMIN_ROLE,
+        "empNumber": admin.number}), 200)
+    users = AdminPage(sign_in(admin))
+    users.open_users()
+    users.search_username(admin.username)
+    expect(users.rows()).to_have_count(1)
+    users.click_row_icon(admin.username, "bi-trash")
+    users.verify_toast("Cannot be deleted")
+    sign_in(admin)
+
+
+def test_deleted_job_title_stays_on_the_employee(logged_in_page, api_admin, hire, create, unique_suffix):
+    title, person = create("admin/job-titles", title=f"Job {unique_suffix}", description="", note=""), hire()
+    expect_status(api_admin.put(f"{API}/pim/employees/{person.number}/job-details", data={"jobTitleId": title["id"]}), 200)
+    titles = BasePage(logged_in_page).go("admin/viewJobTitleList")
+    titles.click_row_icon(title["title"], "bi-trash")
+    titles.confirm_delete()
+    job = BasePage(logged_in_page).go(f"pim/viewJobDetails/empNumber/{person.number}")
+    expect(job.field("Job Title")).to_contain_text(title["title"])
+
+
+# --- 18.8 the wrong file ---
+@pytest.fixture
+def csv_columns(api_admin) -> list[str]:
+    """The columns OrangeHRM expects, from the sample file it offers for download."""
+    return api_admin.get("/web/index.php/pim/sampleCsvDownload").text().splitlines()[0].split(",")
+
+
+def csv_row(columns: list[str], **values: str) -> str:
+    unknown = values.keys() - set(columns)
+    if unknown:
+        raise RuntimeError(f"OrangeHRM's sample file has no column {unknown}")
+    return ",".join(values.get(column, "") for column in columns)
+
+
+def import_file(page: Page, *lines: str) -> str:
+    """Import a CSV file and return what OrangeHRM says about it."""
+    BasePage(page).go("pim/pimCsvImport")
+    page.locator("input[type=file]").set_input_files(
+        {"name": "people.csv", "mimeType": "text/csv", "buffer": "\n".join((*lines, "")).encode()})
+    page.get_by_role("button", name="Upload").click()
+    answer = page.get_by_role("dialog").or_(page.locator(".oxd-toast")).first
+    answer.wait_for()
+    return answer.inner_text()
+
+
+def test_import_names_the_failing_row(logged_in_page, api_admin, csv_columns, new_name):
+    said = import_file(logged_in_page, ",".join(csv_columns), csv_row(csv_columns, first_name=new_name, last_name="Good"),
+                       csv_row(csv_columns, first_name=f"{new_name}b"))  # no last name
+    assert "1 Record Successfully Imported" in said and "1 Record Failed to Import" in said
+    assert said.split("Failed Rows")[1].split()[0] == "3"
+    assert [e["lastName"] for e in _employees(api_admin, new_name)] == ["Good"]
+
+
+def test_import_refuses_the_same_person_twice(logged_in_page, api_admin, csv_columns, new_name, unique_suffix):
+    row = csv_row(csv_columns, first_name=new_name, last_name="Mistake", employee_id=unique_suffix)
+    said = import_file(logged_in_page, ",".join(csv_columns), row, row)
+    assert "1 Record Failed to Import" in said
+    assert len(_employees(api_admin, new_name)) == 1
+
+
+def test_import_refuses_a_missing_column(logged_in_page, api_admin, csv_columns, new_name):
+    short = csv_columns[:-1]
+    said = import_file(logged_in_page, ",".join(short), csv_row(short, first_name=new_name, last_name="Mistake"))
+    assert "The CSV File Is Not Valid" in said
+    assert _employees(api_admin, new_name) == []
+
+
+@known_defect(8, "an import drops values it can't read and reports success")
+@pytest.mark.parametrize("column, value", [("date_of_birth", "2026-13-45"), ("gender", "Femail")],
+                         ids=["impossible-birth-date", "misspelled-gender"])
+def test_import_reports_values_it_cannot_read(logged_in_page, csv_columns, new_name, column, value):
+    said = import_file(logged_in_page, ",".join(csv_columns),
+                       csv_row(csv_columns, first_name=new_name, last_name="Mistake", **{column: value}))
+    assert "Failed" in said, f"the import only said: {said!r}"
