@@ -73,6 +73,7 @@ orangehrm-pycharm-qa-project/
 │   ├── api/                    # API tests (no browser): auth, contract, validation, CRUD, roles
 │   └── site/                   # Full-site browser tests for every module (local OrangeHRM only)
 ├── postman/                    # Postman collections (local suites, plus a read-only demo smoke for Postman cloud), specs, environments
+├── runner/                     # Test runner page: choose, run and watch tests in a browser (python -m runner)
 ├── utils/                      # Screenshot/helper functions
 ├── artifacts/                  # Automation outputs
 │   ├── screenshots/
@@ -179,6 +180,8 @@ Or use the PyCharm terminal:
 python -m pytest -n 4 --dist loadgroup               # every test
 python -m pytest -m employee -n 4 --dist loadgroup   # one role
 ```
+
+To choose and watch tests in a browser instead, use the [test runner page](docs/test-execution/test-runner.md): `python -m runner`.
 
 [Run by role](docs/test-execution/run-options.md#run-by-role) lists the groups and how long each takes.
 
