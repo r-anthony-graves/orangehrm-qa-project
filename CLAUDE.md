@@ -19,6 +19,7 @@ python -m playwright install
 
 python -m pytest -n 4 --dist loadgroup            # full suite, local OrangeHRM (chromium)
 python -m pytest                                  # same, one test at a time
+python -m pytest -m employee -n 4 --dist loadgroup  # one role group; see "Role groups" below
 python -m pytest -m smoke                          # marker subset: smoke | regression | e2e | evidence
 python -m pytest tests/test_login.py::test_valid_login   # single test
 python -m pytest -n 3                              # parallel (pytest-xdist); see note below
@@ -29,7 +30,7 @@ Local test data (local stack only, never the public demo): `python scripts/seed_
 
 Outputs land in `artifacts/reports/` (HTML report `orangehrm_report.html` + `junit.xml`). Browser/markers/report/tracing are all configured in `pytest.ini` `addopts` — no flags needed for a normal run.
 
-**Use a fixed `-n` count, not `-n auto`, for parallel runs.** This suite exercises the live public OrangeHRM demo rather than a local server, so `-n auto` on a many-core machine launches that many concurrent browsers against the shared demo site and reliably causes `Page.goto` timeouts. `-n 3` (also what CI uses) gets most of the speedup without overloading it. See `docs/test-execution/run-options.md` for the full run-options reference.
+**Use a fixed `-n` count, not `-n auto`, for parallel runs:** `-n 4 --dist loadgroup` locally, `-n 3` against the public demo (also what CI uses). `-n auto` on a many-core machine launches that many browsers at once and reliably causes `Page.goto` timeouts on the demo. See `docs/test-execution/run-options.md` for the full run-options reference.
 
 ## Architecture
 
@@ -44,6 +45,10 @@ Outputs land in `artifacts/reports/` (HTML report `orangehrm_report.html` + `jun
 **Workflow tests** (`tests/test_leave_workflow.py`, marker `e2e`) drive a business task through the UI across two roles and use the API only to pick data and clean it up. They write data, so they use the same guards as the API role tests: `local_only`, `seed_password`, `seed_loaded` and `unique_suffix` live in the root `conftest.py`. Cancel or delete whatever a test creates in a fixture teardown. CI skips them because it targets the public demo.
 
 **Full-site tests** (`tests/site/`, marker `site` applied automatically) cover every module through the browser, local + seeded only. Run them with `python -m pytest -m site -n 4 --dist loadgroup`; `loadgroup` keeps the test that switches Buzz off away from the other Buzz tests, and runs the holiday tests one at a time (see `tests/site/conftest.py`). Simple admin lists are data: add a `Record` to `records.py` or a `Screen` to `screens.py` instead of a new test. For people and records use the `hire`, `sign_in`, `create` and `undo` fixtures, which clean up in reverse order; logged hours outlive a deleted employee and block deleting the project, so timesheet tests use `worker`. A test that changes a shared setting must restore it. Real OrangeHRM defects stay as strict `xfail` tests with a report in `docs/bug-reports/`.
+
+**Role groups.** `tests/conftest.py` puts every test in exactly one group: `signed_out`, `specialist`, `supervisor`, `employee`, `admin_lists`, `admin_screens` or `admin_tasks` (`admin` = the three admin groups). Run one with `python -m pytest -m employee -n 4 --dist loadgroup`. A test that uses `sign_in` or `api_as` needs an explicit marker (the role it is mainly about), or collection fails. A new group also needs a line in `pytest.ini`, `.run/` and `docs/test-execution/run-options.md`.
+
+**Dead browser driver.** `utils/playwright_guard.py` makes Playwright raise instead of looping forever when its driver process dies, and the `pytest_runtest_setup` hook in the root `conftest.py` then restarts it before the retry. It patches Playwright and pytest internals, so re-check it (kill the driver during a test) when upgrading either. Why the driver dies is not known.
 
 **Postman collection** (`postman/collections/OrangeHRM Open Source - REST API v2 docs.postman_collection.json`, Collection v2.1 JSON; keep Postman files as JSON, not YAML) is the REST API v2 reference, one request per operation, each with an expected-result test (shape only). Sign-in is OAuth2 Authorization Code + PKCE; `scripts/seed_local_data.py` creates the public client and logs the id for `{{clientId}}` in `postman/environments/OrangeHRM Local.postman_environment.json`, but the collection's auth settings must be given that id by hand. It contains writes and deletes, so local stack only. Exhaustive role coverage lives in `tests/api/`. A second collection, `OrangeHRM - User Stories.postman_collection.json` (Collection v2.1 JSON, imported into Postman together with `OrangeHRM Local.postman_environment.json`), has one folder per API-testable story (same `US-...` ids as `jira/`); folders sign in through the login form and need `seedPassword` set as a current value only, never saved to the file. A third, `OrangeHRM - API Suite.postman_collection.json`, is a short ordered run (46 requests, folders 01-07, run whole and in order); every check should pass. BUG-ORANGEHRM-001/002 are covered only in `tests/api/`. A fourth, `OrangeHRM - Demo Smoke.postman_collection.json` (19 requests, with `OrangeHRM Demo.postman_environment.json`), is the only one for the public demo and Postman cloud: keep it read-only (GET plus the sign-in form), and never put a private password in its environment. See `docs/test-execution/postman-collections.md`.
 

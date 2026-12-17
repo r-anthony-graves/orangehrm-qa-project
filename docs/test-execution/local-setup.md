@@ -170,6 +170,8 @@ python -m pytest -n 4 --dist loadgroup
 
 Expect **479 passed and 5 xfailed** in Chromium. The five expected failures are [known OrangeHRM defects](../knowledge-base/case-studies.md). Tests that change data clean up after themselves.
 
+This takes about eight minutes. To run a smaller part, [run by role](run-options.md#run-by-role).
+
 The `baseurl:` line at the top of the output still shows the public demo, because it's read from `pytest.ini`. The tests use `BASE_URL` from `.env`.
 
 ## Stop it

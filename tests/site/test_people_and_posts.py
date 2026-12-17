@@ -52,6 +52,7 @@ def _post(page: Page, text: str) -> None:
     expect(_card(page, text)).to_be_visible()
 
 
+@pytest.mark.employee
 def test_post_is_seen_liked_and_commented_on_by_a_colleague(hire, sign_in, unique_suffix):
     text = f"Hello {unique_suffix}"
     author, colleague = sign_in(hire(login=True)), sign_in(hire(login=True))
@@ -70,6 +71,7 @@ def test_post_is_seen_liked_and_commented_on_by_a_colleague(hire, sign_in, uniqu
     expect(_card(author, text).get_by_text("1 Comment", exact=True)).to_be_visible()
 
 
+@pytest.mark.employee
 def test_post_can_be_edited_and_deleted_by_its_author(hire, sign_in, unique_suffix):
     page = sign_in(hire(login=True))
     _post(page, f"Draft {unique_suffix}")

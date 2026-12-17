@@ -28,6 +28,7 @@ def _complete(page: Page) -> None:
     BasePage(page).verify_toast("Successfully")
 
 
+@pytest.mark.supervisor
 def test_performance_review_from_start_to_finish(logged_in_page, api_admin, create, hire, sign_in, unique_suffix):
     """Admin starts a review, the employee rates themselves, and the supervisor rates and closes it."""
     title = create("admin/job-titles", title=f"Job {unique_suffix}", description="", note="")
@@ -95,6 +96,7 @@ def test_review_needs_a_supervisor_relationship(logged_in_page, hire):
     expect(logged_in_page.get_by_text("No Records Found")).to_be_visible()
 
 
+@pytest.mark.supervisor
 def test_tracker_is_created_logged_and_read_by_the_employee(logged_in_page, hire, sign_in, unique_suffix):
     tracker, boss = f"Tracker {unique_suffix}", hire(login=True)
     employee = hire(login=True, supervisor=boss)

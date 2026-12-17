@@ -94,6 +94,7 @@ orangehrm-pycharm-qa-project/
 │   ├── test-execution/
 │   └── exploratory-testing/
 │
+├── .run/                       # PyCharm run configurations, one per role group
 ├── conftest.py                 # Pytest fixtures and failure screenshot hook
 ├── pytest.ini                  # Pytest configuration (markers, reports, browser)
 ├── requirements.txt            # Pinned Python dependencies
@@ -168,15 +169,18 @@ Copy-Item .env.example .env
 
 ### 4. Run Tests
 
-From the PyCharm terminal:
+The tests are designed for a local OrangeHRM, so [set that up](docs/test-execution/local-setup.md) and start it first. Without it, most tests are skipped.
+
+Then choose a configuration from PyCharm's run menu: `0 All tests`, or one role at a time, such as `3 Supervisor` or `4 Employee`.
+
+Or use the PyCharm terminal:
 
 ```powershell
-python -m pytest
+python -m pytest -n 4 --dist loadgroup               # every test
+python -m pytest -m employee -n 4 --dist loadgroup   # one role
 ```
 
-Or right-click the `tests/` folder and choose **Run pytest in tests**.
-
-This runs against the public OrangeHRM demo, where tests that change data are skipped. To run every test, [set up OrangeHRM locally](docs/test-execution/local-setup.md).
+[Run by role](docs/test-execution/run-options.md#run-by-role) lists the groups and how long each takes.
 
 ---
 

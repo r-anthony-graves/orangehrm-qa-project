@@ -102,6 +102,7 @@ def _sign_in(page: Page, username: str, password: str) -> None:
 
 @pytest.mark.e2e
 @pytest.mark.regression
+@pytest.mark.supervisor
 def test_supervisor_approves_employee_leave_request(page: Page, new_context, leave_slot: LeaveSlot,
                                                     seed_password: str, unique_suffix: str) -> None:
     """TC-LEAVE-004 / TC-LEAVE-005: REQ-5.2 (apply for leave) and REQ-5.4 (approve leave)."""
