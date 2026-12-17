@@ -54,7 +54,7 @@ class Case:
     id: str
     title: str
     requirement: str
-    scenario: str
+    scenarios: tuple[str, ...]
     kind: str
     runs_against: str
     tests: tuple[str, ...]
@@ -177,7 +177,7 @@ def read_cases(text: str) -> tuple[Case, ...]:
         if len(row) != 7:
             raise DocumentError(f"{row[0]} needs 7 columns, and has {len(row)}")
         folder = "api" if row[0].startswith("TC-API-") else "site"
-        cases.append(Case(row[0], plain(row[3]), row[1], row[2], row[4], row[5], (f"tests/{folder}/{row[6].strip('`')}",)))
+        cases.append(Case(row[0], plain(row[3]), row[1], _scenario_ids(row[2]), row[4], row[5], (f"tests/{folder}/{row[6].strip('`')}",)))
     ids = [case.id for case in cases]
     repeated = sorted({i for i in ids if ids.count(i) > 1})
     if repeated:
@@ -200,7 +200,7 @@ def _written_case(block: str) -> Case:
     tests = tuple(re.findall(r"`([^`]+)`", fields["Automated by"]))
     if not tests and fields["Automated by"] != "None":
         raise DocumentError(f"{head[1]}: write its tests in backticks, or None")
-    return Case(head[1], plain(head[2]), fields["Requirement ID"], fields["Scenario ID"], fields["Test Type"],
+    return Case(head[1], plain(head[2]), fields["Requirement ID"], _scenario_ids(fields["Scenario ID"]), fields["Test Type"],
                 fields["Runs against"], tests, plain(fields.get("Preconditions", "")), plain(fields.get("Test Data", "")),
                 tuple(plain(step) for step in steps), plain(expected), _status(status, head[1])[0])
 
@@ -212,6 +212,11 @@ def _status(text: str, name: str) -> tuple[str, str | None]:
         raise DocumentError(f"{name} has an unknown status: {text}")
     defect = re.search(r"BUG-ORANGEHRM-\d+", text) if status == "Fail" else None
     return status, defect[0] if defect else None
+
+
+def _scenario_ids(text: str) -> tuple[str, ...]:
+    """One test case can cover two scenarios: "TS-A-001 / TS-A-002"."""
+    return tuple(name.strip() for name in text.split("/"))
 
 
 def _case_ids(text: str) -> tuple[str, ...]:

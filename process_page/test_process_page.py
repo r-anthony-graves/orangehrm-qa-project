@@ -5,13 +5,18 @@ python -m pytest process_page -o addopts=
 
 from __future__ import annotations
 
+from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
+from process_page import trace
 from process_page.documents import (
-    ROOT, Documents, DocumentError, load, read_cases, read_defects, read_matrix, read_requirements, read_scenarios, read_totals,
+    ROOT, Case, Defect, Documents, DocumentError, Knowledge, Requirement, Row, Scenario, Totals, load, read_cases, read_matrix,
+    read_requirements,
 )
+from process_page.trace import GITHUB, link
 
 REQUIREMENT = """# Epic 9: User Interface
 
@@ -88,10 +93,15 @@ def test_an_unreadable_requirement_is_reported_by_name(missing):
 
 def test_a_written_case_is_read():
     (case,) = read_cases(CASE)
-    assert (case.id, case.title, case.requirement, case.scenario) == ("TC-UI-009", "Save Button", "REQ-9.9", "TS-UI-009")
+    assert (case.id, case.title, case.requirement, case.scenarios) == ("TC-UI-009", "Save Button", "REQ-9.9", ("TS-UI-009",))
     assert case.tests == ("tests/test_a.py::test_one", "tests/site/test_b.py::test_two")
     assert (case.kind, case.runs_against, case.status) == ("Functional", "Local + seed", "Pass")
     assert case.steps == ("Click Save.", "Look.") and case.expected == "It saves."
+
+
+def test_a_case_can_cover_two_scenarios():
+    (case,) = read_cases(CASE.replace("| TS-UI-009 |", "| TS-UI-009 / TS-UI-010 |"))
+    assert case.scenarios == ("TS-UI-009", "TS-UI-010")
 
 
 def test_a_case_without_a_test_is_read():
@@ -179,3 +189,139 @@ def test_real_tests_have_a_file_and_line(real):
 def test_a_missing_document_is_reported(tmp_path: Path):
     with pytest.raises(DocumentError, match="orangehrm-requirements.md"):
         load(tmp_path)
+
+
+# --- linking them ---
+WALK = (("US-UI-009", "TC-UI-009"),)
+FILES = {"tests/test_a.py", "docs/knowledge-base/ui.md", "docs/bug-reports/BUG-9.md"}
+
+
+@pytest.fixture
+def small(monkeypatch) -> Documents:
+    """The smallest valid project: one case that passed, and one that found a defect."""
+    monkeypatch.setattr(trace, "tracked_files", lambda root: FILES)
+    page = ROOT / "docs/knowledge-base/ui.md"
+    cases = tuple(Case(i, f"Title {i}", "REQ-9.9", ("TS-UI-009",), "Functional", "Any", (f"tests/test_a.py::{t}",), status="Pass")
+                  for i, t in (("TC-UI-009", "test_one"), ("TC-UI-010", "test_two")))
+    return Documents(
+        epics={9: "User Interface"},
+        requirements=(Requirement("REQ-9.9", 9, "Buttons", "Buttons work.", ("It saves.",), "US-UI-009", "As a user, ..."),),
+        scenarios=(Scenario("TS-UI-009", "REQ-9.9", "Buttons"),),
+        cases=(cases[0], replace(cases[1], status=None)),
+        rows=(Row("REQ-9.9", "TS-UI-009", "Low", ("TC-UI-009", "TC-UI-010"), "Pass", None),),
+        defects=(Defect("BUG-9", "It breaks", "High", "New", "REQ-9.9", ("TC-UI-010",), ROOT / "docs/bug-reports/BUG-9.md", "a", "b"),),
+        totals=Totals(2, 1, 1, 0, 10, 1, "December 16, 2026"),
+        knowledge={t: Knowledge(t, t, "checks", "limits", page, "anchor") for t in ("test_one", "test_two")},
+        tests={"test_one": (Path("tests/test_a.py"), 7), "test_two": (Path("tests/test_a.py"), 9)},
+        plan="")
+
+
+def test_items_are_linked_both_ways(small):
+    data = link(small, ROOT, WALK)
+    story, requirement, defect = data["stories"][0], data["requirements"][0], data["defects"][0]
+    first, second = data["cases"]
+    assert story["requirement"] == "REQ-9.9" and requirement["story"] == "US-UI-009" == first["story"]
+    assert story["cases"] == requirement["cases"] == ["TC-UI-009", "TC-UI-010"]
+    assert story["defects"] == requirement["defects"] == second["defects"] == ["BUG-9"] and first["defects"] == []
+    assert defect["cases"] == ["TC-UI-010"] and data["epics"] == [{"id": 9, "title": "User Interface", "stories": ["US-UI-009"]}]
+    assert data["walks"] == [{"story": "US-UI-009", "case": "TC-UI-009", "defect": None}]
+
+
+def test_a_defect_decides_the_result_even_on_a_passing_row(small):
+    assert [c["result"] for c in link(small, ROOT, WALK)["cases"]] == ["Passed", "Failed: known defect"]
+
+
+def test_a_case_shows_its_test_code_and_explanation(small):
+    (test,) = link(small, ROOT, WALK)["cases"][0]["tests"]
+    assert test == {"name": "test_one", "url": f"{GITHUB}tests/test_a.py#L7", "checks": "checks", "limits": "limits",
+                    "entry": f"{GITHUB}docs/knowledge-base/ui.md#anchor"}
+
+
+def broken(docs: Documents, what: str) -> Documents:
+    """The valid project with one thing wrong."""
+    first, second = docs.cases
+    row, defect = docs.rows[0], docs.defects[0]
+    changes = {
+        "requirement of a case": {"cases": (replace(first, requirement="REQ-0.0"), second)},
+        "scenario of a case": {"cases": (replace(first, scenarios=("TS-NO-000",)), second)},
+        "requirement of a scenario": {"scenarios": (*docs.scenarios, Scenario("TS-NO-000", "REQ-0.0", "x"))},
+        "requirement of a row": {"rows": (row, replace(row, requirement="REQ-0.0"))},
+        "case of a row": {"rows": (replace(row, cases=(*row.cases, "TC-NO-000")),)},
+        "defect of a row": {"rows": (row, replace(row, cases=("TC-UI-010",), status="Fail", defect="BUG-0"))},
+        "case of a defect": {"defects": (replace(defect, cases=("TC-UI-010", "TC-NO-000")),)},
+        "test": {"cases": (replace(first, tests=("tests/test_a.py::test_gone",)), second)},
+        "file of a test": {"cases": (replace(first, tests=("tests/test_b.py::test_one",)), second)},
+        "explanation": {"knowledge": {"test_two": docs.knowledge["test_two"]}},
+        "requirement without a case": {"requirements": (*docs.requirements, replace(docs.requirements[0], id="REQ-0.0", story_id="US-NO-000"))},
+        "repeated story": {"requirements": (*docs.requirements, replace(docs.requirements[0], id="REQ-0.0"))},
+        "case without a result": {"rows": (replace(row, cases=("TC-UI-010",)),)},
+        "failure without a defect": {"defects": (), "rows": (replace(row, cases=("TC-UI-009",)), replace(row, cases=("TC-UI-010",), status="Fail"))},
+        "unknown place to run": {"cases": (replace(first, runs_against="Somewhere"), second)},
+    }
+    return replace(docs, **changes[what])
+
+
+@pytest.mark.parametrize("what, named", [
+    ("requirement of a case", "REQ-0.0"), ("scenario of a case", "TS-NO-000"), ("requirement of a scenario", "REQ-0.0"),
+    ("requirement of a row", "REQ-0.0"), ("case of a row", "TC-NO-000"), ("defect of a row", "BUG-0"),
+    ("case of a defect", "TC-NO-000"), ("test", "test_gone"), ("file of a test", "tests/test_b.py"), ("explanation", "test_one"),
+    ("requirement without a case", "REQ-0.0"), ("repeated story", "US-UI-009"), ("case without a result", "TC-UI-009"),
+    ("failure without a defect", "TC-UI-010"), ("unknown place to run", "Somewhere"),
+])
+def test_broken_links_and_gaps_stop_the_build(small, what, named):
+    with pytest.raises(DocumentError, match=named):
+        link(broken(small, what), ROOT, WALK)
+
+
+def test_contradicting_status_stops_the_build(small):
+    rows = (replace(small.rows[0], status="Not Verified"),)
+    with pytest.raises(DocumentError, match="TC-UI-009.*Pass.*Not Verified"):
+        link(replace(small, rows=rows), ROOT, WALK)
+
+
+def test_two_different_results_for_one_case_stop_the_build(small):
+    scenario = replace(small.scenarios[0], id="TS-UI-010")
+    row = Row("REQ-9.9", "TS-UI-010", "Low", ("TC-UI-009",), "Not Verified", None)
+    docs = replace(small, scenarios=(*small.scenarios, scenario), rows=(*small.rows, row))
+    with pytest.raises(DocumentError, match="TC-UI-009.*TS-UI-009.*TS-UI-010"):
+        link(docs, ROOT, WALK)
+
+
+def test_pass_without_a_test_stops_the_build(small):
+    with pytest.raises(DocumentError, match="TC-UI-009.*no test"):
+        link(replace(small, cases=(replace(small.cases[0], tests=()), small.cases[1])), ROOT, WALK)
+
+
+def test_wrong_totals_stop_the_build(small):
+    with pytest.raises(DocumentError, match="passed.*2.*1"):
+        link(replace(small, totals=replace(small.totals, passed=2)), ROOT, WALK)
+
+
+@pytest.mark.parametrize("file", sorted(FILES))
+def test_untracked_files_are_not_linked(small, monkeypatch, file):
+    monkeypatch.setattr(trace, "tracked_files", lambda root: FILES - {file})
+    with pytest.raises(DocumentError, match=file):
+        link(small, ROOT, WALK)
+
+
+def test_a_walk_must_follow_real_links(small):
+    with pytest.raises(DocumentError, match="TC-NO-000"):
+        link(small, ROOT, (("US-UI-009", "TC-NO-000"),))
+
+
+def test_every_problem_is_listed_at_once(small):
+    docs = replace(small, cases=(replace(small.cases[0], scenarios=("TS-NO-000",)), replace(small.cases[1], tests=("tests/test_a.py::test_gone",))))
+    with pytest.raises(DocumentError) as error:
+        link(docs, ROOT, WALK)
+    assert "TS-NO-000" in str(error.value) and "test_gone" in str(error.value)
+
+
+def test_real_results(real):
+    data = link(real, ROOT)
+    assert Counter(c["result"] for c in data["cases"]) == {"Passed": 182, "Failed: known defect": 5, "Not verified": 1}
+    assert {c["id"] for c in data["cases"] if c["result"].startswith("Failed")} == {
+        "TC-API-024", "TC-API-025", "TC-SITE-019", "TC-SITE-020", "TC-SITE-045"}
+    assert [(w["story"], w["case"], w["defect"]) for w in data["walks"]] == [
+        ("US-PIM-005", "TC-SITE-019", "BUG-ORANGEHRM-003"), ("US-API-003", "TC-API-024", "BUG-ORANGEHRM-002"),
+        ("US-SITE-002", "TC-SITE-121", None)]
+    assert (data["totals"]["stories"], data["totals"]["tests"], data["totals"]["defects"]) == (58, 175, 5)
