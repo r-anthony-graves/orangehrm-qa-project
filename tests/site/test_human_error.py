@@ -162,7 +162,7 @@ def test_double_click_books_leave_once(hire, sign_in, entitle):
     form = _leave_form(sign_in(employee), monday(date.today().year))
     double_click(form.page, "Apply")
     form.verify_toast("Overlapping Leave Request Found")
-    expect(_my_leave(form.page, monday(date.today().year))).to_have_count(1)
+    expect(_my_leave(form.page)).to_have_count(1)
 
 
 # --- 18.2 typing slips ---
@@ -288,12 +288,161 @@ def _leave_form(page: Page, start: date, end: date | None = None) -> LeavePage:
     return form
 
 
-def _my_leave(page: Page, start: date, end: date | None = None):
-    """The signed-in person's leave between two dates."""
+def _my_leave(page: Page):
+    """Everything in the signed-in person's leave list, which starts with this year's leave in any status."""
     leave = LeavePage(page)
     leave.open_my_leave()
-    leave.set_date("From Date", start)
-    leave.set_date("To Date", end or start)
-    with leave.list_loads("leave/leave-requests"):
-        leave.click_button("Search")
     return leave.rows()
+
+
+@pytest.fixture
+def on_leave(hire, sign_in, entitle) -> Callable[[int], tuple[Person, Page]]:
+    """Sign in as a new employee with this many days of leave left this year."""
+    def _on_leave(days: int) -> tuple[Person, Page]:
+        employee = hire(login=True)
+        entitle(employee, days)
+        return employee, sign_in(employee)
+
+    return _on_leave
+
+
+def _apply(page: Page, answer: str, start: date, end: date | None = None, half: str | None = None) -> None:
+    """Send a leave request and check the answer."""
+    form = _leave_form(page, start, end)
+    if half:
+        form.select_option("Duration", half)
+    form.save("Apply", toast=answer)
+
+
+ACCEPTED, TOO_MUCH = "Successfully Saved", "Leave Balance Exceeded"
+
+
+@pytest.mark.employee
+def test_leave_balance_is_the_limit(on_leave):
+    _, page = on_leave(2)
+    start = monday(date.today().year)
+    _apply(page, TOO_MUCH, start, start + timedelta(days=2))
+    _apply(page, ACCEPTED, start, start + timedelta(days=1))
+    _apply(page, TOO_MUCH, start + timedelta(days=7))
+    expect(_my_leave(page)).to_have_count(1)
+
+
+@pytest.mark.employee
+def test_weekends_do_not_use_leave(on_leave):
+    _, page = on_leave(5)
+    friday = monday(date.today().year) + timedelta(days=4)
+    _apply(page, ACCEPTED, friday, friday + timedelta(days=3))
+    expect(_my_leave(page)).to_contain_text("2.00")
+
+
+@pytest.mark.employee
+def test_weekend_only_leave_is_refused(on_leave):
+    _, page = on_leave(5)
+    saturday = monday(date.today().year) + timedelta(days=5)
+    _apply(page, "No Working Days Selected", saturday, saturday + timedelta(days=1))
+
+
+@pytest.mark.employee
+def test_holidays_do_not_use_leave(on_leave, create, unique_suffix):
+    """The holiday is in September, so it can't change the June leave of tests running at the same time."""
+    _, page = on_leave(5)
+    wednesday = date(date.today().year, 9, 8)
+    wednesday += timedelta(days=(2 - wednesday.weekday()) % 7)
+    create("leave/holidays", name=f"Holiday {unique_suffix}", date=wednesday.isoformat(), recurring=False, length=0)
+    around = wednesday - timedelta(days=1), wednesday + timedelta(days=1)
+    _apply(page, ACCEPTED, *around)
+    expect(_my_leave(page)).to_contain_text("2.00")
+
+
+@pytest.mark.employee
+def test_two_half_days_make_one_day(on_leave):
+    _, page = on_leave(1)
+    day = monday(date.today().year)
+    _apply(page, ACCEPTED, day, half="Half Day - Morning")
+    _leave_form(page, day).select_option("Duration", "Half Day - Morning")
+    LeavePage(page).click_button("Apply")
+    expect(page.get_by_text("Overlapping Leave Request(s) Found")).to_be_visible()
+    _apply(page, ACCEPTED, day, half="Half Day - Afternoon")
+    expect(_my_leave(page)).to_have_count(2)
+
+
+@pytest.mark.employee
+def test_leave_across_the_year_end_needs_both_years(on_leave, entitle):
+    employee, page = on_leave(5)
+    year = date.today().year
+    _apply(page, TOO_MUCH, date(year, 12, 28), date(year + 1, 1, 8))
+    entitle(employee, 10, year + 1)
+    _apply(page, ACCEPTED, date(year, 12, 28), date(year + 1, 1, 8))
+
+
+# --- 18.5 leaving partway ---
+@pytest.mark.parametrize("leave", ["refresh", "back", "cancel"])
+def test_half_filled_form_saves_nothing(logged_in_page, api_admin, new_name, unique_suffix, leave):
+    BasePage(logged_in_page).go("pim/viewEmployeeList")
+    _add_employee_form(logged_in_page, new_name, unique_suffix)
+    if leave == "refresh":
+        logged_in_page.reload()
+    elif leave == "back":
+        logged_in_page.go_back()
+    else:
+        logged_in_page.get_by_role("button", name="Cancel").click()
+    logged_in_page.wait_for_url("**/pim/addEmployee" if leave == "refresh" else "**/pim/viewEmployeeList")
+    logged_in_page.wait_for_load_state("networkidle")
+    assert _employees(api_admin, new_name) == []
+
+
+# --- 18.6 working from an old screen ---
+@pytest.mark.supervisor
+def test_cancelled_leave_cannot_be_approved_from_an_old_screen(hire, sign_in, entitle, unique_suffix):
+    boss = hire(login=True)
+    employee = hire(login=True, supervisor=boss)
+    entitle(employee)
+    day = monday(date.today().year)
+    own = LeavePage(sign_in(employee))
+    own.apply_for_leave(LEAVE_TYPE, day, unique_suffix)
+
+    old = LeavePage(sign_in(boss))
+    old.open_leave_list()
+    old.filter_by_date(day)
+    expect(old.request_row(unique_suffix)).to_be_visible()
+    _my_leave(own.page).get_by_role("button", name="Cancel").click()
+    own.verify_toast("Successfully Updated")
+
+    old.request_row(unique_suffix).get_by_role("button", name="Approve").click()
+    old.verify_toast("Performed action not allowed")
+    expect(_my_leave(own.page)).to_contain_text("Cancelled")
+
+
+@known_defect(7, "saving from an old screen erases another person's change")
+@pytest.mark.admin_tasks
+def test_saving_from_an_old_screen_keeps_the_other_change(logged_in_page, api_admin, hire, sign_in):
+    employee = hire(login=True)
+    old, own = logged_in_page, sign_in(employee)
+    for page, path in ((old, f"pim/viewPersonalDetails/empNumber/{employee.number}"), (own, "pim/viewMyDetails")):
+        BasePage(page).go(path)
+        expect(page.get_by_placeholder("Last Name")).to_have_value(employee.last)
+
+    own.get_by_placeholder("Middle Name").fill("Newname")
+    BasePage(own).save()
+    BasePage(old).fill_text("Driver's License Number", "X123")
+    BasePage(old).click_button("Save")
+    _answer(old)
+
+    stored = get_json(api_admin, f"pim/employees/{employee.number}/personal-details")["data"]
+    assert stored["middleName"] == "Newname", "the employee's own change was erased"
+
+
+@pytest.mark.employee
+def test_disabled_account_is_signed_out(logged_in_page, hire, sign_in):
+    person = hire(login=True)
+    page = sign_in(person)
+    users = AdminPage(logged_in_page)
+    users.open_users()
+    users.search_username(person.username)
+    expect(users.rows()).to_have_count(1)
+    users.edit_row(person.username)
+    users.select_option("Status", "Disabled")
+    users.save()
+
+    page.goto("/web/index.php/pim/viewMyDetails")
+    page.wait_for_url("**/auth/login")
