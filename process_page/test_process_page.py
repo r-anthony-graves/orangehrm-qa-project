@@ -18,8 +18,8 @@ import pytest
 from process_page import __main__ as command
 from process_page import trace
 from process_page.documents import (
-    ROOT, Case, Defect, Documents, DocumentError, Knowledge, Requirement, Row, Scenario, Totals, load, read_cases, read_matrix,
-    read_requirements,
+    MATRIX, ROOT, SUMMARY, Case, Defect, Documents, DocumentError, Knowledge, Requirement, Row, Scenario, Totals, load,
+    read_cases, read_matrix, read_requirements, read_totals,
 )
 from process_page.markup import inline, to_html
 from process_page.trace import GITHUB, link
@@ -180,7 +180,14 @@ def test_the_real_documents(real):
 def test_real_totals(real):
     totals = real.totals
     assert (totals.cases, totals.passed, totals.failed, totals.not_verified) == (188, 182, 5, 1)
-    assert (totals.results_passed, totals.results_expected_failures, totals.run_date) == (496, 5, "December 16, 2026")
+    assert (totals.results_passed, totals.results_expected_failures, totals.run_date) == (496, 5, "December 17, 2026")
+
+
+def test_two_run_dates_are_reported():
+    summary, matrix_text = ((ROOT / name).read_text(encoding="utf-8") for name in (SUMMARY, MATRIX))
+    other = re.sub(r"(\| Execution Date \|) [^|]+\|", r"\1 December 1, 2026 |", summary)
+    with pytest.raises(DocumentError, match="December 1, 2026"):
+        read_totals(other, matrix_text)
 
 
 def test_a_real_defect(real):

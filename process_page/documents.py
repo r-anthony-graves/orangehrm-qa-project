@@ -250,8 +250,12 @@ def read_totals(summary: str, matrix: str) -> Totals:
     run = re.search(r"Last full run: (\d{4}-\d\d-\d\d)\..*?(\d+) passed and (\d+) were expected failures", matrix)
     try:
         when = date.fromisoformat(run[1])
+        day = f"{when:%B} {when.day}, {when.year}"
+        stated = next((row[1] for row in _rows(summary, "Execution Date")), "no date")
+        if stated != day:
+            raise DocumentError(f"the last run was on {stated} in the execution summary, but on {day} in the matrix")
         return Totals(counts["Total test cases"], counts["Passed"], counts["Failed (known defects)"], counts["Not verified"],
-                      int(run[2]), int(run[3]), f"{when:%B} {when.day}, {when.year}")
+                      int(run[2]), int(run[3]), day)
     except (KeyError, TypeError) as error:
         raise DocumentError("the totals of the last run can't be read from the execution summary and the matrix") from error
 

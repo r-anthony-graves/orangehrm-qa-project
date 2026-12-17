@@ -4,7 +4,7 @@
 
 This traceability matrix connects requirements to test scenarios, test cases, priority, and evidence. It supports coverage analysis and helps confirm that each requirement has at least one related test.
 
-Last full run: 2026-12-16. All 501 automated results were as expected: 496 passed and 5 were expected failures from known defects (see [Latest Results](#latest-results)). Rows marked **Pass** are backed by an automated test in `tests/`. Rows marked **Not Verified** have a test that opens the screen or captures a screenshot, but doesn't check the scenario itself. Rows marked **Fail** have an open defect.
+Last full run: 2026-12-17. All 501 automated results were as expected: 496 passed and 5 were expected failures from known defects (see [Latest Results](#latest-results)). Rows marked **Pass** are backed by an automated test in `tests/`. Rows marked **Not Verified** have a test that opens the screen or captures a screenshot, but doesn't check the scenario itself. Rows marked **Fail** have an open defect.
 
 ---
 
@@ -105,7 +105,7 @@ Last full run: 2026-12-16. All 501 automated results were as expected: 496 passe
 
 ## Latest Results
 
-Run on 2026-12-16, on Windows 11:
+Run on 2026-12-16, on Windows 11. The local Chromium and API tests ran again on 2026-12-17, with the same results.
 
 | Tests | Public demo | Local OrangeHRM 5.9.1 |
 |---|---|---|
