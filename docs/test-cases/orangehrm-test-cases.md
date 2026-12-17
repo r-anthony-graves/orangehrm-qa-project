@@ -1378,3 +1378,17 @@ These test cases are automated only (`python -m pytest -m site`) and live in `te
 | TC-SITE-105 | REQ-17.1 | TS-SITE-001 | Every screen opens (124 cases) | Functional | Local + seed | `test_every_screen.py::test_screen_opens` |
 | TC-SITE-106 | REQ-17.2 | TS-SITE-002 | Employees don't see administrator menus | Security | Local + seed | `test_sign_in_and_dashboard.py::test_employee_sees_only_their_own_menus` |
 | TC-SITE-107 | REQ-17.2 | TS-SITE-002 | Employees can't open administrator screens by address (8 cases) | Security | Local + seed | `test_sign_in_and_dashboard.py::test_employee_cannot_open_admin_screens` |
+| TC-SITE-108 | REQ-6.4 | TS-REC-007 | A hiring manager and an interviewer fill a vacancy | Functional | Local + seed | `test_hiring.py::test_hiring_manager_and_interviewer_fill_a_vacancy` |
+| TC-SITE-109 | REQ-6.4 | TS-REC-007 | A hiring manager sees only their own candidates | Security | Local + seed | `test_hiring.py::test_hiring_manager_sees_only_their_own_candidates` |
+| TC-SITE-110 | REQ-6.4 | TS-REC-007 | A hiring manager adds and deletes a candidate | Functional | Local + seed | `test_hiring.py::test_hiring_manager_adds_and_deletes_a_candidate` |
+| TC-SITE-111 | REQ-6.4 | TS-REC-007 | An interviewer sees only the candidates they interview | Security | Local + seed | `test_hiring.py::test_interviewer_sees_only_the_candidates_they_interview` |
+| TC-SITE-112 | REQ-6.4 | TS-REC-007 | An interviewer decides only on the interview | Functional | Local + seed | `test_hiring.py::test_interviewer_decides_only_on_the_interview` |
+| TC-SITE-113 | REQ-6.4 | TS-REC-007 | Interview notes reach the hiring manager | Functional | Local + seed | `test_hiring.py::test_interview_notes_reach_the_hiring_manager` |
+| TC-SITE-114 | REQ-12.2 | TS-TIME-002 | A project admin sees only their own projects | Security | Local + seed | `test_time.py::test_project_admin_sees_only_their_own_projects` |
+| TC-SITE-115 | REQ-12.2 | TS-TIME-002 | A project admin maintains the activities | Functional | Local + seed | `test_time.py::test_project_admin_maintains_the_activities` |
+| TC-SITE-116 | REQ-12.2 | TS-TIME-002 | A project admin can't add a project | Security | Local + seed | `test_time.py::test_project_admin_cannot_add_a_project` |
+| TC-SITE-117 | REQ-12.3 | TS-TIME-003 | A project admin reports on logged hours | Functional | Local + seed | `test_time.py::test_project_admin_reports_on_logged_hours` |
+| TC-SITE-118 | REQ-14.1 | TS-PERF-001 | A reviewer sees only their own reviews | Security | Local + seed | `test_performance.py::test_reviewer_sees_only_their_own_reviews` |
+| TC-SITE-119 | REQ-14.1 | TS-PERF-001 | A reviewer saves a draft within the rating limits | Boundary | Local + seed | `test_performance.py::test_reviewer_saves_a_draft_within_the_rating_limits` |
+| TC-SITE-120 | REQ-14.1 | TS-PERF-001 | A review can't be completed without a final rating | Negative | Local + seed | `test_performance.py::test_review_cannot_be_completed_without_a_final_rating` |
+| TC-SITE-121 | REQ-17.2 | TS-SITE-002 | Specialists reach only their own screens (4 cases) | Security | Local + seed | `test_specialist_access.py::test_specialist_reaches_only_their_own_screens` |

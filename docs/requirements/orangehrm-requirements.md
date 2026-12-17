@@ -437,6 +437,7 @@ Recruiters shall be able to take a candidate from application to a final decisio
 * Each step leads to the right status.
 * Hiring creates an employee.
 * A candidate can be rejected, fail an interview or decline an offer.
+* Hiring managers see only candidates for their own vacancies, and interviewers only those they interview.
 
 ---
 
@@ -672,6 +673,7 @@ Authorized users shall be able to maintain projects and their activities.
 **Acceptance Criteria:**
 
 * A project can be added, given an activity and deleted.
+* A project admin maintains the activities of their own projects only.
 * Required fields are enforced.
 
 ---
@@ -741,6 +743,7 @@ Administrators shall be able to start reviews that the employee and their superv
 * The employee and the supervisor can each give ratings.
 * The supervisor closes the review with a final rating.
 * Only the employee's own supervisor can be the reviewer.
+* Reviewers see only their own reviews.
 * Required fields are enforced.
 
 ---
@@ -834,6 +837,7 @@ Employees shall not be able to see or open administrator screens.
 
 * Administrator modules aren't in an employee's menu.
 * Typing a screen's address is refused.
+* Project admins, hiring managers, interviewers and reviewers can open only the screens their role needs.
 
 ---
 

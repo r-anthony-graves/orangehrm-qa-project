@@ -8,6 +8,7 @@ import pytest
 from playwright.sync_api import Page, expect
 
 from pages.base_page import BasePage
+from tests.site.conftest import Person
 from utils.api_client import API, expect_status
 
 pytestmark = [pytest.mark.e2e, pytest.mark.regression]
@@ -128,3 +129,53 @@ def test_tracker_required_fields(logged_in_page):
     form.click_button("Save")
     for label in ("Tracker Name", "Employee Name", "Reviewers"):
         expect(form.field_error(label)).to_have_text("Required")
+
+
+def _open_evaluation(page: Page, employee: Person) -> BasePage:
+    reviews = BasePage(page).go("performance/searchEvaluatePerformanceReview")
+    reviews.rows(employee.first).locator("button").last.click()
+    page.wait_for_url("**/performance/reviewEvaluateByAdmin/*")
+    page.wait_for_load_state("networkidle")
+    return reviews
+
+
+@pytest.mark.specialist
+def test_reviewer_sees_only_their_own_reviews(sign_in, active_review):
+    page = sign_in(active_review.reviewer)
+    reviews = BasePage(page).go("performance/searchEvaluatePerformanceReview")
+    expect(reviews.rows()).to_have_count(1)
+    expect(reviews.rows(active_review.employee.first)).to_contain_text("Activated")
+
+    for screen in ("reviewEvaluateByAdmin", "reviewEvaluate/id"):
+        reviews.go(f"performance/{screen}/{active_review.other_id}")
+        expect(page.get_by_text("Credential Required")).to_be_visible()
+
+
+@pytest.mark.specialist
+def test_reviewer_saves_a_draft_within_the_rating_limits(sign_in, active_review):
+    page = sign_in(active_review.reviewer)
+    reviews = _open_evaluation(page, active_review.employee)
+    _evaluate(page, "11", "draft comment")
+    expect(page.get_by_text("Rating should be less than or equal to 10")).to_be_visible()
+    _evaluate(page, "7", "draft comment")
+    reviews.save()
+
+    reviews.go("performance/searchEvaluatePerformanceReview")
+    expect(reviews.rows(active_review.employee.first)).to_contain_text("In Progress")
+    _open_evaluation(page, active_review.employee)
+    grid = page.locator(".orangehrm-evaluation-grid")
+    expect(grid.locator("input:not([disabled])").first).to_have_value("7.00")
+    expect(grid.locator("textarea:not([disabled])").first).to_have_value("draft comment")
+
+
+@pytest.mark.specialist
+def test_review_cannot_be_completed_without_a_final_rating(sign_in, active_review):
+    page = sign_in(active_review.reviewer)
+    reviews = _open_evaluation(page, active_review.employee)
+    _evaluate(page, "7", "rated")
+    page.get_by_role("button", name="Complete").click()
+    final = page.locator(".orangehrm-performance-review-grid").last
+    expect(final.locator(".oxd-input-field-error-message")).to_have_text(["Required"] * 3)
+
+    reviews.go("performance/searchEvaluatePerformanceReview")
+    expect(reviews.rows(active_review.employee.first)).to_contain_text("Activated")

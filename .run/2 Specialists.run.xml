@@ -1,5 +1,5 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration name="2 Specialists (API)" type="tests" factoryName="Autodetect" default="false">
+  <configuration name="2 Specialists" type="tests" factoryName="Autodetect" default="false">
     <module name="orangehrm-qa-project" />
     <option name="ENV_FILES" value="" />
     <option name="INTERPRETER_OPTIONS" value="" />

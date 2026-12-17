@@ -22,9 +22,9 @@ This is a quick look, not the full suite. It's what runs when there is no `.env`
 python -m pytest -n 3
 ```
 
-Expect **47 passed, 436 skipped and 1 xfailed** in Chromium. That was the result on December 16, 2026, in just under three minutes.
+Expect **47 passed, 453 skipped and 1 xfailed** in Chromium. That was the result on December 16, 2026, in just under three minutes.
 
-- The **436 skipped** results are from tests that create data or need prepared accounts. They never run against the shared demo.
+- The **453 skipped** results are from tests that create data or need prepared accounts. They never run against the shared demo.
 - The **1 xfailed** test is a known OrangeHRM defect, [BUG-ORANGEHRM-001](../bug-reports/BUG-ORANGEHRM-001-nonexistent-employee-returns-422-instead-of-404.md).
 
 Anyone can change the demo's data and settings, so a failure there isn't always a product defect. See [how to read the results](../knowledge-base/reading-results.md).
@@ -39,7 +39,7 @@ This is the setup the suite is designed for, and it runs every test. Follow [Set
 python -m pytest -n 4 --dist loadgroup
 ```
 
-Expect **479 passed and 5 xfailed** in Chromium. If OrangeHRM isn't running, the tests fail instead of being skipped.
+Expect **496 passed and 5 xfailed** in Chromium. If OrangeHRM isn't running, the tests fail instead of being skipped.
 
 To run a smaller part, [run by role](#run-by-role).
 
@@ -58,7 +58,7 @@ python -m pytest -m employee -n 4 --dist loadgroup
 | Group | What it covers | Results | Time |
 |---|---|---:|---:|
 | `signed_out` | Sign-in, refused access and public pages | 18 | 8 s |
-| `specialist` | Project admin, hiring manager, interviewer and reviewer (API only) | 22 | 6 s |
+| `specialist` | Project admin, hiring manager, interviewer and reviewer | 39 | 1 min 1 s |
 | `supervisor` | Approvals, reviews and what a supervisor can see | 15 | 44 s |
 | `employee` | What an employee does, and what they must not reach | 31 | 44 s |
 | `admin_lists` | Simple admin lists: add, edit, delete, validate | 114 | 2 min 10 s |

@@ -1,6 +1,6 @@
 # Time and Attendance
 
-Timesheets, projects, reports, and punching in and out.
+Timesheets, projects, reports, punching in and out, and what a project admin can do.
 
 These tests run only against a local OrangeHRM with the [seed data](../database/seed-data.md). They create temporary employees and records, and delete them afterwards.
 
@@ -117,4 +117,46 @@ Source: [`test_time.py`](../../tests/site/test_time.py) · [All pages](README.md
 - **Why it matters:** the date filter must really be used.
 - **Pass means:** only the chosen date is searched.
 - **Fail means:** the filter is ignored.
+- **Latest result:** passed locally in Chromium (December 16, 2026).
+
+### A project admin sees only their own projects
+
+`test_project_admin_sees_only_their_own_projects` · TC-SITE-114 · REQ-12.2
+
+- **Checks:** of two projects for the same customer, only theirs is listed and offered in the project report. Opening the other project's address is refused.
+- **Why it matters:** project hours can be confidential, even inside a company.
+- **Pass means:** the other project is hidden and also blocked.
+- **Fail means:** a project admin can see projects that aren't theirs.
+- **Latest result:** passed locally in Chromium (December 16, 2026).
+
+### A project admin maintains the activities
+
+`test_project_admin_maintains_the_activities` · TC-SITE-115 · REQ-12.2
+
+- **Checks:** an activity is added, renamed and deleted, and the API confirms each change. The project's own name can't be edited.
+- **Why it matters:** people log their time against activities, and the project admin keeps that list.
+- **Pass means:** the role can do its main task, and no more.
+- **Fail means:** activities can't be kept up to date, or the project itself can be changed.
+- **Limits:** "Copy From", which copies activities from another project, isn't tested.
+- **Latest result:** passed locally in Chromium (December 16, 2026).
+
+### A project admin can't add a project
+
+`test_project_admin_cannot_add_a_project` · TC-SITE-116 · REQ-12.2
+
+- **Checks:** the project list has no **Add** button. The form still opens by its address, but saving it gives "Unauthorized" and no project is created.
+- **Why it matters:** a hidden button doesn't stop someone who knows the address.
+- **Pass means:** the server itself refuses.
+- **Fail means:** a project admin can create projects.
+- **Limits:** OrangeHRM shows a form this role can never save. That is confusing, but nothing is exposed.
+- **Latest result:** passed locally in Chromium (December 16, 2026).
+
+### A project admin reports on logged hours
+
+`test_project_admin_reports_on_logged_hours` · TC-SITE-117 · REQ-12.3
+
+- **Checks:** an employee logs 6.5 hours on the project, and the project admin's report shows 6.50.
+- **Why it matters:** the report is how a project admin follows the work.
+- **Pass means:** the hours reach the person responsible.
+- **Fail means:** the report is closed to them, or its total is wrong.
 - **Latest result:** passed locally in Chromium (December 16, 2026).

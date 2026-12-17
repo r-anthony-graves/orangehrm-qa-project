@@ -152,3 +152,115 @@ def test_anyone_can_apply_for_a_published_vacancy(page, api_admin, vacancy, undo
 
     expect(page.get_by_text("Application Received")).to_be_visible()
     assert [c["firstName"] for c in applications()] == [f"Public{unique_suffix}"]
+
+
+def _candidate_path(candidate: dict) -> str:
+    return f"recruitment/addCandidate/{candidate['id']}"
+
+
+@pytest.mark.specialist
+def test_hiring_manager_and_interviewer_fill_a_vacancy(sign_in, api_admin, hiring_team, undo):
+    """Two people take a candidate from application to hired, without an administrator."""
+    candidate = hiring_team.candidate
+    undo.append(lambda: _delete_hired(api_admin, candidate["firstName"]))
+    manager = sign_in(hiring_team.manager)
+    BasePage(manager).go(_candidate_path(candidate))
+    _step(manager, "Shortlist", "Shortlisted")
+    _schedule_interview(manager, hiring_team.interviewer.first)
+
+    interviewer = sign_in(hiring_team.interviewer)
+    BasePage(interviewer).go(_candidate_path(candidate))
+    _step(interviewer, "Mark Interview Passed", "Interview Passed")
+
+    BasePage(manager).go(_candidate_path(candidate))
+    _step(manager, "Offer Job", "Job Offered")
+    _step(manager, "Hire", "Hired")
+    employees = get_json(api_admin, "pim/employees", nameOrId=candidate["firstName"])["data"]
+    assert [e["lastName"] for e in employees] == ["Idate"], "hiring didn't create an employee"
+
+
+@pytest.mark.specialist
+def test_hiring_manager_sees_only_their_own_candidates(sign_in, hiring_team):
+    page = sign_in(hiring_team.manager)
+    listing = BasePage(page).go("recruitment/viewCandidates")
+    expect(listing.rows()).to_have_count(2)
+    for candidate in (hiring_team.candidate, hiring_team.second):
+        expect(listing.rows(candidate["firstName"])).to_have_count(1)
+
+    listing.go(_candidate_path(hiring_team.outsider))
+    expect(page.get_by_text("Credential Required")).to_be_visible()
+
+
+@pytest.mark.specialist
+def test_hiring_manager_adds_and_deletes_a_candidate(sign_in, api_admin, hiring_team, undo, unique_suffix):
+    first = f"Added{unique_suffix}"
+
+    def saved() -> list[dict]:
+        return [c for c in get_json(api_admin, "recruitment/candidates", limit=0)["data"] if c["firstName"] == first]
+
+    undo.append(lambda: [remove(api_admin, "recruitment/candidates", c["id"]) for c in saved()])
+    page = sign_in(hiring_team.manager)
+    form = BasePage(page).go("recruitment/addCandidate")
+    form.field("Vacancy").locator(".oxd-select-text").click()
+    expect(page.get_by_role("option")).to_have_text(["-- Select --", hiring_team.vacancy])  # only their own
+    page.get_by_role("option", name=hiring_team.vacancy).click()
+    page.get_by_placeholder("First Name").fill(first)
+    page.get_by_placeholder("Last Name").fill("Idate")
+    form.fill_text("Email", f"{first}@example.com")
+    form.click_button("Save")
+    expect(page.get_by_text("Status: Application Initiated")).to_be_visible()
+    assert len(saved()) == 1
+
+    listing = form.go("recruitment/viewCandidates")
+    expect(listing.rows(first)).to_contain_text(hiring_team.vacancy)
+    listing.click_row_icon(first, "bi-trash")
+    listing.confirm_delete()
+    expect(listing.rows(first)).to_have_count(0)
+    assert saved() == []
+
+
+@pytest.mark.specialist
+def test_interviewer_sees_only_the_candidates_they_interview(sign_in, interview):
+    """Another candidate for the same vacancy stays hidden until this person is asked to interview them."""
+    page = sign_in(interview.interviewer)
+    listing = BasePage(page).go("recruitment/viewCandidates")
+    expect(listing.rows()).to_have_count(1)
+    expect(listing.rows(interview.candidate["firstName"])).to_have_count(1)
+    expect(page.get_by_role("button", name="Add")).to_have_count(0)
+    expect(listing.rows().locator("button:has(.bi-trash)")).to_have_count(0)
+
+    listing.go(_candidate_path(interview.second))
+    expect(page.get_by_text("Credential Required")).to_be_visible()
+
+
+@pytest.mark.specialist
+def test_interviewer_decides_only_on_the_interview(sign_in, interview):
+    """The interviewer can fail the interview. Rejecting the candidate is left to the hiring manager."""
+    page = sign_in(interview.interviewer)
+    BasePage(page).go(_candidate_path(interview.candidate))
+    expect(page.get_by_role("button", name="Mark Interview Passed")).to_be_visible()
+    expect(page.get_by_role("button", name="Reject", exact=True)).to_have_count(0)
+    _step(page, "Mark Interview Failed", "Interview Failed")
+
+    manager = sign_in(interview.manager)
+    BasePage(manager).go(_candidate_path(interview.candidate))
+    expect(manager.get_by_role("button", name="Offer Job")).to_have_count(0)
+    _step(manager, "Reject", "Rejected")
+
+
+@pytest.mark.specialist
+def test_interview_notes_reach_the_hiring_manager(sign_in, interview, tmp_path):
+    notes = tmp_path / "notes.txt"
+    notes.write_text("interview notes", encoding="utf-8")
+    page = sign_in(interview.interviewer)
+    BasePage(page).go(_candidate_path(interview.candidate))
+    page.locator("button:has(.bi-paperclip)").click()
+    page.wait_for_url("**/recruitment/interviewAttachments/*")
+    attachments = BasePage(page)
+    attachments.click_button("Add")
+    page.locator("input[type=file]").set_input_files(notes)
+    attachments.save()
+    expect(attachments.rows(notes.name)).to_have_count(1)
+
+    manager = BasePage(sign_in(interview.manager)).go(page.url.split("index.php/")[1])
+    expect(manager.rows(notes.name)).to_have_count(1)
