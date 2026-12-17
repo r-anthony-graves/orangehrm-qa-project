@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
-from datetime import date, timedelta
+from datetime import date
 
 import pytest
 from playwright.sync_api import Page, expect
@@ -24,31 +23,6 @@ def activity(api_admin, create, unique_suffix) -> tuple[str, str]:
     expect_status(api_admin.post(f"{API}/time/project/{project['id']}/activities",
                                  data={"name": "Testing"}), 200)
     return project["name"], "Testing"
-
-
-@pytest.fixture
-def worker(api_admin, undo, hire) -> Callable[..., Person]:
-    """Hire someone whose logged hours are removed before they are.
-
-    OrangeHRM keeps the hours of a deleted employee, and then refuses to delete the project.
-    """
-    def clear_hours(number: int) -> None:
-        today = date.today()
-        sheets = get_json(api_admin, f"time/employees/{number}/timesheets",
-                          fromDate=(today - timedelta(days=7)).isoformat(),  # without dates the list is empty
-                          toDate=(today + timedelta(days=7)).isoformat())["data"]
-        for sheet in sheets:
-            path = f"time/employees/timesheets/{sheet['id']}/entries"
-            rows = [{"projectId": row["project"]["id"], "activityId": row["activity"]["id"]}
-                    for row in get_json(api_admin, path)["data"]]
-            expect_status(api_admin.put(f"{API}/{path}", data={"entries": [], "deletedEntries": rows}), 200)
-
-    def _worker(supervisor: Person | None = None) -> Person:
-        person = hire(login=True, supervisor=supervisor)
-        undo.append(lambda: clear_hours(person.number))
-        return person
-
-    return _worker
 
 
 def _fill_timesheet(page: Page, project: str, activity: str, hours: str = "8:00") -> BasePage:
@@ -232,3 +206,84 @@ def test_admin_corrects_an_attendance_record(hire, sign_in, logged_in_page, uniq
     records.save()
     records.go(f"attendance/viewAttendanceRecord?employeeId={employee.number}&date={date.today().isoformat()}")
     expect(records.rows(f"corrected {unique_suffix}")).to_have_count(1)
+
+
+@pytest.mark.specialist
+def test_project_admin_sees_only_their_own_projects(sign_in, managed_project):
+    page = sign_in(managed_project.admin)
+    projects = BasePage(page).go("time/viewProjects")
+    expect(projects.rows()).to_have_count(1)
+    expect(projects.rows(managed_project.name)).to_have_count(1)
+
+    projects.go(f"time/saveProject/{managed_project.other_id}")
+    expect(page.get_by_text("Credential Required")).to_be_visible()
+
+    report = projects.go("time/displayProjectReportCriteria")
+    report.field("Project Name").locator("input").press_sequentially(managed_project.customer, delay=30)
+    expect(page.get_by_role("option")).to_have_text([f"{managed_project.customer} - {managed_project.name}"])
+
+
+@pytest.mark.specialist
+def test_project_admin_maintains_the_activities(sign_in, managed_project, api_admin):
+    def activities() -> list[str]:
+        return [a["name"] for a in get_json(api_admin, f"time/project/{managed_project.id}/activities")["data"]]
+
+    page = sign_in(managed_project.admin)
+    form = BasePage(page).go(f"time/saveProject/{managed_project.id}")
+    expect(form.field("Name").locator("input")).to_be_disabled()  # the project itself belongs to the administrator
+
+    page.get_by_role("button", name="Add").click()
+    _name_activity(page, "Testing")
+    expect(form.rows("Testing")).to_have_count(1)
+    assert activities() == ["Testing"]
+
+    form.click_row_icon("Testing", "bi-pencil-fill")
+    expect(page.get_by_role("dialog").locator("input")).to_have_value("Testing")
+    _name_activity(page, "Reviewing")
+    expect(form.rows("Reviewing")).to_have_count(1)
+    assert activities() == ["Reviewing"]
+
+    form.click_row_icon("Reviewing", "bi-trash")
+    form.confirm_delete()
+    expect(form.rows()).to_have_count(0)
+    assert activities() == []
+
+
+def _name_activity(page: Page, name: str) -> None:
+    dialog = page.get_by_role("dialog")
+    dialog.locator("input").fill(name)
+    dialog.get_by_role("button", name="Save").click()
+    expect(dialog).to_have_count(0)
+
+
+@pytest.mark.specialist
+def test_project_admin_cannot_add_a_project(sign_in, managed_project, api_admin, undo, unique_suffix):
+    """The form opens by its address, so the server has to refuse the save."""
+    name = f"Sneaky {unique_suffix}"
+
+    def saved() -> list[dict]:
+        return get_json(api_admin, "time/projects", name=name)["data"]
+
+    undo.append(lambda: [remove(api_admin, "time/projects", p["id"]) for p in saved()])
+    page = sign_in(managed_project.admin)
+    expect(BasePage(page).go("time/viewProjects").rows(managed_project.name)).to_have_count(1)
+    expect(page.get_by_role("button", name="Add")).to_have_count(0)
+
+    form = BasePage(page).go("time/saveProject")
+    form.fill_text("Name", name)
+    form.pick_suggestion("Customer Name", managed_project.customer)
+    form.click_button("Save")
+    form.verify_toast("Unauthorized")
+    assert saved() == []
+
+
+@pytest.mark.specialist
+def test_project_admin_reports_on_logged_hours(worker, sign_in, managed_project, api_admin):
+    expect_status(api_admin.post(f"{API}/time/project/{managed_project.id}/activities", data={"name": "Testing"}), 200)
+    _fill_timesheet(sign_in(worker()), managed_project.name, "Testing", "6:30")
+
+    page = sign_in(managed_project.admin)
+    report = BasePage(page).go("time/displayProjectReportCriteria")
+    report.pick_suggestion("Project Name", managed_project.name)
+    report.click_button("View")
+    expect(page.get_by_text("Total Duration (Hours): 6.50")).to_be_visible()

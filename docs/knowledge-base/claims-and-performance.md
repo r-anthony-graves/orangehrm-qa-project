@@ -1,6 +1,6 @@
 # Claims and Performance
 
-Two processes that pass between an employee, their supervisor and an administrator.
+Two processes that pass between an employee, their supervisor and an administrator, and what a reviewer can do.
 
 These tests run only against a local OrangeHRM with the [seed data](../database/seed-data.md). They create temporary employees and records, and delete them afterwards.
 
@@ -116,4 +116,35 @@ Source: [`test_claim.py`](../../tests/site/test_claim.py), [`test_performance.py
 - **Why it matters:** a tracker without people has no use.
 - **Pass means:** all three are marked.
 - **Fail means:** incomplete trackers could be saved.
+- **Latest result:** passed locally in Chromium (December 16, 2026).
+
+### A reviewer sees only their own reviews
+
+`test_reviewer_sees_only_their_own_reviews` · TC-SITE-118 · REQ-14.1
+
+- **Checks:** the list shows only the review assigned to them. Both addresses of another reviewer's review are refused.
+- **Why it matters:** reviews are among the most sensitive records in an HR system.
+- **Pass means:** other reviews are hidden and also blocked.
+- **Fail means:** a reviewer can read someone else's review.
+- **Latest result:** passed locally in Chromium (December 16, 2026).
+
+### A reviewer saves a draft within the rating limits
+
+`test_reviewer_saves_a_draft_within_the_rating_limits` · TC-SITE-119 · REQ-14.1
+
+- **Checks:** a rating of 11 is refused when the maximum is 10. A rating of 7 with a comment is saved as a draft, and is still there when the review is opened again.
+- **Why it matters:** a review is rarely written in one sitting.
+- **Pass means:** the limit works and the draft is kept, with the review **In Progress**.
+- **Fail means:** impossible ratings are accepted, or a reviewer loses their work.
+- **Limits:** The lower limit isn't checked. It doesn't check whether the employee can see the draft.
+- **Latest result:** passed locally in Chromium (December 16, 2026).
+
+### A review can't be completed without a final rating
+
+`test_review_cannot_be_completed_without_a_final_rating` · TC-SITE-120 · REQ-14.1
+
+- **Checks:** choosing **Complete** without the final fields marks all three as required, and the review stays **Activated**.
+- **Why it matters:** a review without a final rating doesn't tell the employee where they stand.
+- **Pass means:** incomplete reviews stay open.
+- **Fail means:** a review can be closed without a result.
 - **Latest result:** passed locally in Chromium (December 16, 2026).

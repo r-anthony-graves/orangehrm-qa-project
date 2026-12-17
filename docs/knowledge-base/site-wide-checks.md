@@ -1,10 +1,10 @@
 # Site-Wide Checks, Sign-In and Dashboard
 
-Every screen is opened once, and an ordinary employee is kept out of the administrator's screens. The sign-in and dashboard tests here fill gaps left by the [earlier ones](login-and-navigation.md).
+Every screen is opened once, and ordinary employees and specialist roles are kept out of screens that aren't theirs. The sign-in and dashboard tests here fill gaps left by the [earlier ones](login-and-navigation.md).
 
 These tests run only against a local OrangeHRM with the [seed data](../database/seed-data.md). They create temporary employees and records, and delete them afterwards.
 
-Source: [`test_every_screen.py`](../../tests/site/test_every_screen.py), [`test_sign_in_and_dashboard.py`](../../tests/site/test_sign_in_and_dashboard.py) · [All pages](README.md)
+Source: [`test_every_screen.py`](../../tests/site/test_every_screen.py), [`test_sign_in_and_dashboard.py`](../../tests/site/test_sign_in_and_dashboard.py), [`test_specialist_access.py`](../../tests/site/test_specialist_access.py) · [All pages](README.md)
 
 ### Every screen opens
 
@@ -132,3 +132,14 @@ Source: [`test_every_screen.py`](../../tests/site/test_every_screen.py), [`test_
 - **Fail means:** an employee can reach the screen named in the result.
 - **Limits:** It covers eight screens, not all of them.
 - **Latest result:** all 8 cases passed locally in Chromium (December 16, 2026).
+
+### Specialists reach only their own screens
+
+`test_specialist_reaches_only_their_own_screens` · TC-SITE-121 · REQ-17.2
+
+- **Checks:** a project admin, a hiring manager, an interviewer and a reviewer each open their own screen. Seven other screens are refused by address, and the **Admin** menu isn't shown.
+- **Why it matters:** OrangeHRM gives these roles automatically, from a project, vacancy, interview or review, so nobody grants the access by hand.
+- **Pass means:** each role opens what it needs and nothing else that was tried.
+- **Fail means:** the message names the screen that should have been refused.
+- **Limits:** It covers seven screens for each role, not all of them. A reviewer is always also the employee's supervisor, so they can open the employee list.
+- **Latest result:** all 4 cases passed locally in Chromium (December 16, 2026).

@@ -17,7 +17,7 @@
 
 ## Summary
 
-Of 174 test cases, 168 passed and five failed because of known, open defects. One was run but isn't verified, because it needs a person to review the layout.
+Of 188 test cases, 182 passed and five failed because of known, open defects. One was run but isn't verified, because it needs a person to review the layout.
 
 The most important open issue is **BUG-ORANGEHRM-002** (High severity): an incomplete API request can erase an employee's job details while reporting success.
 
@@ -27,8 +27,8 @@ The most important open issue is **BUG-ORANGEHRM-002** (High severity): an incom
 
 | Metric | Count |
 |---|---:|
-| Total test cases | 174 |
-| Passed | 168 |
+| Total test cases | 188 |
+| Passed | 182 |
 | Failed (known defects) | 5 |
 | Not verified | 1 |
 | Blocked | 0 |
@@ -57,7 +57,7 @@ These counts are manual test cases from the matrix. The next table counts automa
 | Browser, Firefox | 26 passed, 5 skipped | 31 passed |
 | Browser, WebKit | 26 passed, 5 skipped | 31 passed |
 | API | 21 passed, 47 skipped, 1 expected failure | 67 passed, 2 expected failures |
-| Full-site browser tests, Chromium | Not run there (they change data) | 381 passed, 3 expected failures |
+| Full-site browser tests, Chromium | Not run there (they change data) | 398 passed, 3 expected failures |
 
 Skipped tests create data or need prepared accounts, so they don't run on the shared demo. All of them ran locally.
 

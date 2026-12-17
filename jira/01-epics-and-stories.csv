@@ -275,7 +275,8 @@ Requirement REQ-6.4: Recruiters shall be able to take a candidate from applicati
 Acceptance criteria:
 - Each step leads to the right status.
 - Hiring creates an employee.
-- A candidate can be rejected, fail an interview or decline an offer.",High,6,orangehrm,REQ-6.4
+- A candidate can be rejected, fail an interview or decline an offer.
+- Hiring managers see only candidates for their own vacancies, and interviewers only those they interview.",High,6,orangehrm,REQ-6.4
 131,Story,US-REC-005: Public Job Applications,"As a job applicant, I want to apply online without an account so that I can be considered for the job.
 
 Requirement REQ-6.5: Anyone shall be able to apply for a published vacancy without signing in.
@@ -419,6 +420,7 @@ Requirement REQ-12.2: Authorized users shall be able to maintain projects and th
 
 Acceptance criteria:
 - A project can be added, given an activity and deleted.
+- A project admin maintains the activities of their own projects only.
 - Required fields are enforced.",Medium,12,orangehrm,REQ-12.2
 147,Story,US-TIME-003: Time and Attendance Reports,"As a manager, I want reports of hours worked so that I can see where time goes.
 
@@ -459,6 +461,7 @@ Acceptance criteria:
 - The employee and the supervisor can each give ratings.
 - The supervisor closes the review with a final rating.
 - Only the employee's own supervisor can be the reviewer.
+- Reviewers see only their own reviews.
 - Required fields are enforced.",High,14,orangehrm,REQ-14.1
 152,Story,US-PERF-002: Performance Trackers,"As a supervisor, I want to log progress during the year so that reviews are based on evidence.
 
@@ -510,4 +513,5 @@ Requirement REQ-17.2: Employees shall not be able to see or open administrator s
 
 Acceptance criteria:
 - Administrator modules aren't in an employee's menu.
-- Typing a screen's address is refused.",High,17,orangehrm,REQ-17.2
+- Typing a screen's address is refused.
+- Project admins, hiring managers, interviewers and reviewers can open only the screens their role needs.",High,17,orangehrm,REQ-17.2

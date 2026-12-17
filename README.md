@@ -4,15 +4,15 @@ Automated browser and API tests for [OrangeHRM](https://www.orangehrm.com/), an 
 
 **Tools:** Python, pytest, Playwright, Postman, Jira/Xray import files
 
-> **Designed for a local setup.** The tests are meant to run against your own copy of OrangeHRM, because most of them create, change and delete data. Without one, they run against OrangeHRM's public demo, where 436 of the 484 results are skipped. [Set up OrangeHRM locally](docs/test-execution/local-setup.md) to run everything.
+> **Designed for a local setup.** The tests are meant to run against your own copy of OrangeHRM, because most of them create, change and delete data. Without one, they run against OrangeHRM's public demo, where 453 of the 501 results are skipped. [Set up OrangeHRM locally](docs/test-execution/local-setup.md) to run everything.
 
 ## Results
 
-161 tests produce 484 results, because some run once for each of several inputs. Last full run: December 16, 2026, in Chromium against a local OrangeHRM 5.9.1.
+175 tests produce 501 results, because some run once for each of several inputs. Last full run: December 16, 2026, in Chromium against a local OrangeHRM 5.9.1.
 
 | Passed | Failed unexpectedly | Expected failures |
 |---:|---:|---:|
-| 479 | 0 | 5 |
+| 496 | 0 | 5 |
 
 Each expected failure is a test for one of the defects below. If a defect is fixed, its test reports it.
 
@@ -38,7 +38,7 @@ I also built a local web page for choosing tests by plain-English name, running 
 |---|---|
 | How problems are investigated, including one that wasn't a product bug | [Case studies](docs/knowledge-base/case-studies.md) |
 | A business process tested across three people | [A performance review from start to finish](docs/knowledge-base/claims-and-performance.md#a-performance-review-from-start-to-finish) |
-| Access control | [API tests for each role](docs/knowledge-base/api-roles.md) and [screens blocked by role](docs/knowledge-base/site-wide-checks.md#employees-cant-open-administrator-screens-by-address) |
+| Access control | [API tests for each role](docs/knowledge-base/api-roles.md) and [screens blocked by role](docs/knowledge-base/site-wide-checks.md#specialists-reach-only-their-own-screens) |
 | What each test checks, and what it doesn't prove | [Test knowledge base](docs/knowledge-base/README.md) |
 | Requirements linked to tests and results | [Traceability matrix](docs/traceability/requirements-traceability-matrix.md) |
 | Test code | [Full-site tests](tests/site/), [API tests](tests/api/), [page objects](pages/) and the [test runner](runner/) |
@@ -57,7 +57,7 @@ python -m playwright install
 python -m pytest -n 3
 ```
 
-Expect about 47 passed, 436 skipped and 1 expected failure. The skipped tests aren't broken: they change data or need prepared accounts, so they only run locally.
+Expect about 47 passed, 453 skipped and 1 expected failure. The skipped tests aren't broken: they change data or need prepared accounts, so they only run locally.
 
 ## Limits
 

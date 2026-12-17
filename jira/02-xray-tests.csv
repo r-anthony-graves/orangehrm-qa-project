@@ -349,225 +349,267 @@ Automated in: tests/site/test_hiring.py::test_candidate_can_be_found_and_deleted
 98,TC-SITE-072: Anyone can apply for a published vacancy,Generic,Medium,automated,Recruitment Module,"TC-SITE-072 (REQ-6.5, US-REC-005)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_hiring.py::test_anyone_can_apply_for_a_published_vacancy",,,,tests/site/test_hiring.py::test_anyone_can_apply_for_a_published_vacancy,US-REC-005
-99,TC-MYINFO-001: Verify My Info Module Opens,Manual,Medium,manual,My Info Module,"TC-MYINFO-001 (REQ-7.1, US-MYINFO-001)
+99,TC-SITE-108: A hiring manager and an interviewer fill a vacancy,Generic,Medium,automated,Recruitment Module,"TC-SITE-108 (REQ-6.4, US-REC-004)
+Preconditions: Target: Local + seed
+Automated in: tests/site/test_hiring.py::test_hiring_manager_and_interviewer_fill_a_vacancy",,,,tests/site/test_hiring.py::test_hiring_manager_and_interviewer_fill_a_vacancy,US-REC-004
+100,TC-SITE-109: A hiring manager sees only their own candidates,Generic,High,automated,Recruitment Module,"TC-SITE-109 (REQ-6.4, US-REC-004)
+Preconditions: Target: Local + seed
+Automated in: tests/site/test_hiring.py::test_hiring_manager_sees_only_their_own_candidates",,,,tests/site/test_hiring.py::test_hiring_manager_sees_only_their_own_candidates,US-REC-004
+101,TC-SITE-110: A hiring manager adds and deletes a candidate,Generic,Medium,automated,Recruitment Module,"TC-SITE-110 (REQ-6.4, US-REC-004)
+Preconditions: Target: Local + seed
+Automated in: tests/site/test_hiring.py::test_hiring_manager_adds_and_deletes_a_candidate",,,,tests/site/test_hiring.py::test_hiring_manager_adds_and_deletes_a_candidate,US-REC-004
+102,TC-SITE-111: An interviewer sees only the candidates they interview,Generic,High,automated,Recruitment Module,"TC-SITE-111 (REQ-6.4, US-REC-004)
+Preconditions: Target: Local + seed
+Automated in: tests/site/test_hiring.py::test_interviewer_sees_only_the_candidates_they_interview",,,,tests/site/test_hiring.py::test_interviewer_sees_only_the_candidates_they_interview,US-REC-004
+103,TC-SITE-112: An interviewer decides only on the interview,Generic,Medium,automated,Recruitment Module,"TC-SITE-112 (REQ-6.4, US-REC-004)
+Preconditions: Target: Local + seed
+Automated in: tests/site/test_hiring.py::test_interviewer_decides_only_on_the_interview",,,,tests/site/test_hiring.py::test_interviewer_decides_only_on_the_interview,US-REC-004
+104,TC-SITE-113: Interview notes reach the hiring manager,Generic,Medium,automated,Recruitment Module,"TC-SITE-113 (REQ-6.4, US-REC-004)
+Preconditions: Target: Local + seed
+Automated in: tests/site/test_hiring.py::test_interview_notes_reach_the_hiring_manager",,,,tests/site/test_hiring.py::test_interview_notes_reach_the_hiring_manager,US-REC-004
+105,TC-MYINFO-001: Verify My Info Module Opens,Manual,Medium,manual,My Info Module,"TC-MYINFO-001 (REQ-7.1, US-MYINFO-001)
 Preconditions: User is logged in",Log in using valid credentials.,Admin / admin123,,,US-MYINFO-001
-99,,,,,,,Click My Info in the left navigation menu.,,,,
-99,,,,,,,Observe the My Info page.,,The My Info module opens and displays personal information in a readable format.,,
-100,TC-MYINFO-003: Saved Personal Information Persists,Manual,Medium,manual,My Info Module,"TC-MYINFO-003 (REQ-7.2, US-MYINFO-002)
+105,,,,,,,Click My Info in the left navigation menu.,,,,
+105,,,,,,,Observe the My Info page.,,The My Info module opens and displays personal information in a readable format.,,
+106,TC-MYINFO-003: Saved Personal Information Persists,Manual,Medium,manual,My Info Module,"TC-MYINFO-003 (REQ-7.2, US-MYINFO-002)
 Preconditions: User is logged in as Admin; local instance only",Open My Info.,A new middle name (original restored afterwards),,,US-MYINFO-002
-100,,,,,,,Change the middle name and click Save.,,,,
-100,,,,,,,Reload the page.,,A success message appears and the new value is still shown after reload. This also covers the Save button (TC-UI-002).,,
-101,TC-VAL-001: Verify Required Field Validation,Manual,High,manual,Validation and Error Handling,"TC-VAL-001 (REQ-8.1, US-VAL-001)
+106,,,,,,,Change the middle name and click Save.,,,,
+106,,,,,,,Reload the page.,,A success message appears and the new value is still shown after reload. This also covers the Save button (TC-UI-002).,,
+107,TC-VAL-001: Verify Required Field Validation,Manual,High,manual,Validation and Error Handling,"TC-VAL-001 (REQ-8.1, US-VAL-001)
 Preconditions: User is on a form with required fields",Open a form with required fields.,Required fields left blank,,,US-VAL-001
-101,,,,,,,Leave required fields blank.,,,,
-101,,,,,,,Click Save or Submit.,,,,
-101,,,,,,,Observe validation messages.,,Validation messages appear near the related fields and the form is not saved.,,
-102,TC-VAL-002: Invalid Date Validation,Manual,Medium,manual,Validation and Error Handling,"TC-VAL-002 (REQ-8.2, US-VAL-002)
+107,,,,,,,Leave required fields blank.,,,,
+107,,,,,,,Click Save or Submit.,,,,
+107,,,,,,,Observe validation messages.,,Validation messages appear near the related fields and the form is not saved.,,
+108,TC-VAL-002: Invalid Date Validation,Manual,Medium,manual,Validation and Error Handling,"TC-VAL-002 (REQ-8.2, US-VAL-002)
 Preconditions: User is logged in as Admin",Open Recruitment > Candidates.,not-a-date,,,US-VAL-002
-102,,,,,,,Type not-a-date into a date filter and leave the field.,,A valid-date (yyyy-mm-dd) error is shown.,,
-103,TC-VAL-003: Invalid Email Validation,Manual,Medium,manual,Validation and Error Handling,"TC-VAL-003 (REQ-8.2, US-VAL-002)
+108,,,,,,,Type not-a-date into a date filter and leave the field.,,A valid-date (yyyy-mm-dd) error is shown.,,
+109,TC-VAL-003: Invalid Email Validation,Manual,Medium,manual,Validation and Error Handling,"TC-VAL-003 (REQ-8.2, US-VAL-002)
 Preconditions: User is logged in as Admin",Open Add Candidate.,not-an-email,,,US-VAL-002
-103,,,,,,,Enter an invalid email.,,,,
-103,,,,,,,Click Save.,,The expected-format error is shown and nothing is saved.,,
-104,TC-UI-001: Verify Page Layout Consistency,Manual,Low,manual,User Interface and Usability,"TC-UI-001 (REQ-9.1, US-UI-001)
+109,,,,,,,Enter an invalid email.,,,,
+109,,,,,,,Click Save.,,The expected-format error is shown and nothing is saved.,,
+110,TC-UI-001: Verify Page Layout Consistency,Manual,Low,manual,User Interface and Usability,"TC-UI-001 (REQ-9.1, US-UI-001)
 Preconditions: User is logged in","Navigate to Dashboard, Admin, PIM, Leave, Recruitment, and My Info.",None,,,US-UI-001
-104,,,,,,,"Observe layout, text, buttons, and navigation.",,,,
-104,,,,,,,Capture screenshots of each page.,,"Pages display consistent navigation, readable text, and no broken layout.",,
-105,TC-UI-002: Save Button,Manual,Medium,manual,User Interface and Usability,"TC-UI-002 (REQ-9.2, US-UI-002)
+110,,,,,,,"Observe layout, text, buttons, and navigation.",,,,
+110,,,,,,,Capture screenshots of each page.,,"Pages display consistent navigation, readable text, and no broken layout.",,
+111,TC-UI-002: Save Button,Manual,Medium,manual,User Interface and Usability,"TC-UI-002 (REQ-9.2, US-UI-002)
 Preconditions: User is logged in as Admin; local instance only",Edit a field on My Info.,Same as TC-MYINFO-003,,,US-UI-002
-105,,,,,,,Click Save.,,The change is saved and confirmed.,,
-106,TC-UI-003: Cancel Button,Manual,Medium,manual,User Interface and Usability,"TC-UI-003 (REQ-9.2, US-UI-002)
+111,,,,,,,Click Save.,,The change is saved and confirmed.,,
+112,TC-UI-003: Cancel Button,Manual,Medium,manual,User Interface and Usability,"TC-UI-003 (REQ-9.2, US-UI-002)
 Preconditions: User is logged in as Admin",Open Add Candidate.,Partly filled Add Candidate form,,,US-UI-002
-106,,,,,,,Fill some fields.,,,,
-106,,,,,,,Click Cancel.,,The candidate list opens and nothing is saved.,,
-107,TC-LOGOUT-001: Verify User Logout,Manual,High,manual,Logout and Session Handling,"TC-LOGOUT-001 (REQ-10.1, US-LOGOUT-001)
+112,,,,,,,Fill some fields.,,,,
+112,,,,,,,Click Cancel.,,The candidate list opens and nothing is saved.,,
+113,TC-LOGOUT-001: Verify User Logout,Manual,High,manual,Logout and Session Handling,"TC-LOGOUT-001 (REQ-10.1, US-LOGOUT-001)
 Preconditions: User is logged in",Log in using valid credentials.,Admin / admin123,,,US-LOGOUT-001
-107,,,,,,,Open the user dropdown menu.,,,,
-107,,,,,,,Click Logout.,,,,
-107,,,,,,,Observe the resulting page.,,The system logs the user out and redirects to the login page.,,
-108,TC-LOGOUT-002: Verify Restricted Access After Logout,Manual,High,manual,Logout and Session Handling,"TC-LOGOUT-002 (REQ-10.2, US-LOGOUT-002)
+113,,,,,,,Open the user dropdown menu.,,,,
+113,,,,,,,Click Logout.,,,,
+113,,,,,,,Observe the resulting page.,,The system logs the user out and redirects to the login page.,,
+114,TC-LOGOUT-002: Verify Restricted Access After Logout,Manual,High,manual,Logout and Session Handling,"TC-LOGOUT-002 (REQ-10.2, US-LOGOUT-002)
 Preconditions: User has logged out",Log in using valid credentials.,Protected dashboard URL,,,US-LOGOUT-002
-108,,,,,,,Navigate to Dashboard.,,,,
-108,,,,,,,Log out.,,,,
-108,,,,,,,Attempt to access a protected page using browser back button or direct URL.,,,,
-108,,,,,,,Observe system behavior.,,The system requires login again and does not expose protected user data.,,
-109,TC-SITE-073: The Back button shows nothing after logout,Generic,High,automated,Logout and Session Handling,"TC-SITE-073 (REQ-10.2, US-LOGOUT-002)
+114,,,,,,,Navigate to Dashboard.,,,,
+114,,,,,,,Log out.,,,,
+114,,,,,,,Attempt to access a protected page using browser back button or direct URL.,,,,
+114,,,,,,,Observe system behavior.,,The system requires login again and does not expose protected user data.,,
+115,TC-SITE-073: The Back button shows nothing after logout,Generic,High,automated,Logout and Session Handling,"TC-SITE-073 (REQ-10.2, US-LOGOUT-002)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_sign_in_and_dashboard.py::test_back_button_after_logout_shows_no_data",,,,tests/site/test_sign_in_and_dashboard.py::test_back_button_after_logout_shows_no_data,US-LOGOUT-002
-110,TC-API-001: Anonymous request is rejected with 401 (5 endpoints),Generic,High,automated,REST API,"TC-API-001 (REQ-11.1, US-API-001)
+116,TC-API-001: Anonymous request is rejected with 401 (5 endpoints),Generic,High,automated,REST API,"TC-API-001 (REQ-11.1, US-API-001)
 Preconditions: Target: Any
 Automated in: tests/api/test_api_auth.py::test_anonymous_request_is_rejected",,,,tests/api/test_api_auth.py::test_anonymous_request_is_rejected,US-API-001
-111,TC-API-002: Invalid credentials do not create a session,Generic,Medium,automated,REST API,"TC-API-002 (REQ-11.1, US-API-001)
+117,TC-API-002: Invalid credentials do not create a session,Generic,Medium,automated,REST API,"TC-API-002 (REQ-11.1, US-API-001)
 Preconditions: Target: Any
 Automated in: tests/api/test_api_auth.py::test_invalid_credentials_do_not_create_a_session",,,,tests/api/test_api_auth.py::test_invalid_credentials_do_not_create_a_session,US-API-001
-112,TC-API-003: Valid admin session can read,Generic,Medium,automated,REST API,"TC-API-003 (REQ-11.1, US-API-001)
+118,TC-API-003: Valid admin session can read,Generic,Medium,automated,REST API,"TC-API-003 (REQ-11.1, US-API-001)
 Preconditions: Target: Any
 Automated in: tests/api/test_api_auth.py::test_valid_admin_session_can_read",,,,tests/api/test_api_auth.py::test_valid_admin_session_can_read,US-API-001
-113,TC-API-004: List endpoints follow the response envelope (6 endpoints),Generic,Medium,automated,REST API,"TC-API-004 (REQ-11.2, US-API-002)
+119,TC-API-004: List endpoints follow the response envelope (6 endpoints),Generic,Medium,automated,REST API,"TC-API-004 (REQ-11.2, US-API-002)
 Preconditions: Target: Any
 Automated in: tests/api/test_api_contract.py::test_list_endpoint_follows_the_response_envelope",,,,tests/api/test_api_contract.py::test_list_endpoint_follows_the_response_envelope,US-API-002
-114,TC-API-005: Employee records expose the documented fields,Generic,Medium,automated,REST API,"TC-API-005 (REQ-11.2, US-API-002)
+120,TC-API-005: Employee records expose the documented fields,Generic,Medium,automated,REST API,"TC-API-005 (REQ-11.2, US-API-002)
 Preconditions: Target: Any
 Automated in: tests/api/test_api_contract.py::test_employee_records_expose_the_documented_fields",,,,tests/api/test_api_contract.py::test_employee_records_expose_the_documented_fields,US-API-002
-115,TC-API-006: Pagination pages do not overlap and total is stable,Generic,Medium,automated,REST API,"TC-API-006 (REQ-11.2, US-API-002)
+121,TC-API-006: Pagination pages do not overlap and total is stable,Generic,Medium,automated,REST API,"TC-API-006 (REQ-11.2, US-API-002)
 Preconditions: Target: Any
 Automated in: tests/api/test_api_contract.py::test_pagination_pages_do_not_overlap_and_total_is_stable",,,,tests/api/test_api_contract.py::test_pagination_pages_do_not_overlap_and_total_is_stable,US-API-002
-116,TC-API-007: Employee count matches list total,Generic,Medium,automated,REST API,"TC-API-007 (REQ-11.2, US-API-002)
+122,TC-API-007: Employee count matches list total,Generic,Medium,automated,REST API,"TC-API-007 (REQ-11.2, US-API-002)
 Preconditions: Target: Any
 Automated in: tests/api/test_api_contract.py::test_employee_count_matches_list_total",,,,tests/api/test_api_contract.py::test_employee_count_matches_list_total,US-API-002
-117,TC-API-008: Name filter returns only matching employees,Generic,Medium,automated,REST API,"TC-API-008 (REQ-11.2, US-API-002)
+123,TC-API-008: Name filter returns only matching employees,Generic,Medium,automated,REST API,"TC-API-008 (REQ-11.2, US-API-002)
 Preconditions: Target: Any
 Automated in: tests/api/test_api_contract.py::test_name_filter_returns_only_matching_employees",,,,tests/api/test_api_contract.py::test_name_filter_returns_only_matching_employees,US-API-002
-118,TC-API-009: Invalid query parameters rejected with the offending key (3 cases),Generic,Medium,automated,REST API,"TC-API-009 (REQ-11.3, US-API-003)
+124,TC-API-009: Invalid query parameters rejected with the offending key (3 cases),Generic,Medium,automated,REST API,"TC-API-009 (REQ-11.3, US-API-003)
 Preconditions: Target: Any
 Automated in: tests/api/test_api_validation.py::test_invalid_query_parameters_are_rejected_with_the_offending_key",,,,tests/api/test_api_validation.py::test_invalid_query_parameters_are_rejected_with_the_offending_key,US-API-003
-119,TC-API-010: Unknown route returns 404,Generic,Medium,automated,REST API,"TC-API-010 (REQ-11.3, US-API-003)
+125,TC-API-010: Unknown route returns 404,Generic,Medium,automated,REST API,"TC-API-010 (REQ-11.3, US-API-003)
 Preconditions: Target: Any
 Automated in: tests/api/test_api_validation.py::test_unknown_route_returns_404",,,,tests/api/test_api_validation.py::test_unknown_route_returns_404,US-API-003
-120,TC-API-011: Invalid employee body rejected and creates nothing (5 cases),Generic,Medium,automated,REST API,"TC-API-011 (REQ-11.3, US-API-003)
+126,TC-API-011: Invalid employee body rejected and creates nothing (5 cases),Generic,Medium,automated,REST API,"TC-API-011 (REQ-11.3, US-API-003)
 Preconditions: Target: Local
 Automated in: tests/api/test_api_validation.py::test_invalid_employee_body_is_rejected_and_creates_nothing",,,,tests/api/test_api_validation.py::test_invalid_employee_body_is_rejected_and_creates_nothing,US-API-003
-121,TC-API-012: Weak password rejected when creating a user,Generic,High,automated,REST API,"TC-API-012 (REQ-11.3, US-API-003)
+127,TC-API-012: Weak password rejected when creating a user,Generic,High,automated,REST API,"TC-API-012 (REQ-11.3, US-API-003)
 Preconditions: Target: Local
 Automated in: tests/api/test_api_validation.py::test_weak_password_is_rejected_when_creating_a_user",,,,tests/api/test_api_validation.py::test_weak_password_is_rejected_when_creating_a_user,US-API-003
-122,"TC-API-013: Employee lifecycle: create, read, update, duplicate id, delete",Generic,Medium,automated,REST API,"TC-API-013 (REQ-11.4, US-API-004)
+128,"TC-API-013: Employee lifecycle: create, read, update, duplicate id, delete",Generic,Medium,automated,REST API,"TC-API-013 (REQ-11.4, US-API-004)
 Preconditions: Target: Local
 Automated in: tests/api/test_api_crud.py::test_employee_full_lifecycle",,,,tests/api/test_api_crud.py::test_employee_full_lifecycle,US-API-004
-123,TC-API-014: Deleting a nonexistent employee returns 404,Generic,Medium,automated,REST API,"TC-API-014 (REQ-11.4, US-API-004)
+129,TC-API-014: Deleting a nonexistent employee returns 404,Generic,Medium,automated,REST API,"TC-API-014 (REQ-11.4, US-API-004)
 Preconditions: Target: Local
 Automated in: tests/api/test_api_crud.py::test_deleting_a_nonexistent_employee_is_a_404",,,,tests/api/test_api_crud.py::test_deleting_a_nonexistent_employee_is_a_404,US-API-004
-124,TC-API-015: Job title lifecycle and uniqueness,Generic,Medium,automated,REST API,"TC-API-015 (REQ-11.4, US-API-004)
+130,TC-API-015: Job title lifecycle and uniqueness,Generic,Medium,automated,REST API,"TC-API-015 (REQ-11.4, US-API-004)
 Preconditions: Target: Local
 Automated in: tests/api/test_api_crud.py::test_job_title_lifecycle_and_uniqueness",,,,tests/api/test_api_crud.py::test_job_title_lifecycle_and_uniqueness,US-API-004
-125,TC-API-016: Role access matrix: each role gets 200 or 403 as its definition implies,Generic,High,automated,REST API,"TC-API-016 (REQ-11.5, US-API-005)
+131,TC-API-016: Role access matrix: each role gets 200 or 403 as its definition implies,Generic,High,automated,REST API,"TC-API-016 (REQ-11.5, US-API-005)
 Preconditions: Target: Local + seed
 Automated in: tests/api/test_api_roles.py::test_role_access_matrix",,,,tests/api/test_api_roles.py::test_role_access_matrix,US-API-005
-126,TC-API-017: ESS user cannot see other employees,Generic,High,automated,REST API,"TC-API-017 (REQ-11.5, US-API-005)
+132,TC-API-017: ESS user cannot see other employees,Generic,High,automated,REST API,"TC-API-017 (REQ-11.5, US-API-005)
 Preconditions: Target: Local + seed
 Automated in: tests/api/test_api_roles.py::test_ess_user_cannot_see_other_employees",,,,tests/api/test_api_roles.py::test_ess_user_cannot_see_other_employees,US-API-005
-127,TC-API-018: Supervisor sees only their team,Generic,High,automated,REST API,"TC-API-018 (REQ-11.5, US-API-005)
+133,TC-API-018: Supervisor sees only their team,Generic,High,automated,REST API,"TC-API-018 (REQ-11.5, US-API-005)
 Preconditions: Target: Local + seed
 Automated in: tests/api/test_api_roles.py::test_supervisor_sees_only_their_team",,,,tests/api/test_api_roles.py::test_supervisor_sees_only_their_team,US-API-005
-128,TC-API-019: Interviewer sees only their candidate,Generic,High,automated,REST API,"TC-API-019 (REQ-11.5, US-API-005)
+134,TC-API-019: Interviewer sees only their candidate,Generic,High,automated,REST API,"TC-API-019 (REQ-11.5, US-API-005)
 Preconditions: Target: Local + seed
 Automated in: tests/api/test_api_roles.py::test_interviewer_sees_only_the_candidate_they_interview",,,,tests/api/test_api_roles.py::test_interviewer_sees_only_the_candidate_they_interview,US-API-005
-129,TC-API-020: Hiring manager sees their vacancy,Generic,Medium,automated,REST API,"TC-API-020 (REQ-11.5, US-API-005)
+135,TC-API-020: Hiring manager sees their vacancy,Generic,Medium,automated,REST API,"TC-API-020 (REQ-11.5, US-API-005)
 Preconditions: Target: Local + seed
 Automated in: tests/api/test_api_roles.py::test_hiring_manager_sees_their_vacancy",,,,tests/api/test_api_roles.py::test_hiring_manager_sees_their_vacancy,US-API-005
-130,TC-API-021: Project admin sees administered projects,Generic,Medium,automated,REST API,"TC-API-021 (REQ-11.5, US-API-005)
+136,TC-API-021: Project admin sees administered projects,Generic,Medium,automated,REST API,"TC-API-021 (REQ-11.5, US-API-005)
 Preconditions: Target: Local + seed
 Automated in: tests/api/test_api_roles.py::test_project_admin_sees_the_projects_they_administer",,,,tests/api/test_api_roles.py::test_project_admin_sees_the_projects_they_administer,US-API-005
-131,TC-API-022: Reviewer sees the assigned review,Generic,Medium,automated,REST API,"TC-API-022 (REQ-11.5, US-API-005)
+137,TC-API-022: Reviewer sees the assigned review,Generic,Medium,automated,REST API,"TC-API-022 (REQ-11.5, US-API-005)
 Preconditions: Target: Local + seed
 Automated in: tests/api/test_api_roles.py::test_reviewer_sees_the_review_assigned_to_them",,,,tests/api/test_api_roles.py::test_reviewer_sees_the_review_assigned_to_them,US-API-005
-132,TC-API-023: Disabled user cannot log in,Generic,High,automated,REST API,"TC-API-023 (REQ-11.5, US-API-005)
+138,TC-API-023: Disabled user cannot log in,Generic,High,automated,REST API,"TC-API-023 (REQ-11.5, US-API-005)
 Preconditions: Target: Local + seed
 Automated in: tests/api/test_api_roles.py::test_disabled_user_cannot_log_in",,,,tests/api/test_api_roles.py::test_disabled_user_cannot_log_in,US-API-005
-133,"TC-API-024: Malformed JSON body gets 400 and changes nothing (xfail, BUG-ORANGEHRM-002)",Generic,Medium,automated,REST API,"TC-API-024 (REQ-11.3, US-API-003)
+139,"TC-API-024: Malformed JSON body gets 400 and changes nothing (xfail, BUG-ORANGEHRM-002)",Generic,Medium,automated,REST API,"TC-API-024 (REQ-11.3, US-API-003)
 Preconditions: Target: Local
 Automated in: tests/api/test_api_validation.py::test_malformed_json_body_is_rejected_and_changes_nothing",,,,tests/api/test_api_validation.py::test_malformed_json_body_is_rejected_and_changes_nothing,US-API-003
-134,"TC-API-025: Nonexistent employee returns 404 (xfail, BUG-ORANGEHRM-001)",Generic,Medium,automated,REST API,"TC-API-025 (REQ-11.3, US-API-003)
+140,"TC-API-025: Nonexistent employee returns 404 (xfail, BUG-ORANGEHRM-001)",Generic,Medium,automated,REST API,"TC-API-025 (REQ-11.3, US-API-003)
 Preconditions: Target: Any
 Automated in: tests/api/test_api_validation.py::test_nonexistent_employee_returns_404",,,,tests/api/test_api_validation.py::test_nonexistent_employee_returns_404,US-API-003
-135,TC-SITE-074: A supervisor approves or rejects a timesheet (2 cases),Generic,Medium,automated,Time and Attendance,"TC-SITE-074 (REQ-12.1, US-TIME-001)
+141,TC-SITE-074: A supervisor approves or rejects a timesheet (2 cases),Generic,Medium,automated,Time and Attendance,"TC-SITE-074 (REQ-12.1, US-TIME-001)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_time.py::test_supervisor_decides_on_a_timesheet",,,,tests/site/test_time.py::test_supervisor_decides_on_a_timesheet,US-TIME-001
-136,TC-SITE-075: A day can't have 25 hours,Generic,Medium,automated,Time and Attendance,"TC-SITE-075 (REQ-12.1, US-TIME-001)
+142,TC-SITE-075: A day can't have 25 hours,Generic,Medium,automated,Time and Attendance,"TC-SITE-075 (REQ-12.1, US-TIME-001)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_time.py::test_timesheet_rejects_impossible_hours",,,,tests/site/test_time.py::test_timesheet_rejects_impossible_hours,US-TIME-001
-137,TC-SITE-076: Projects and activities can be maintained,Generic,Medium,automated,Time and Attendance,"TC-SITE-076 (REQ-12.2, US-TIME-002)
+143,TC-SITE-076: Projects and activities can be maintained,Generic,Medium,automated,Time and Attendance,"TC-SITE-076 (REQ-12.2, US-TIME-002)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_time.py::test_project_can_be_added_given_an_activity_and_deleted",,,,tests/site/test_time.py::test_project_can_be_added_given_an_activity_and_deleted,US-TIME-002
-138,TC-SITE-077: Projects enforce their required fields,Generic,Medium,automated,Time and Attendance,"TC-SITE-077 (REQ-12.2, US-TIME-002)
+144,TC-SITE-077: Projects enforce their required fields,Generic,Medium,automated,Time and Attendance,"TC-SITE-077 (REQ-12.2, US-TIME-002)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_time.py::test_project_required_fields",,,,tests/site/test_time.py::test_project_required_fields,US-TIME-002
-139,TC-SITE-078: Reports total the hours that were logged,Generic,Medium,automated,Time and Attendance,"TC-SITE-078 (REQ-12.3, US-TIME-003)
+145,TC-SITE-078: Reports total the hours that were logged,Generic,Medium,automated,Time and Attendance,"TC-SITE-078 (REQ-12.3, US-TIME-003)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_time.py::test_time_reports_include_logged_hours",,,,tests/site/test_time.py::test_time_reports_include_logged_hours,US-TIME-003
-140,TC-SITE-079: The attendance summary runs,Generic,Medium,automated,Time and Attendance,"TC-SITE-079 (REQ-12.3, US-TIME-003)
+146,TC-SITE-079: The attendance summary runs,Generic,Medium,automated,Time and Attendance,"TC-SITE-079 (REQ-12.3, US-TIME-003)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_time.py::test_attendance_summary_report",,,,tests/site/test_time.py::test_attendance_summary_report,US-TIME-003
-141,TC-SITE-080: Punching in and out creates one record,Generic,Medium,automated,Time and Attendance,"TC-SITE-080 (REQ-12.4, US-TIME-004)
+147,TC-SITE-080: Punching in and out creates one record,Generic,Medium,automated,Time and Attendance,"TC-SITE-080 (REQ-12.4, US-TIME-004)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_time.py::test_punch_in_and_out_is_recorded",,,,tests/site/test_time.py::test_punch_in_and_out_is_recorded,US-TIME-004
-142,TC-SITE-081: Attendance records reach the supervisor and administrator,Generic,Medium,automated,Time and Attendance,"TC-SITE-081 (REQ-12.4, US-TIME-004)
+148,TC-SITE-081: Attendance records reach the supervisor and administrator,Generic,Medium,automated,Time and Attendance,"TC-SITE-081 (REQ-12.4, US-TIME-004)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_time.py::test_supervisor_sees_and_admin_deletes_an_attendance_record",,,,tests/site/test_time.py::test_supervisor_sees_and_admin_deletes_an_attendance_record,US-TIME-004
-143,TC-SITE-082: An administrator corrects an attendance record,Generic,Medium,automated,Time and Attendance,"TC-SITE-082 (REQ-12.4, US-TIME-004)
+149,TC-SITE-082: An administrator corrects an attendance record,Generic,Medium,automated,Time and Attendance,"TC-SITE-082 (REQ-12.4, US-TIME-004)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_time.py::test_admin_corrects_an_attendance_record",,,,tests/site/test_time.py::test_admin_corrects_an_attendance_record,US-TIME-004
-144,TC-SITE-083: Attendance settings are kept,Generic,Medium,automated,Time and Attendance,"TC-SITE-083 (REQ-12.4, US-TIME-004)
+150,TC-SITE-083: Attendance settings are kept,Generic,Medium,automated,Time and Attendance,"TC-SITE-083 (REQ-12.4, US-TIME-004)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_time.py::test_attendance_settings_are_saved",,,,tests/site/test_time.py::test_attendance_settings_are_saved,US-TIME-004
-145,TC-SITE-084: A future date has no attendance,Generic,Medium,automated,Time and Attendance,"TC-SITE-084 (REQ-12.4, US-TIME-004)
+151,TC-SITE-084: A future date has no attendance,Generic,Medium,automated,Time and Attendance,"TC-SITE-084 (REQ-12.4, US-TIME-004)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_time.py::test_future_attendance_date_shows_no_records",,,,tests/site/test_time.py::test_future_attendance_date_shows_no_records,US-TIME-004
-146,TC-SITE-085: An employee cancels a claim,Generic,Medium,automated,Claims,"TC-SITE-085 (REQ-13.1, US-CLAIM-001)
+152,TC-SITE-114: A project admin sees only their own projects,Generic,High,automated,Time and Attendance,"TC-SITE-114 (REQ-12.2, US-TIME-002)
+Preconditions: Target: Local + seed
+Automated in: tests/site/test_time.py::test_project_admin_sees_only_their_own_projects",,,,tests/site/test_time.py::test_project_admin_sees_only_their_own_projects,US-TIME-002
+153,TC-SITE-115: A project admin maintains the activities,Generic,Medium,automated,Time and Attendance,"TC-SITE-115 (REQ-12.2, US-TIME-002)
+Preconditions: Target: Local + seed
+Automated in: tests/site/test_time.py::test_project_admin_maintains_the_activities",,,,tests/site/test_time.py::test_project_admin_maintains_the_activities,US-TIME-002
+154,TC-SITE-116: A project admin can't add a project,Generic,High,automated,Time and Attendance,"TC-SITE-116 (REQ-12.2, US-TIME-002)
+Preconditions: Target: Local + seed
+Automated in: tests/site/test_time.py::test_project_admin_cannot_add_a_project",,,,tests/site/test_time.py::test_project_admin_cannot_add_a_project,US-TIME-002
+155,TC-SITE-117: A project admin reports on logged hours,Generic,Medium,automated,Time and Attendance,"TC-SITE-117 (REQ-12.3, US-TIME-003)
+Preconditions: Target: Local + seed
+Automated in: tests/site/test_time.py::test_project_admin_reports_on_logged_hours",,,,tests/site/test_time.py::test_project_admin_reports_on_logged_hours,US-TIME-003
+156,TC-SITE-085: An employee cancels a claim,Generic,Medium,automated,Claims,"TC-SITE-085 (REQ-13.1, US-CLAIM-001)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_claim.py::test_employee_can_cancel_a_claim",,,,tests/site/test_claim.py::test_employee_can_cancel_a_claim,US-CLAIM-001
-147,TC-SITE-086: Expenses can be corrected,Generic,Medium,automated,Claims,"TC-SITE-086 (REQ-13.1, US-CLAIM-001)
+157,TC-SITE-086: Expenses can be corrected,Generic,Medium,automated,Claims,"TC-SITE-086 (REQ-13.1, US-CLAIM-001)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_claim.py::test_expense_can_be_edited_and_deleted",,,,tests/site/test_claim.py::test_expense_can_be_edited_and_deleted,US-CLAIM-001
-148,TC-SITE-087: Claims enforce their required fields (2 cases),Generic,Medium,automated,Claims,"TC-SITE-087 (REQ-13.1, US-CLAIM-001)
+158,TC-SITE-087: Claims enforce their required fields (2 cases),Generic,Medium,automated,Claims,"TC-SITE-087 (REQ-13.1, US-CLAIM-001)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_claim.py::test_claim_required_fields",,,,tests/site/test_claim.py::test_claim_required_fields,US-CLAIM-001
-149,TC-SITE-088: An expense amount must be a number,Generic,Medium,automated,Claims,"TC-SITE-088 (REQ-13.1, US-CLAIM-001)
+159,TC-SITE-088: An expense amount must be a number,Generic,Medium,automated,Claims,"TC-SITE-088 (REQ-13.1, US-CLAIM-001)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_claim.py::test_expense_amount_must_be_a_number",,,,tests/site/test_claim.py::test_expense_amount_must_be_a_number,US-CLAIM-001
-150,TC-SITE-089: A supervisor approves or rejects a claim (2 cases),Generic,Medium,automated,Claims,"TC-SITE-089 (REQ-13.2, US-CLAIM-002)
+160,TC-SITE-089: A supervisor approves or rejects a claim (2 cases),Generic,Medium,automated,Claims,"TC-SITE-089 (REQ-13.2, US-CLAIM-002)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_claim.py::test_supervisor_decides_on_a_claim",,,,tests/site/test_claim.py::test_supervisor_decides_on_a_claim,US-CLAIM-002
-151,TC-SITE-090: An administrator creates a claim for an employee,Generic,Medium,automated,Claims,"TC-SITE-090 (REQ-13.2, US-CLAIM-002)
+161,TC-SITE-090: An administrator creates a claim for an employee,Generic,Medium,automated,Claims,"TC-SITE-090 (REQ-13.2, US-CLAIM-002)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_claim.py::test_admin_can_assign_a_claim",,,,tests/site/test_claim.py::test_admin_can_assign_a_claim,US-CLAIM-002
-152,TC-SITE-091: A performance review from start to finish,Generic,Medium,automated,Performance Management,"TC-SITE-091 (REQ-14.1, US-PERF-001)
+162,TC-SITE-091: A performance review from start to finish,Generic,Medium,automated,Performance Management,"TC-SITE-091 (REQ-14.1, US-PERF-001)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_performance.py::test_performance_review_from_start_to_finish",,,,tests/site/test_performance.py::test_performance_review_from_start_to_finish,US-PERF-001
-153,TC-SITE-092: Reviews enforce their required fields,Generic,Medium,automated,Performance Management,"TC-SITE-092 (REQ-14.1, US-PERF-001)
+163,TC-SITE-092: Reviews enforce their required fields,Generic,Medium,automated,Performance Management,"TC-SITE-092 (REQ-14.1, US-PERF-001)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_performance.py::test_review_required_fields",,,,tests/site/test_performance.py::test_review_required_fields,US-PERF-001
-154,TC-SITE-093: Only the employee's supervisor can review them,Generic,High,automated,Performance Management,"TC-SITE-093 (REQ-14.1, US-PERF-001)
+164,TC-SITE-093: Only the employee's supervisor can review them,Generic,High,automated,Performance Management,"TC-SITE-093 (REQ-14.1, US-PERF-001)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_performance.py::test_review_needs_a_supervisor_relationship",,,,tests/site/test_performance.py::test_review_needs_a_supervisor_relationship,US-PERF-001
-155,TC-SITE-094: Feedback is logged and read,Generic,Medium,automated,Performance Management,"TC-SITE-094 (REQ-14.2, US-PERF-002)
+165,TC-SITE-094: Feedback is logged and read,Generic,Medium,automated,Performance Management,"TC-SITE-094 (REQ-14.2, US-PERF-002)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_performance.py::test_tracker_is_created_logged_and_read_by_the_employee",,,,tests/site/test_performance.py::test_tracker_is_created_logged_and_read_by_the_employee,US-PERF-002
-156,TC-SITE-095: Trackers enforce their required fields,Generic,Medium,automated,Performance Management,"TC-SITE-095 (REQ-14.2, US-PERF-002)
+166,TC-SITE-095: Trackers enforce their required fields,Generic,Medium,automated,Performance Management,"TC-SITE-095 (REQ-14.2, US-PERF-002)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_performance.py::test_tracker_required_fields",,,,tests/site/test_performance.py::test_tracker_required_fields,US-PERF-002
-157,TC-SITE-096: The directory finds an employee,Generic,Medium,automated,Directory and Buzz,"TC-SITE-096 (REQ-15.1, US-DIR-001)
+167,TC-SITE-118: A reviewer sees only their own reviews,Generic,High,automated,Performance Management,"TC-SITE-118 (REQ-14.1, US-PERF-001)
+Preconditions: Target: Local + seed
+Automated in: tests/site/test_performance.py::test_reviewer_sees_only_their_own_reviews",,,,tests/site/test_performance.py::test_reviewer_sees_only_their_own_reviews,US-PERF-001
+168,TC-SITE-119: A reviewer saves a draft within the rating limits,Generic,Medium,automated,Performance Management,"TC-SITE-119 (REQ-14.1, US-PERF-001)
+Preconditions: Target: Local + seed
+Automated in: tests/site/test_performance.py::test_reviewer_saves_a_draft_within_the_rating_limits",,,,tests/site/test_performance.py::test_reviewer_saves_a_draft_within_the_rating_limits,US-PERF-001
+169,TC-SITE-120: A review can't be completed without a final rating,Generic,Medium,automated,Performance Management,"TC-SITE-120 (REQ-14.1, US-PERF-001)
+Preconditions: Target: Local + seed
+Automated in: tests/site/test_performance.py::test_review_cannot_be_completed_without_a_final_rating",,,,tests/site/test_performance.py::test_review_cannot_be_completed_without_a_final_rating,US-PERF-001
+170,TC-SITE-096: The directory finds an employee,Generic,Medium,automated,Directory and Buzz,"TC-SITE-096 (REQ-15.1, US-DIR-001)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_people_and_posts.py::test_directory_finds_an_employee",,,,tests/site/test_people_and_posts.py::test_directory_finds_an_employee,US-DIR-001
-158,TC-SITE-097: The directory filters by job title,Generic,Medium,automated,Directory and Buzz,"TC-SITE-097 (REQ-15.1, US-DIR-001)
+171,TC-SITE-097: The directory filters by job title,Generic,Medium,automated,Directory and Buzz,"TC-SITE-097 (REQ-15.1, US-DIR-001)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_people_and_posts.py::test_directory_filters_by_job_title",,,,tests/site/test_people_and_posts.py::test_directory_filters_by_job_title,US-DIR-001
-159,TC-SITE-098: A colleague likes and comments on a post,Generic,Medium,automated,Directory and Buzz,"TC-SITE-098 (REQ-15.2, US-BUZZ-001)
+172,TC-SITE-098: A colleague likes and comments on a post,Generic,Medium,automated,Directory and Buzz,"TC-SITE-098 (REQ-15.2, US-BUZZ-001)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_people_and_posts.py::test_post_is_seen_liked_and_commented_on_by_a_colleague",,,,tests/site/test_people_and_posts.py::test_post_is_seen_liked_and_commented_on_by_a_colleague,US-BUZZ-001
-160,TC-SITE-099: Authors can edit and delete their posts,Generic,Medium,automated,Directory and Buzz,"TC-SITE-099 (REQ-15.2, US-BUZZ-001)
+173,TC-SITE-099: Authors can edit and delete their posts,Generic,Medium,automated,Directory and Buzz,"TC-SITE-099 (REQ-15.2, US-BUZZ-001)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_people_and_posts.py::test_post_can_be_edited_and_deleted_by_its_author",,,,tests/site/test_people_and_posts.py::test_post_can_be_edited_and_deleted_by_its_author,US-BUZZ-001
-161,TC-SITE-100: Maintenance refuses a wrong password,Generic,High,automated,Maintenance,"TC-SITE-100 (REQ-16.1, US-MAINT-001)
+174,TC-SITE-100: Maintenance refuses a wrong password,Generic,High,automated,Maintenance,"TC-SITE-100 (REQ-16.1, US-MAINT-001)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_people_and_posts.py::test_maintenance_refuses_a_wrong_password",,,,tests/site/test_people_and_posts.py::test_maintenance_refuses_a_wrong_password,US-MAINT-001
-162,TC-SITE-101: A former employee's data can be purged,Generic,Medium,automated,Maintenance,"TC-SITE-101 (REQ-16.2, US-MAINT-002)
+175,TC-SITE-101: A former employee's data can be purged,Generic,Medium,automated,Maintenance,"TC-SITE-101 (REQ-16.2, US-MAINT-002)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_people_and_posts.py::test_former_employee_can_be_purged",,,,tests/site/test_people_and_posts.py::test_former_employee_can_be_purged,US-MAINT-002
-163,TC-SITE-102: A current employee can't be purged,Generic,High,automated,Maintenance,"TC-SITE-102 (REQ-16.2, US-MAINT-002)
+176,TC-SITE-102: A current employee can't be purged,Generic,High,automated,Maintenance,"TC-SITE-102 (REQ-16.2, US-MAINT-002)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_people_and_posts.py::test_current_employee_cannot_be_purged",,,,tests/site/test_people_and_posts.py::test_current_employee_cannot_be_purged,US-MAINT-002
-164,TC-SITE-103: Candidates' data can be purged,Generic,Medium,automated,Maintenance,"TC-SITE-103 (REQ-16.2, US-MAINT-002)
+177,TC-SITE-103: Candidates' data can be purged,Generic,Medium,automated,Maintenance,"TC-SITE-103 (REQ-16.2, US-MAINT-002)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_people_and_posts.py::test_candidates_of_a_vacancy_can_be_purged",,,,tests/site/test_people_and_posts.py::test_candidates_of_a_vacancy_can_be_purged,US-MAINT-002
-165,TC-SITE-104: An employee's data can be downloaded,Generic,Medium,automated,Maintenance,"TC-SITE-104 (REQ-16.2, US-MAINT-002)
+178,TC-SITE-104: An employee's data can be downloaded,Generic,Medium,automated,Maintenance,"TC-SITE-104 (REQ-16.2, US-MAINT-002)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_people_and_posts.py::test_employee_data_can_be_downloaded",,,,tests/site/test_people_and_posts.py::test_employee_data_can_be_downloaded,US-MAINT-002
-166,TC-SITE-105: Every screen opens (124 cases),Generic,Medium,automated,Site-Wide Checks,"TC-SITE-105 (REQ-17.1, US-SITE-001)
+179,TC-SITE-105: Every screen opens (124 cases),Generic,Medium,automated,Site-Wide Checks,"TC-SITE-105 (REQ-17.1, US-SITE-001)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_every_screen.py::test_screen_opens",,,,tests/site/test_every_screen.py::test_screen_opens,US-SITE-001
-167,TC-SITE-106: Employees don't see administrator menus,Generic,High,automated,Site-Wide Checks,"TC-SITE-106 (REQ-17.2, US-SITE-002)
+180,TC-SITE-106: Employees don't see administrator menus,Generic,High,automated,Site-Wide Checks,"TC-SITE-106 (REQ-17.2, US-SITE-002)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_sign_in_and_dashboard.py::test_employee_sees_only_their_own_menus",,,,tests/site/test_sign_in_and_dashboard.py::test_employee_sees_only_their_own_menus,US-SITE-002
-168,TC-SITE-107: Employees can't open administrator screens by address (8 cases),Generic,High,automated,Site-Wide Checks,"TC-SITE-107 (REQ-17.2, US-SITE-002)
+181,TC-SITE-107: Employees can't open administrator screens by address (8 cases),Generic,High,automated,Site-Wide Checks,"TC-SITE-107 (REQ-17.2, US-SITE-002)
 Preconditions: Target: Local + seed
 Automated in: tests/site/test_sign_in_and_dashboard.py::test_employee_cannot_open_admin_screens",,,,tests/site/test_sign_in_and_dashboard.py::test_employee_cannot_open_admin_screens,US-SITE-002
+182,TC-SITE-121: Specialists reach only their own screens (4 cases),Generic,High,automated,Site-Wide Checks,"TC-SITE-121 (REQ-17.2, US-SITE-002)
+Preconditions: Target: Local + seed
+Automated in: tests/site/test_specialist_access.py::test_specialist_reaches_only_their_own_screens",,,,tests/site/test_specialist_access.py::test_specialist_reaches_only_their_own_screens,US-SITE-002

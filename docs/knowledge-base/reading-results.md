@@ -31,7 +31,7 @@ The public demo is shared, so a test that created or deleted records there would
 2. **Tests that change data** run only against a local OrangeHRM.
 3. **Role tests** also need accounts created by the [seed script](../database/seed-data.md).
 
-On the demo, 436 of the 484 results are skipped for this reason. Run locally, none are.
+On the demo, 453 of the 501 results are skipped for this reason. Run locally, none are.
 
 ## Why failed tests are retried
 

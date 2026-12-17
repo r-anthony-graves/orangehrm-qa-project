@@ -6,7 +6,7 @@ The application under test is [OrangeHRM](https://www.orangehrm.com/), an open-s
 
 ## Results at a glance
 
-161 tests produce 484 results, because some tests run once for each of several inputs. Last full run: **December 16, 2026**, on Windows 11.
+175 tests produce 501 results, because some tests run once for each of several inputs. Last full run: **December 16, 2026**, on Windows 11.
 
 | Tests | Public demo | Local OrangeHRM 5.9.1 |
 |---|---|---|
@@ -14,7 +14,7 @@ The application under test is [OrangeHRM](https://www.orangehrm.com/), an open-s
 | Browser, Firefox | 26 passed, 5 skipped | 31 passed |
 | Browser, WebKit | 26 passed, 5 skipped | 31 passed |
 | API | 21 passed, 47 skipped, 1 expected failure | 67 passed, 2 expected failures |
-| Full-site browser tests, Chromium | Not run there (they change data) | 381 passed, 3 expected failures |
+| Full-site browser tests, Chromium | Not run there (they change data) | 398 passed, 3 expected failures |
 
 - **Expected failures** are five real OrangeHRM defects this project found and documented. See the [bug reports](../bug-reports/README.md) and [case studies](case-studies.md).
 - **Full-site tests** cover all 12 OrangeHRM modules. They were run in Chromium only.
@@ -29,7 +29,7 @@ New to test reports? Start with [how to read the results](reading-results.md).
 The suite is designed for a local OrangeHRM, because most tests change data.
 
 - **Against your own copy (recommended):** [set up OrangeHRM locally](../test-execution/local-setup.md) to run every test, or [one role at a time](../test-execution/run-options.md#run-by-role).
-- **Against the public demo (quick look):** install the project and run `python -m pytest -n 3`. 436 of the 484 results are skipped there. See [run options](../test-execution/run-options.md#run-against-the-public-demo).
+- **Against the public demo (quick look):** install the project and run `python -m pytest -n 3`. 453 of the 501 results are skipped there. See [run options](../test-execution/run-options.md#run-against-the-public-demo).
 
 ## Best places to start
 
@@ -40,6 +40,7 @@ The suite is designed for a local OrangeHRM, because most tests change data.
 | A business process tested across three users | [A performance review from start to finish](claims-and-performance.md#a-performance-review-from-start-to-finish) |
 | A business process tested across two users | [Employee applies for leave, supervisor approves](employees-and-leave.md#supervisor-approves-an-employees-leave-request) |
 | Access control tested for seven roles | [API roles and permissions](api-roles.md) |
+| What project admins, hiring managers, interviewers and reviewers can open | [Specialists reach only their own screens](site-wide-checks.md#specialists-reach-only-their-own-screens) |
 | A full create, read, update and delete cycle that proves each step | [Employee lifecycle](api-validation-and-data.md#employee-full-lifecycle) |
 
 ## All pages
@@ -50,13 +51,13 @@ The suite is designed for a local OrangeHRM, because most tests change data.
 | [Admin users](admin-users.md) | 5 | Searching for and creating system users |
 | [Employees and leave](employees-and-leave.md) | 3 | Editing personal details, the leave approval workflow |
 | [Recruitment](recruitment.md) | 5 | Candidate search, validation, adding candidates |
-| [Site-wide checks, sign-in and dashboard](site-wide-checks.md) | 12 | Every screen opens, dashboard, menus, screen access |
+| [Site-wide checks, sign-in and dashboard](site-wide-checks.md) | 13 | Every screen opens, dashboard, menus, screen access |
 | [Employee records](employee-records.md) | 25 | Adding, searching and importing employees, profile sections |
 | [Shared lists and settings](shared-lists-and-settings.md) | 21 | 23 lists, user accounts, organization and system settings |
 | [Leave management](leave-management.md) | 11 | Rejecting, cancelling and assigning leave, entitlements |
-| [Time and attendance](time-and-attendance.md) | 11 | Timesheets, projects, reports, attendance |
-| [Claims and performance](claims-and-performance.md) | 11 | Expense claims, performance reviews, trackers |
-| [Hiring process](hiring-process.md) | 7 | Vacancies, hiring steps, public applications |
+| [Time and attendance](time-and-attendance.md) | 15 | Timesheets, projects, reports, attendance, project admins |
+| [Claims and performance](claims-and-performance.md) | 14 | Expense claims, performance reviews, trackers, reviewers |
+| [Hiring process](hiring-process.md) | 13 | Vacancies, hiring steps, public applications, hiring managers, interviewers |
 | [Directory, Buzz and Maintenance](directory-buzz-maintenance.md) | 9 | Employee directory, news feed, purging personal data |
 | [Requirement evidence](requirement-evidence.md) | 8 | Screenshots that back up each requirement |
 | [API access and response format](api-access-and-format.md) | 8 | Authentication, response structure, paging, filtering |

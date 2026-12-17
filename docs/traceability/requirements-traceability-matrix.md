@@ -4,7 +4,7 @@
 
 This traceability matrix connects requirements to test scenarios, test cases, priority, and evidence. It supports coverage analysis and helps confirm that each requirement has at least one related test.
 
-Last full run: 2026-12-16. All 484 automated results were as expected: 479 passed and 5 were expected failures from known defects (see [Latest Results](#latest-results)). Rows marked **Pass** are backed by an automated test in `tests/`. Rows marked **Not Verified** have a test that opens the screen or captures a screenshot, but doesn't check the scenario itself. Rows marked **Fail** have an open defect.
+Last full run: 2026-12-16. All 501 automated results were as expected: 496 passed and 5 were expected failures from known defects (see [Latest Results](#latest-results)). Rows marked **Pass** are backed by an automated test in `tests/`. Rows marked **Not Verified** have a test that opens the screen or captures a screenshot, but doesn't check the scenario itself. Rows marked **Fail** have an open defect.
 
 ---
 
@@ -62,7 +62,7 @@ Last full run: 2026-12-16. All 484 automated results were as expected: 479 passe
 | REQ-6.2 | Add Candidate | Epic 6 Recruitment | Medium | TS-REC-004 | TC-REC-002 | Screenshot | Pass |
 | REQ-6.2 | Save Candidate Record | Epic 6 Recruitment | Medium | TS-REC-005 | TC-REC-004 | Screenshot | Pass |
 | REQ-6.3 | Manage Vacancies | Epic 6 Recruitment | Medium | TS-REC-006 | TC-SITE-066, TC-SITE-067 | Test report | Pass |
-| REQ-6.4 | Hiring Process | Epic 6 Recruitment | High | TS-REC-007 | TC-SITE-068 to TC-SITE-071 | Test report | Pass |
+| REQ-6.4 | Hiring Process | Epic 6 Recruitment | High | TS-REC-007 | TC-SITE-068 to TC-SITE-071, TC-SITE-108 to TC-SITE-113 | Test report | Pass |
 | REQ-6.5 | Public Job Applications | Epic 6 Recruitment | High | TS-REC-008 | TC-SITE-072 | Test report | Pass |
 | REQ-7.1 | View Personal Information | Epic 7 My Info | Medium | TS-MYINFO-001 | TC-MYINFO-001 | Screenshot | Pass |
 | REQ-7.1 | Personal Information Readable | Epic 7 My Info | Medium | TS-MYINFO-002 | TC-MYINFO-001 | Screenshot | Pass |
@@ -89,19 +89,19 @@ Last full run: 2026-12-16. All 484 automated results were as expected: 479 passe
 | REQ-11.4 | Data Lifecycle and Integrity | Epic 11 REST API | Medium | TS-API-004 | TC-API-013 to TC-API-015 | Test report | Pass |
 | REQ-11.5 | Role-Based API Access | Epic 11 REST API | High | TS-API-005 | TC-API-016 to TC-API-023 | Test report | Pass |
 | REQ-12.1 | Timesheets | Epic 12 Time and Attendance | High | TS-TIME-001 | TC-SITE-074, TC-SITE-075 | Test report | Pass |
-| REQ-12.2 | Projects and Activities | Epic 12 Time and Attendance | Medium | TS-TIME-002 | TC-SITE-076, TC-SITE-077 | Test report | Pass |
-| REQ-12.3 | Time and Attendance Reports | Epic 12 Time and Attendance | Medium | TS-TIME-003 | TC-SITE-078, TC-SITE-079 | Test report | Pass |
+| REQ-12.2 | Projects and Activities | Epic 12 Time and Attendance | Medium | TS-TIME-002 | TC-SITE-076, TC-SITE-077, TC-SITE-114 to TC-SITE-116 | Test report | Pass |
+| REQ-12.3 | Time and Attendance Reports | Epic 12 Time and Attendance | Medium | TS-TIME-003 | TC-SITE-078, TC-SITE-079, TC-SITE-117 | Test report | Pass |
 | REQ-12.4 | Attendance | Epic 12 Time and Attendance | High | TS-TIME-004 | TC-SITE-080 to TC-SITE-084 | Test report | Pass |
 | REQ-13.1 | Submit Expense Claims | Epic 13 Claims | High | TS-CLAIM-001 | TC-SITE-085 to TC-SITE-088 | Test report | Pass |
 | REQ-13.2 | Decide and Assign Claims | Epic 13 Claims | High | TS-CLAIM-002 | TC-SITE-089, TC-SITE-090 | Test report | Pass |
-| REQ-14.1 | Performance Reviews | Epic 14 Performance Management | High | TS-PERF-001 | TC-SITE-091 to TC-SITE-093 | Test report | Pass |
+| REQ-14.1 | Performance Reviews | Epic 14 Performance Management | High | TS-PERF-001 | TC-SITE-091 to TC-SITE-093, TC-SITE-118 to TC-SITE-120 | Test report | Pass |
 | REQ-14.2 | Performance Trackers | Epic 14 Performance Management | Medium | TS-PERF-002 | TC-SITE-094, TC-SITE-095 | Test report | Pass |
 | REQ-15.1 | Employee Directory | Epic 15 Directory and Buzz | Low | TS-DIR-001 | TC-SITE-096, TC-SITE-097 | Test report | Pass |
 | REQ-15.2 | Buzz News Feed | Epic 15 Directory and Buzz | Low | TS-BUZZ-001 | TC-SITE-098, TC-SITE-099 | Test report | Pass |
 | REQ-16.1 | Protected Maintenance Area | Epic 16 Maintenance | High | TS-MAINT-001 | TC-SITE-100 | Test report | Pass |
 | REQ-16.2 | Purge and Export Personal Data | Epic 16 Maintenance | High | TS-MAINT-002 | TC-SITE-101 to TC-SITE-104 | Test report | Pass |
 | REQ-17.1 | Every Screen Opens | Epic 17 Site-Wide Checks | High | TS-SITE-001 | TC-SITE-105 | Test report | Pass |
-| REQ-17.2 | Screens Limited by Role | Epic 17 Site-Wide Checks | High | TS-SITE-002 | TC-SITE-106, TC-SITE-107 | Test report | Pass |
+| REQ-17.2 | Screens Limited by Role | Epic 17 Site-Wide Checks | High | TS-SITE-002 | TC-SITE-106, TC-SITE-107, TC-SITE-121 | Test report | Pass |
 
 ## Latest Results
 
@@ -113,7 +113,7 @@ Run on 2026-12-16, on Windows 11:
 | Browser, Firefox | 26 passed, 5 skipped | 31 passed |
 | Browser, WebKit | 26 passed, 5 skipped | 31 passed |
 | API (Epic 11) | 21 passed, 47 skipped, 1 expected failure | 67 passed, 2 expected failures |
-| Full-site browser tests, Chromium | Not run there (they change data) | 381 passed, 3 expected failures |
+| Full-site browser tests, Chromium | Not run there (they change data) | 398 passed, 3 expected failures |
 
 - **Skipped on the demo:** tests that create data or need seeded accounts run only locally. In the browser these are TC-ADMIN-006, TC-LEAVE-004/005, TC-MYINFO-003/TC-UI-002, TC-PIM-007 and TC-REC-004.
 - **Expected failures:** TC-API-024 (BUG-ORANGEHRM-002, local only), TC-API-025 (BUG-ORANGEHRM-001) and TC-SITE-019, 020 and 045 (BUG-ORANGEHRM-003 to 005) stay marked as strict `xfail` until the defects are fixed.
@@ -133,7 +133,7 @@ See the [test execution summary](../test-execution/test-execution-summary.md) fo
 |---|---:|
 | Requirements Covered | 58 |
 | Test Scenarios Mapped | 89 |
-| Detailed Test Cases Created | 174 |
+| Detailed Test Cases Created | 188 |
 | Future Test Cases Identified | 0 |
 | Screenshot Evidence Required | Yes |
 

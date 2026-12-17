@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
+from datetime import date, timedelta
 from typing import Any, Callable, Iterator
 
 import pytest
@@ -132,3 +133,123 @@ def sign_in(new_context) -> Callable[..., Page]:
         return page
 
     return _sign_in
+
+
+@pytest.fixture
+def worker(api_admin, undo, hire) -> Callable[..., Person]:
+    """Hire someone whose logged hours are removed before they are.
+
+    OrangeHRM keeps the hours of a deleted employee, and then refuses to delete the project.
+    """
+    def clear_hours(number: int) -> None:
+        today = date.today()
+        sheets = get_json(api_admin, f"time/employees/{number}/timesheets",
+                          fromDate=(today - timedelta(days=7)).isoformat(),  # without dates the list is empty
+                          toDate=(today + timedelta(days=7)).isoformat())["data"]
+        for sheet in sheets:
+            path = f"time/employees/timesheets/{sheet['id']}/entries"
+            rows = [{"projectId": row["project"]["id"], "activityId": row["activity"]["id"]}
+                    for row in get_json(api_admin, path)["data"]]
+            expect_status(api_admin.put(f"{API}/{path}", data={"entries": [], "deletedEntries": rows}), 200)
+
+    def _worker(supervisor: Person | None = None) -> Person:
+        person = hire(login=True, supervisor=supervisor)
+        undo.append(lambda: clear_hours(person.number))
+        return person
+
+    return _worker
+
+
+# --- specialist roles: each is held only through a project, a vacancy, an interview or a review ---
+@dataclass(frozen=True)
+class ManagedProject:
+    """A project with its own admin, and another of the same customer that isn't theirs."""
+
+    admin: Person
+    id: int
+    name: str
+    customer: str
+    other_id: int
+
+
+@pytest.fixture
+def managed_project(create, hire, unique_suffix) -> ManagedProject:
+    admin = hire(login=True)
+    customer = create("time/customers", name=f"Cust {unique_suffix}")
+    project, other = (create("time/projects", name=f"{name} {unique_suffix}", customerId=customer["id"],
+                             projectAdminsEmpNumbers=admins) for name, admins in (("Own", [admin.number]), ("Other", [])))
+    return ManagedProject(admin, project["id"], project["name"], customer["name"], other["id"])
+
+
+@dataclass(frozen=True)
+class HiringTeam:
+    """A hiring manager with two candidates, an interviewer, and a third candidate for someone else's vacancy."""
+
+    manager: Person
+    interviewer: Person
+    vacancy: str
+    candidate: dict[str, Any]
+    second: dict[str, Any]
+    outsider: dict[str, Any]
+
+
+@pytest.fixture
+def hiring_team(api_admin, create, hire, unique_suffix) -> HiringTeam:
+    title = get_json(api_admin, "admin/job-titles", limit=1)["data"][0]
+
+    def vacancy(name: str, manager: Person) -> dict[str, Any]:
+        return create("recruitment/vacancies", name=f"{name} {unique_suffix}", jobTitleId=title["id"],
+                      employeeId=manager.number, numOfPositions=1, description="temporary", status=True, isPublished=False)
+
+    def candidate(name: str, job: dict[str, Any]) -> dict[str, Any]:
+        return create("recruitment/candidates", firstName=f"{name}{unique_suffix}", middleName="", lastName="Idate",
+                      email=f"{name}{unique_suffix}@example.com", contactNumber="", vacancyId=job["id"], keywords="",
+                      comment="", dateOfApplication=date.today().isoformat(), consentToKeepData=False)
+
+    manager, interviewer = hire(login=True), hire(login=True)
+    own, other = vacancy("Own", manager), vacancy("Other", hire())
+    return HiringTeam(manager, interviewer, own["name"], candidate("First", own), candidate("Second", own),
+                      candidate("Outsider", other))
+
+
+@pytest.fixture
+def interview(api_admin, hiring_team) -> HiringTeam:
+    """The hiring team after its first candidate has been shortlisted and given an interview."""
+    path = f"{API}/recruitment/candidates/{hiring_team.candidate['id']}"
+    expect_status(api_admin.put(f"{path}/shortlist", data={"note": None}), 200)
+    expect_status(api_admin.post(f"{path}/shedule-interview", data={  # OrangeHRM's spelling
+        "interviewName": "First interview", "interviewDate": date.today().isoformat(), "interviewTime": None,
+        "interviewerEmpNumbers": [hiring_team.interviewer.number], "note": None}), 200)
+    return hiring_team
+
+
+@dataclass(frozen=True)
+class ActiveReview:
+    """An active review, and another one that belongs to a different reviewer."""
+
+    reviewer: Person
+    employee: Person
+    id: int
+    other_id: int
+
+
+@pytest.fixture
+def active_review(api_admin, create, hire, unique_suffix) -> ActiveReview:
+    title = create("admin/job-titles", title=f"Job {unique_suffix}", description="", note="")
+    create("performance/kpis", title=f"KPI {unique_suffix}", jobTitleId=title["id"], minRating=1, maxRating=10,
+           isDefault=False)
+    today = date.today()
+
+    def start() -> tuple[Person, Person, int]:
+        reviewer = hire(login=True)
+        employee = hire(supervisor=reviewer)
+        expect_status(api_admin.put(f"{API}/pim/employees/{employee.number}/job-details",
+                                    data={"jobTitleId": title["id"]}), 200)
+        review = expect_status(api_admin.post(f"{API}/performance/manage/reviews", data={
+            "empNumber": employee.number, "reviewerEmpNumber": reviewer.number, "activate": True,
+            "startDate": (today - timedelta(days=90)).isoformat(), "endDate": today.isoformat(),
+            "dueDate": (today + timedelta(days=7)).isoformat()}), 200).json()["data"]
+        return reviewer, employee, review["id"]
+
+    reviewer, employee, number = start()
+    return ActiveReview(reviewer, employee, number, start()[2])
