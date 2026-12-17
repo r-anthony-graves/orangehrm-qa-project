@@ -59,16 +59,16 @@ python -m pytest -m employee -n 4 --dist loadgroup
 |---|---|---:|---:|
 | `signed_out` | Sign-in, refused access and public pages | 18 | 8 s |
 | `specialist` | Project admin, hiring manager, interviewer and reviewer | 39 | 1 min 1 s |
-| `supervisor` | Approvals, reviews and what a supervisor can see | 15 | 44 s |
-| `employee` | What an employee does, and what they must not reach | 31 | 44 s |
+| `supervisor` | Approvals, reviews and what a supervisor can see | 16 | 42 s |
+| `employee` | What an employee does, and what they must not reach | 50 | 1 min 8 s |
 | `admin_lists` | Simple admin lists: add, edit, delete, validate | 114 | 2 min 10 s |
 | `admin_screens` | Every screen opens for the administrator | 124 | 1 min 27 s |
-| `admin_tasks` | Everything else the administrator does | 160 | 3 min 17 s |
+| `admin_tasks` | Everything else the administrator does | 185 | 3 min 29 s |
 
-Times are from December 16, 2026, on a local OrangeHRM with four workers. The five expected failures are all in `admin_tasks`.
+Times are from December 16 and 17, 2026, on a local OrangeHRM with four workers. Of the 14 expected failures, 12 are in `admin_tasks` and 2 in `employee`.
 
 - The groups don't overlap. Together they are the full suite.
-- About 80% of the results belong to the administrator, so that role has three groups. `-m admin` runs all three.
+- About 77% of the results belong to the administrator, so that role has three groups. `-m admin` runs all three.
 - Combine groups with `or`: `-m "employee or supervisor"`.
 - A test that signs in as several people belongs to the role it's mainly about. For example, a leave approval is in `supervisor`.
 
