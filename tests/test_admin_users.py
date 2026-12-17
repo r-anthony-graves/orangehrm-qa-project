@@ -85,7 +85,8 @@ def test_create_system_user_then_find_it(logged_in_page, api_admin, cleanup, uni
     admin.select_option("Status", "Enabled")
     admin.fill_text("Username", username)
     admin.fill_passwords(password, password)
-    admin.click_button("Save")
+    with admin.list_loads(admin.LIST_API):  # saving returns to the list
+        admin.click_button("Save")
 
     admin.verify_heading("User Management")
     users = expect_status(api_admin.get(f"{API}/admin/users", params={"username": username}), 200).json()["data"]

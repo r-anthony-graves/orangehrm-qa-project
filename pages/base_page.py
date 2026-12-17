@@ -1,4 +1,6 @@
+from contextlib import contextmanager
 from datetime import date
+from typing import Iterator
 
 from playwright.sync_api import Locator, Page, expect
 
@@ -106,6 +108,17 @@ class BasePage:
         """Open a screen by its path under index.php and wait for its data."""
         self.page.goto(f"/web/index.php/{path}", wait_until="networkidle")
         return self
+
+    @contextmanager
+    def list_loads(self, api_path: str) -> Iterator[None]:
+        """Wait until a list, opened inside the ``with`` block, has loaded its data from ``api_path``.
+
+        Searching earlier is unsafe: when the first, unfiltered reply arrives late, it replaces the search result.
+        """
+        with self.page.expect_response(
+                lambda r: r.request.method == "GET" and r.url.split("?")[0].endswith(f"/api/v2/{api_path}")):
+            yield
+        expect(self.page.locator(".oxd-loading-spinner")).to_have_count(0)
 
     def save(self, button: str = "Save", toast: str = "Successfully"):
         self.click_button(button)

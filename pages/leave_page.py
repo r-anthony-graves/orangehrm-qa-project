@@ -42,11 +42,13 @@ class LeavePage(BasePage):
         self.verify_toast("Successfully Saved")
 
     def open_my_leave(self) -> None:
-        self.page.goto(self.MY_LEAVE_URL)
+        with self.list_loads("leave/leave-requests"):
+            self.page.goto(self.MY_LEAVE_URL)
         self.verify_heading("My Leave List")
 
     def open_leave_list(self) -> None:
-        self.page.goto(self.LEAVE_LIST_URL)
+        with self.list_loads("leave/employees/leave-requests"):
+            self.page.goto(self.LEAVE_LIST_URL)
         self.verify_heading("Leave List")
 
     def filter_by_date(self, day: date) -> None:

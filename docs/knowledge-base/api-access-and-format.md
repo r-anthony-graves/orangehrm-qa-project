@@ -68,8 +68,8 @@ Source: [`test_api_auth.py`](../../tests/api/test_api_auth.py), [`test_api_contr
 - **Checks:** the first two pages of employees share no records, and both report the same total.
 - **Why it matters:** overlapping pages cause duplicates or missing people in exports and reports.
 - **Pass means:** paging returned different employees each time, with a steady total.
-- **Fail means:** paging is broken. On the demo, someone adding or deleting an employee between the two requests could also cause it.
-- **Limits:** it needs at least three employees and skips itself if there are fewer. That happened on the demo earlier on December 16.
+- **Fail means:** paging is broken, or the number of employees kept changing during ten attempts.
+- **Limits:** it compares pages read while the total stayed the same, because other tests and demo visitors add and delete employees. It needs at least three employees and skips itself if there are fewer. That happened on the demo earlier on December 16.
 - **Latest result:** passed on the public demo and locally (December 16, 2026).
 
 ### The employee count matches the list
@@ -79,7 +79,7 @@ Source: [`test_api_auth.py`](../../tests/api/test_api_auth.py), [`test_api_contr
 - **Checks:** the separate count endpoint and the employee list report the same number.
 - **Why it matters:** two different totals for the same thing make both hard to trust.
 - **Pass means:** the two numbers matched.
-- **Fail means:** they're calculated differently. On the demo, a change between the two requests could also cause it.
+- **Fail means:** they're calculated differently, or the number of employees kept changing during ten attempts.
 - **Latest result:** passed on the public demo and locally (December 16, 2026).
 
 ### Name filter returns only matches

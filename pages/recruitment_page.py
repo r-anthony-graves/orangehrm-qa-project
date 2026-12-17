@@ -10,7 +10,8 @@ class RecruitmentPage(BasePage):
     ADD_URL = "/web/index.php/recruitment/addCandidate"
 
     def open_candidates(self):
-        self.page.goto(self.LIST_URL, wait_until="domcontentloaded")
+        with self.list_loads("recruitment/candidates"):
+            self.page.goto(self.LIST_URL, wait_until="domcontentloaded")
         self.verify_heading("Candidates")
         expect(self.page.get_by_role("button", name="Search")).to_be_visible()
 

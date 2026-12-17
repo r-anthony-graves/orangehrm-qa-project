@@ -43,7 +43,7 @@ To run a smaller part, [run by role](#run-by-role).
 
 **If the browser driver dies:** Playwright controls the browsers through a separate driver process, which sometimes stops in the middle of a run. The cause isn't known. Playwright 1.60.0 then waits forever, so `utils/playwright_guard.py` starts a new driver and the test is retried. You'll see `the Playwright driver process died` in the output. It isn't an OrangeHRM defect.
 
-**If a test is retried:** some tests count employees, so they can fail when another test adds one at the same moment. They pass on the retry.
+**If a test is retried:** look at the reason in the HTML report, even though it passed in the end. Tests run side by side, so a new test must not rely on company-wide totals or on suggested values such as the next employee ID.
 
 ## Run by role
 

@@ -15,12 +15,15 @@ BAD_QUERY_PARAMS = [
     pytest.param("pim/employees", {"sortField": "bogus"}, {"sortField"}, id="unknown-sort-field"),
 ]
 
+# Name lengths (the limit is 30). The test fills them with a name of its own, so it can look for that name afterwards.
+VALID, TOO_LONG = 10, 31
+
 BAD_EMPLOYEE_BODIES = [
     pytest.param({}, {"firstName", "lastName"}, id="empty-body"),
-    pytest.param({"firstName": "Api"}, {"lastName"}, id="missing-last-name"),
-    pytest.param({"lastName": "Api"}, {"firstName"}, id="missing-first-name"),
-    pytest.param({"firstName": "x" * 31, "lastName": "Api"}, {"firstName"}, id="first-name-too-long"),
-    pytest.param({"firstName": "Api", "lastName": "x" * 31}, {"lastName"}, id="last-name-too-long"),
+    pytest.param({"firstName": VALID}, {"lastName"}, id="missing-last-name"),
+    pytest.param({"lastName": VALID}, {"firstName"}, id="missing-first-name"),
+    pytest.param({"firstName": TOO_LONG, "lastName": VALID}, {"firstName"}, id="first-name-too-long"),
+    pytest.param({"firstName": VALID, "lastName": TOO_LONG}, {"lastName"}, id="last-name-too-long"),
 ]
 
 
@@ -51,15 +54,20 @@ def test_unknown_route_returns_404(api_admin):
 
 
 @pytest.mark.parametrize(("body", "expected_keys"), BAD_EMPLOYEE_BODIES)
-def test_invalid_employee_body_is_rejected_and_creates_nothing(api_admin, local_only, body, expected_keys):
-    """TC-API-011: a rejected create names the bad fields and leaves the employee count untouched."""
-    before = get_json(api_admin, "pim/employees/count")["data"]["count"]
+def test_invalid_employee_body_is_rejected_and_creates_nothing(api_admin, local_only, unique_suffix, body, expected_keys):
+    """TC-API-011: a rejected create names the bad fields and saves no employee.
 
-    resp = api_admin.post(f"{API}/pim/employees", data=body)
+    Looks for the employee itself, not a change in the total: other tests add employees at the same time.
+    """
+    name = f"Bad{unique_suffix}"
+
+    resp = api_admin.post(f"{API}/pim/employees", data={field: name.ljust(size, "x") for field, size in body.items()})
 
     assert resp.status == 422, f"expected 422, got {resp.status}: {resp.text()[:200]}"
     assert invalid_param_keys(resp) == expected_keys
-    assert get_json(api_admin, "pim/employees/count")["data"]["count"] == before, "a rejected request created data"
+    created = [e for e in get_json(api_admin, "pim/employees", limit=0)["data"]
+               if name in f"{e['firstName']} {e['lastName']}" or not (e["firstName"] and e["lastName"])]
+    assert not created, f"a rejected request created data: {created}"
 
 
 def test_weak_password_is_rejected_when_creating_a_user(api_admin, local_only):
