@@ -44,7 +44,9 @@ after `--`), made with `--accept`: `baseline.json` for the whole suite, `baselin
 `-m smoke`, `baseline-tests-site-test-records-py.json` for `-- tests/site/test_records.py` and so on.
 Without one, it is compared with the target's previous run of the same selection, and otherwise with
 nothing. A run of one file is never compared with the whole suite, where every other test would show
-as missing.
+as missing. Retry options (`--reruns`, `--reruns-delay`, `--only-rerun`, `--rerun-except`) change how
+failures are retried, not which tests run, so they are not part of the selection: a full run with
+`-- --reruns 0` is compared with `baseline.json`, and its flaky tests show up as new failures.
 
 | Section | Meaning |
 |---|---|

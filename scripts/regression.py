@@ -10,7 +10,8 @@
 
 Each run is saved under artifacts/history/<target>/ as <stamp>.json (every test's outcome and reruns),
 <stamp>.md (the summary below) and <stamp>/ (pytest's HTML report, JUnit XML and log). It is compared
-with that target's baseline.json, or else with the target's previous run of the same markers:
+with that target's baseline.json, or else with the target's previous run of the same tests
+(markers and arguments after --; retry options such as --reruns 0 do not count):
 
 - new failures: passed (or failed as expected) in the baseline, fail now. These are the regressions.
 - fixed: failed in the baseline, pass now.
@@ -250,14 +251,35 @@ def load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+# pytest-rerunfailures options: they change how failures are retried, not which tests run.
+RETRY_OPTIONS = ("--reruns", "--reruns-delay", "--only-rerun", "--rerun-except")
+
+
+def without_retry_options(args: list[str]) -> list[str]:
+    kept, skip = [], False
+    for arg in args:
+        if skip:
+            skip = False
+        elif arg in RETRY_OPTIONS:
+            skip = True  # its value is the next argument
+        elif not arg.startswith(tuple(option + "=" for option in RETRY_OPTIONS)):
+            kept.append(arg)
+    return kept
+
+
 def selection(marker: str | None, pytest_args: list[str]) -> str:
-    """Which tests a run chose: its markers and the arguments after --. Empty for the whole suite."""
-    return shlex.join((["-m", marker] if marker else []) + list(pytest_args))
+    """Which tests a run chose: its markers and the arguments after --, less the retry options.
+
+    Empty for the whole suite, so a run with -- --reruns 0 is compared with the whole-suite baseline.
+    """
+    return shlex.join((["-m", marker] if marker else []) + without_retry_options(list(pytest_args)))
 
 
 def run_selection(run: dict) -> str:
     meta = run.get("meta", {})
-    return meta["selection"] if "selection" in meta else selection(meta.get("marker"), [])  # runs saved before selection was kept
+    if "selection" not in meta:  # runs saved before selection was kept
+        return selection(meta.get("marker"), [])
+    return shlex.join(without_retry_options(shlex.split(meta["selection"])))  # runs saved with retry options in it
 
 
 def baseline_name(chosen: str) -> str:
