@@ -33,9 +33,9 @@ The public demo is shared, so a test that created or deleted records there would
 
 On the demo, 498 of the 546 results are skipped for this reason. Run locally, none are.
 
-## Why failed tests are retried
+## Why failed tests aren't retried
 
-The suite retries a failed test up to twice, because the demo can be slow. This hides brief network problems, but a real defect fails every time. A test that often needs a retry is worth investigating even if it ends up passing.
+The suite runs each test once. Retries hide timing problems in the tests themselves, which then fail on another day for no clear reason. Without them, a test that fails only sometimes shows up at once and is fixed. Against the slow public demo, retries can be turned on with `--reruns 2`, and a test that needs one is still worth investigating.
 
 ## Why known defects stay in the suite
 

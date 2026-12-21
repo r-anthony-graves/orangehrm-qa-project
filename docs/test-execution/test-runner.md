@@ -39,7 +39,7 @@ The results shown at the start come from the last run recorded in `artifacts/rep
 | Result | Meaning |
 |---|---|
 | Passed | Every variation passed. "1 retry" means a first attempt failed, so check the reason in the full report. |
-| Failed | At least one variation failed after its retries. |
+| Failed | At least one variation failed (after its retries, if `--reruns` was given). |
 | Known defect | The test found a reported OrangeHRM defect, as expected. See [bug reports](../bug-reports/). |
 | Skipped | The test can't run against this OrangeHRM, for example because it changes data and the target is the public demo. |
 | Not run | There is no result yet, or the run stopped first. |
