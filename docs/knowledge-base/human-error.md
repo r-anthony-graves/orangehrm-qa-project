@@ -125,7 +125,7 @@ Source: [`test_human_error.py`](../../tests/site/test_human_error.py) · [All pa
 - **Why it matters:** phones make emoji easy to enter by accident, and the message should say what to fix.
 - **Pass means:** the name was saved or clearly refused. This is the expected result on OrangeHRM-Python, which fixes the defect. On PHP OrangeHRM a pass means the defect is fixed there too, and the test is reported as a failure, as a reminder to remove its "expected to fail" mark.
 - **Fail means:** the server fails with "Unexpected Error Occurred". This is the known result on PHP OrangeHRM. On OrangeHRM-Python it would mean the migration brought the defect back.
-- **Limits:** See [BUG-ORANGEHRM-009](../bug-reports/BUG-ORANGEHRM-009-emoji-in-a-name-causes-a-server-error.md). The suite tells the two apps apart by the server's name (`target_app` in the root `conftest.py`, or `ORANGEHRM_APP`).
+- **Limits:** the suite tells the two apps apart by the server's name (`target_app` in the root `conftest.py`, or `ORANGEHRM_APP`). See [BUG-ORANGEHRM-009](../bug-reports/BUG-ORANGEHRM-009-emoji-in-a-name-causes-a-server-error.md).
 - **Latest result:** passed on OrangeHRM-Python and expected failure on PHP OrangeHRM 5.9.1, in Chromium (December 21, 2026).
 
 ### A space before a username is removed
