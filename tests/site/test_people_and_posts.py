@@ -9,6 +9,7 @@ from playwright.sync_api import Page, expect
 
 from pages.base_page import BasePage
 from utils.api_client import API, expect_status, get_json
+from utils.settle import settle
 
 pytestmark = [pytest.mark.e2e, pytest.mark.regression]
 
@@ -45,8 +46,10 @@ def _card(page: Page, text: str):
 
 
 def _post(page: Page, text: str) -> None:
-    buzz = BasePage(page).go("buzz/viewBuzz")
-    page.get_by_placeholder("What's on your mind?").first.fill(text)
+    buzz = BasePage(page).go("buzz/viewBuzz", data="buzz/feed")  # the feed redraws the post box when it arrives
+    box = page.get_by_placeholder("What's on your mind?").first
+    box.fill(text)
+    expect(box).to_have_value(text)  # an empty box posts nothing
     page.get_by_role("button", name="Post", exact=True).click()
     buzz.verify_toast("Successfully Saved")
     expect(_card(page, text)).to_be_visible()
@@ -66,7 +69,9 @@ def test_post_is_seen_liked_and_commented_on_by_a_colleague(hire, sign_in, uniqu
     card.get_by_placeholder("Write your comment...").press("Enter")
     buzz.verify_toast("Successfully Saved")
 
-    author.reload(wait_until="networkidle")
+    author.reload()
+
+    settle(author)
     expect(_card(author, text).get_by_text("1 Like", exact=True)).to_be_visible()
     expect(_card(author, text).get_by_text("1 Comment", exact=True)).to_be_visible()
 
@@ -114,7 +119,7 @@ def test_former_employee_can_be_purged(logged_in_page, api_admin, mock_data, hir
     form.pick_suggestion("Past Employee", person.first)
     form.click_button("Search")
     expect(logged_in_page.get_by_role("button", name="Purge")).to_be_visible()
-    logged_in_page.wait_for_load_state("networkidle")
+    settle(logged_in_page)
     shown = logged_in_page.locator("input").evaluate_all("boxes => boxes.map(box => box.value)")
     assert person.first in shown, "a different employee is selected, so nothing was purged"
 

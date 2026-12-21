@@ -2,8 +2,12 @@ import logging
 from pathlib import Path
 from datetime import datetime
 
+from utils.settle import settle
+
 
 logger = logging.getLogger(__name__)
+
+SETTLE_TIMEOUT_MS = 5_000
 
 # pytest-html report integration. The ``capture_evidence`` fixture in conftest
 # points this at the running test's screenshot list so every screenshot we save
@@ -41,9 +45,10 @@ def take_screenshot(page, name: str, directory: str = "artifacts/screenshots") -
     screenshot_path = screenshot_dir / f"{safe_name}_{timestamp}.png"
 
     # Wait for the page to actually settle rather than a blind fixed delay,
-    # so evidence doesn't capture a half-rendered state but isn't padded
-    # with unnecessary wait time either.
-    page.wait_for_load_state("networkidle")
+    # so evidence doesn't capture a half-rendered state but isn't padded with
+    # unnecessary wait time either. Bounded: the test has already checked what
+    # the screenshot shows (see utils/settle.py).
+    settle(page, timeout_ms=SETTLE_TIMEOUT_MS)
     try:
         page.screenshot(path=str(screenshot_path), full_page=True)
     except Exception:  # the page may already be closed/crashed

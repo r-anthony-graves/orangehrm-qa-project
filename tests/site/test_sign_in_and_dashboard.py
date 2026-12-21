@@ -7,6 +7,7 @@ from playwright.sync_api import expect
 
 from pages.base_page import BasePage
 from pages.login_page import LoginPage
+from utils.settle import settle
 
 pytestmark = [pytest.mark.e2e, pytest.mark.regression]
 
@@ -22,7 +23,9 @@ def test_back_button_after_logout_shows_no_data(hire, sign_in):
     page.get_by_role("menuitem", name="Logout").click()
     page.wait_for_url("**/auth/login")
 
-    page.go_back(wait_until="networkidle")
+    page.go_back()
+
+    settle(page)
 
     expect(page.get_by_role("button", name="Login")).to_be_visible()
     expect(page.get_by_placeholder("First Name")).to_have_count(0)
@@ -104,7 +107,8 @@ def test_employee_sees_only_their_own_menus(hire, sign_in):
 def test_employee_cannot_open_admin_screens(hire, sign_in, path):
     """Typing the address directly must be refused, not only hidden from the menu."""
     page = sign_in(hire(login=True))
-    response = page.goto(f"/web/index.php/{path}", wait_until="networkidle")
+    response = page.goto(f"/web/index.php/{path}")
+    settle(page)
     assert response is not None and response.status == 403, f"HTTP {response and response.status} at {page.url}"
 
 

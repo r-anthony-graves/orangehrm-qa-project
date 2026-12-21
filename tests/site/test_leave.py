@@ -11,6 +11,7 @@ from playwright.sync_api import Page, expect
 from pages.base_page import BasePage
 from pages.leave_page import LeavePage
 from tests.site.conftest import LEAVE_TYPE
+from utils.settle import settle
 
 pytestmark = [pytest.mark.e2e, pytest.mark.regression]
 
@@ -64,7 +65,8 @@ def test_overlapping_leave_is_refused(hire, sign_in, entitle, unique_suffix):
     entitle(employee)
     own = LeavePage(sign_in(employee))
     own.apply_for_leave(LEAVE_TYPE, _weekday(), unique_suffix)
-    own.page.goto(own.APPLY_URL, wait_until="networkidle")
+    own.page.goto(own.APPLY_URL)
+    settle(own.page)
     own.select_option("Leave Type", LEAVE_TYPE)
     own.set_date("From Date", _weekday())
     own.set_date("To Date", _weekday())
@@ -122,13 +124,15 @@ def test_entitlement_can_be_added_edited_and_deleted(logged_in_page, hire):
     form.select_option("Leave Type", LEAVE_TYPE)
     form.fill_text("Entitlement", "7")
     form.click_button("Save")
-    logged_in_page.get_by_role("button", name="Confirm").click()
-    form.verify_toast("Successfully Saved")
+    with form.list_loads("leave/leave-entitlements"):  # saving opens the list as a new page, slow under load
+        logged_in_page.get_by_role("button", name="Confirm").click()
+        form.verify_toast("Successfully Saved")
     expect(form.rows(re.compile(r"7$"))).to_have_count(1)
 
     form.edit_row(LEAVE_TYPE)
     form.fill_text("Entitlement", "9")
-    form.click_button("Save")  # returns to the list at once, so the success message may not be seen
+    with form.list_loads("leave/leave-entitlements"):
+        form.click_button("Save")  # returns to the list at once, so the success message may not be seen
     expect(form.rows(re.compile(r"9$"))).to_have_count(1)
 
     form.click_row_icon(LEAVE_TYPE, "bi-trash")

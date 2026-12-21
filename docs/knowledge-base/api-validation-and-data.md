@@ -77,15 +77,15 @@ Source: [`test_api_validation.py`](../../tests/api/test_api_validation.py), [`te
 `test_employee_full_lifecycle` · TC-API-013 · REQ-11.4
 
 - **Checks:** one employee's record from start to finish, confirming each step:
-  1. Create the employee. The count goes up by one.
+  1. Create the employee. There is now one employee with its ID.
   2. Read the record back. The details match.
   3. Change the last name, then read it again. The change was saved.
-  4. Try to create another employee with the same ID. It's refused, and the count doesn't change.
-  5. Delete the employee. The record is gone, and the count is back where it started.
+  4. Try to create another employee with the same ID. It's refused, and there is still only one.
+  5. Delete the employee. The record is gone, and nobody has its ID.
 - **Why it matters:** a success code only says the API *thinks* it worked. Reading the data back proves it did.
 - **Pass means:** create, read, update and delete all work, and employee IDs stay unique.
 - **Fail means:** the step that failed shows which operation is broken.
-- **Limits:** it compares total counts, so another program adding or deleting employees during the test could make it fail.
+- **Limits:** it counts only employees with its own ID, which is unique to the run, so other tests adding or deleting employees at the same time don't affect it. The search by ID also matches names, so the count checks the ID exactly.
 - **Latest result:** passed locally (December 16, 2026), skipped on the public demo.
 
 ### Deleting a nonexistent employee returns 404

@@ -9,6 +9,7 @@ from pages.admin_page import AdminPage
 from pages.base_page import BasePage
 from pages.login_page import LoginPage
 from utils.api_client import API, expect_status, get_json
+from utils.settle import settle
 
 pytestmark = [pytest.mark.e2e, pytest.mark.regression]
 
@@ -84,7 +85,7 @@ def test_organization_unit_with_only_a_name_can_be_edited(logged_in_page, api_ad
     page.locator(".oxd-switch-input").click()
     unit = page.locator(".oxd-tree-node-content").filter(has_text=unit_name)
     unit.locator("button:has(.bi-pencil-fill)").click()
-    page.wait_for_load_state("networkidle")
+    settle(page)
     expect(form.field("Name").locator("input")).to_have_value(unit_name)
     form.fill_text("Name", f"{unit_name} edited")
     with page.expect_response(lambda r: r.request.method == "PUT") as saved:
@@ -108,7 +109,7 @@ def test_organization_unit_can_be_added_edited_and_deleted(logged_in_page, unit_
     expect(unit).to_have_count(1)
 
     unit.locator("button:has(.bi-pencil-fill)").click()
-    page.wait_for_load_state("networkidle")  # the stored values arrive after the dialog opens
+    settle(page)  # the stored values arrive after the dialog opens
     expect(form.field("Name").locator("input")).to_have_value(name)
     form.fill_text("Name", f"{name} edited")
     dialog.get_by_role("button", name="Save").click()

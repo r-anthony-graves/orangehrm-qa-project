@@ -3,14 +3,19 @@
 from utils.api_client import API, expect_status, get_json, invalid_param_keys
 
 
-def _count(api_admin) -> int:
-    return get_json(api_admin, "pim/employees/count")["data"]["count"]
+def _with_id(api_admin, employee_id: str) -> int:
+    """How many current employees have this employee ID.
+
+    Counting only this test's own ID: other tests add and remove employees at the same time, so the total moves.
+    """
+    employees = get_json(api_admin, "pim/employees", nameOrId=employee_id, limit=0)["data"]
+    return sum(e["employeeId"] == employee_id for e in employees)
 
 
 def test_employee_full_lifecycle(api_admin, cleanup, unique_suffix):
-    """TC-API-013: create -> read -> update -> duplicate-id rejected -> delete -> gone, count restored."""
-    start = _count(api_admin)
+    """TC-API-013: create -> read -> update -> duplicate-id rejected -> delete -> gone."""
     employee_id = f"API{unique_suffix}"  # <= 10 chars, unique per run
+    assert _with_id(api_admin, employee_id) == 0
 
     # Create
     created = expect_status(api_admin.post(f"{API}/pim/employees", data={
@@ -18,7 +23,7 @@ def test_employee_full_lifecycle(api_admin, cleanup, unique_suffix):
     emp_number = created["empNumber"]
     cleanup["pim/employees"].append(emp_number)
     assert created["employeeId"] == employee_id
-    assert _count(api_admin) == start + 1
+    assert _with_id(api_admin, employee_id) == 1
 
     # Read
     read = get_json(api_admin, f"pim/employees/{emp_number}/personal-details")["data"]
@@ -34,14 +39,14 @@ def test_employee_full_lifecycle(api_admin, cleanup, unique_suffix):
         "firstName": "Api", "lastName": "Duplicate", "employeeId": employee_id})
     assert duplicate.status == 422
     assert invalid_param_keys(duplicate) == {"employeeId"}
-    assert _count(api_admin) == start + 1, "the rejected duplicate must not create a record"
+    assert _with_id(api_admin, employee_id) == 1, "the rejected duplicate must not create a record"
 
     # Delete, then prove it is gone
     deleted = expect_status(api_admin.fetch(f"{API}/pim/employees", method="DELETE",
                                             data={"ids": [emp_number]}), 200).json()
     assert deleted["data"] == [emp_number]
     assert api_admin.get(f"{API}/pim/employees/{emp_number}/personal-details").status != 200
-    assert _count(api_admin) == start
+    assert _with_id(api_admin, employee_id) == 0
 
 
 def test_deleting_a_nonexistent_employee_is_a_404(api_admin, local_only):

@@ -2,6 +2,7 @@ import base64
 import importlib.util
 import logging
 import os
+import re
 import sys
 import uuid
 from pathlib import Path
@@ -37,6 +38,30 @@ def base_url():
     in pytest.ini and the BASE_URL env var would silently have no effect.
     """
     return os.getenv("BASE_URL", "https://opensource-demo.orangehrmlive.com")
+
+
+def _other_sites(base_url: str) -> re.Pattern:
+    """Every web address that isn't on the OrangeHRM under test."""
+    origin = re.escape(base_url.split("://", 1)[-1].split("/", 1)[0])
+    return re.compile(rf"^(?!https?://{origin}(?:[/?#]|$))https?://")
+
+
+@pytest.fixture
+def new_context(new_context, base_url):
+    """pytest-playwright's ``new_context``, but each context's pages reach only the OrangeHRM under test.
+
+    Buzz posts can embed videos, and the dashboard shows recent posts: when a video site doesn't
+    answer, the page never finishes loading and every sign-in times out. A test must not depend on
+    other websites. Covers ``page``, ``logged_in_page`` and ``sign_in``, which all come through here.
+    """
+    blocked = _other_sites(base_url)
+
+    def _new_context(**kwargs):
+        context = new_context(**kwargs)
+        context.route(blocked, lambda route: route.abort("blockedbyclient"))
+        return context
+
+    return _new_context
 
 
 @pytest.fixture(scope="session")

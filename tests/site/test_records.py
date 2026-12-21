@@ -11,6 +11,7 @@ from playwright.sync_api import APIRequestContext, Page, expect
 from pages.base_page import BasePage
 from tests.site.records import RECORDS, Record
 from utils.api_client import API, expect_status, get_json
+from utils.settle import settle
 
 every_record = pytest.mark.parametrize("record", RECORDS, ids=lambda r: r.id)
 
@@ -71,7 +72,8 @@ def name(api_admin: APIRequestContext, record: Record, unique_suffix: str, saves
 
 
 def _open(page: Page, url: str) -> BasePage:
-    page.goto(f"/web/index.php/{url}", wait_until="networkidle")
+    page.goto(f"/web/index.php/{url}")
+    settle(page)
     return BasePage(page)
 
 
@@ -102,7 +104,7 @@ def _show_row(page: Page, record: Record, name: str) -> BasePage:
     while listing.rows(name).count() == 0 and forward.count():
         with page.expect_response(lambda r: f"/api/v2/{record.api}" in r.url):
             forward.click()
-        page.wait_for_load_state("networkidle")
+        settle(page)
     expect(listing.rows(name)).to_have_count(1)
     return listing
 

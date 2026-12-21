@@ -69,7 +69,7 @@ Source: [`test_api_auth.py`](../../tests/api/test_api_auth.py), [`test_api_contr
 - **Why it matters:** overlapping pages cause duplicates or missing people in exports and reports.
 - **Pass means:** paging returned different employees each time, with a steady total.
 - **Fail means:** paging is broken, or the number of employees kept changing during ten attempts.
-- **Limits:** it compares pages read while the total stayed the same, because other tests and demo visitors add and delete employees. It needs at least three employees and skips itself if there are fewer. That happened on the demo earlier on December 16.
+- **Limits:** it sorts by employee number. The default sort, by last name, has no tie-breaker, so two people with the same last name can swap places between two requests and one of them appears on both pages; that is not what this test is about. It compares pages read while the total stayed the same, because other tests and demo visitors add and delete employees. It needs at least three employees and skips itself if there are fewer. That happened on the demo earlier on December 16.
 - **Latest result:** passed on the public demo and locally (December 16, 2026).
 
 ### The employee count matches the list
