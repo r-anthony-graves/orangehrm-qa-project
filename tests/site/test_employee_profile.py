@@ -176,8 +176,9 @@ def test_profile_record_required_fields(logged_in_page, hire, tab, button, label
 
 
 def test_contact_details_are_saved(logged_in_page, hire, unique_suffix):
-    path = f"pim/contactDetails/empNumber/{hire().number}"
-    form = BasePage(logged_in_page).go(path)
+    number = hire().number
+    path = f"pim/contactDetails/empNumber/{number}"
+    form = BasePage(logged_in_page).go(path, data=f"pim/employee/{number}/contact-details")
     form.fill_text("City", "Toronto")
     form.select_option("Country", "Canada")
     form.fill_text("Work Email", f"{unique_suffix}@example.com")
@@ -190,7 +191,9 @@ def test_contact_details_are_saved(logged_in_page, hire, unique_suffix):
 
 
 def test_contact_details_reject_bad_values(logged_in_page, hire):
-    form = BasePage(logged_in_page).go(f"pim/contactDetails/empNumber/{hire().number}")
+    number = hire().number
+    form = BasePage(logged_in_page).go(f"pim/contactDetails/empNumber/{number}",
+                                       data=f"pim/employee/{number}/contact-details")
 
     form.fill_text("Work Email", "not-an-email")
     form.fill_text("Mobile", "letters")
@@ -203,7 +206,7 @@ def test_job_details_are_saved(logged_in_page, api_admin, hire):
     person = hire()
     title = get_json(api_admin, "admin/job-titles", limit=1)["data"][0]["title"]
     path = f"pim/viewJobDetails/empNumber/{person.number}"
-    form = BasePage(logged_in_page).go(path)
+    form = BasePage(logged_in_page).go(path, data=f"pim/employees/{person.number}/job-details")
     form.set_date("Joined Date", date(2024, 2, 5))
     form.select_option("Job Title", title)
     form.save()
@@ -231,7 +234,8 @@ def test_employee_can_be_terminated_and_reactivated(logged_in_page, hire):
     expect(listing.rows(person.first)).to_have_count(1)
 
     form.go(f"pim/viewJobDetails/empNumber/{person.number}")
-    logged_in_page.get_by_role("button", name="Activate Employment").click()
+    with logged_in_page.expect_event("load"):  # activating reloads the whole page, which is slow under load
+        logged_in_page.get_by_role("button", name="Activate Employment").click()
     expect(logged_in_page.get_by_role("button", name="Terminate Employment")).to_be_visible()
 
 

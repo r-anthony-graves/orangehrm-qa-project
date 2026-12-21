@@ -7,6 +7,7 @@ from playwright.sync_api import Page, Response, expect
 
 from tests.site.screens import SCREENS, Screen
 from utils.api_client import get_json
+from utils.settle import settle
 
 
 # Replies that are correct for the seed data, not faults: US tax details are switched off under
@@ -33,7 +34,9 @@ def test_screen_opens(logged_in_page: Page, any_employee: int, screen: Screen) -
     page.on("response", record)
     path = screen.path.format(emp=any_employee)
 
-    response = page.goto(f"/web/index.php/{path}", wait_until="networkidle")
+    response = page.goto(f"/web/index.php/{path}")
+
+    settle(page)
 
     assert response is not None and response.status == 200
     assert page.url.split("?")[0].endswith(path), f"redirected to {page.url}"

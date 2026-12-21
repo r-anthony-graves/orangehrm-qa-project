@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date, timedelta
 
 import pytest
@@ -10,6 +11,7 @@ from playwright.sync_api import Page, expect
 from pages.base_page import BasePage
 from tests.site.conftest import remove
 from utils.api_client import get_json
+from utils.settle import settle
 
 pytestmark = [pytest.mark.e2e, pytest.mark.regression]
 
@@ -33,11 +35,15 @@ def candidate(create, vacancy, unique_suffix) -> dict:
                   comment="", dateOfApplication=date.today().isoformat(), consentToKeepData=False)
 
 
+PROFILE = re.compile(r"/recruitment/addCandidate/\d+$")
+
+
 def _step(page: Page, button: str, status: str) -> None:
     """Take one step of the hiring process and check the status it leads to."""
     page.get_by_role("button", name=button, exact=True).click()
     page.wait_for_url("**/recruitment/changeCandidateVacancyStatus*")
     BasePage(page).save()
+    page.wait_for_url(PROFILE)  # back to the profile: a page load, slow under load
     expect(page.get_by_text(f"Status: {status}")).to_be_visible()
 
 
@@ -49,6 +55,7 @@ def _schedule_interview(page: Page, interviewer: str) -> None:
     form.pick_suggestion("Interviewer", interviewer)
     form.set_date("Date", date.today() + timedelta(days=1))
     form.save()
+    page.wait_for_url(PROFILE)
     expect(page.get_by_text("Status: Interview Scheduled")).to_be_visible()
 
 
@@ -114,7 +121,7 @@ def test_vacancy_can_be_added_edited_and_deleted(logged_in_page, api_admin, hire
     form.click_button("Save")  # moves on at once, so the success message may not be seen
 
     logged_in_page.wait_for_url("**/recruitment/addJobVacancy/*")
-    logged_in_page.wait_for_load_state("networkidle")
+    settle(logged_in_page)
     expect(form.field("Vacancy Name").locator("input")).to_have_value(name)
     form.fill_text("Number of Positions", "3")
     form.save()
@@ -208,6 +215,7 @@ def test_hiring_manager_adds_and_deletes_a_candidate(sign_in, api_admin, hiring_
     page.get_by_placeholder("Last Name").fill("Idate")
     form.fill_text("Email", f"{first}@example.com")
     form.click_button("Save")
+    page.wait_for_url(PROFILE)  # the new profile: a page load, slow under load
     expect(page.get_by_text("Status: Application Initiated")).to_be_visible()
     assert len(saved()) == 1
 

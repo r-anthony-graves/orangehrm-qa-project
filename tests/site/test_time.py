@@ -10,6 +10,7 @@ from playwright.sync_api import Page, expect
 from pages.base_page import BasePage
 from tests.site.conftest import Person, remove
 from utils.api_client import API, expect_status, get_json
+from utils.settle import settle
 
 pytestmark = [pytest.mark.e2e, pytest.mark.regression]
 
@@ -60,7 +61,9 @@ def test_supervisor_decides_on_a_timesheet(hire, worker, sign_in, activity, deci
 
     _open_submitted(sign_in(boss), employee).click_button(decision)
 
-    own.reload(wait_until="networkidle")
+    own.reload()
+
+    settle(own)
     expect(own.get_by_text(f"Status: {status}")).to_be_visible()
 
 

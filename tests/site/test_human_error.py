@@ -18,6 +18,7 @@ from pages.base_page import BasePage
 from pages.leave_page import LeavePage
 from tests.site.conftest import LEAVE_TYPE, Person, remove
 from utils.api_client import API, expect_status, get_json
+from utils.settle import settle
 
 pytestmark = [pytest.mark.e2e, pytest.mark.regression]
 
@@ -80,7 +81,7 @@ def double_click(page: Page, button: str) -> None:
     target.evaluate("button => button.addEventListener('click', () => console.log('button clicked'), true)")
     target.dblclick()
     _answer(page)
-    page.wait_for_load_state("networkidle")
+    settle(page)
     page.wait_for_timeout(1000)  # a second save may still be running after the page has moved on
     if len(clicks) != 2:
         raise RuntimeError(f"{len(clicks)} of 2 clicks reached the {button} button")
@@ -120,7 +121,7 @@ def _expense_form(page: Page, event: str, expense: str, amount: str) -> BasePage
     claim = _claim_form(page, event)
     claim.click_button("Create")
     page.wait_for_url("**/claim/submitClaim/id/*")
-    page.wait_for_load_state("networkidle")
+    settle(page)
     page.get_by_role("button", name="Add").first.click()
     claim.select_option("Expense Type", expense)
     claim.set_date("Date", date.today())
@@ -141,7 +142,8 @@ def _twice_expense(get: Callable[[str], Any]) -> int:
     page, (event, expense) = get("sign_in")(get("hire")(login=True)), get("claim_types")
     claim = _expense_form(page, event, expense, "12.50")
     double_click(page, "Save")
-    page.reload(wait_until="networkidle")
+    page.reload()
+    settle(page)
     expect(claim.rows(expense).first).to_be_visible()
     return claim.rows(expense).count()
 
@@ -205,7 +207,8 @@ def test_expense_amount_limits(hire, sign_in, claim_types, amount, message):
     claim = _expense_form(page, *claim_types, amount)
     page.get_by_role("dialog").get_by_role("button", name="Save").click()
     expect(page.get_by_text(message).first).to_be_visible()
-    page.reload(wait_until="networkidle")
+    page.reload()
+    settle(page)
     claim.verify_no_records()
 
 
@@ -254,7 +257,8 @@ def test_entitlement_cannot_drop_below_the_days_used(logged_in_page, api_admin, 
 def test_names_from_any_language_are_kept(logged_in_page, new_name, unique_suffix, name):
     _add_employee_form(logged_in_page, f"{name}{unique_suffix}", unique_suffix).save()
     logged_in_page.wait_for_url("**/pim/viewPersonalDetails/empNumber/*")
-    logged_in_page.reload(wait_until="networkidle")
+    logged_in_page.reload()
+    settle(logged_in_page)
     expect(logged_in_page.get_by_placeholder("First Name")).to_have_value(f"{name}{unique_suffix}")
 
 
@@ -296,7 +300,8 @@ def test_space_before_a_username_is_removed(logged_in_page, hire, sign_in, uniqu
 def _leave_form(page: Page, start: date, end: date | None = None) -> LeavePage:
     """The leave form, filled in but not sent."""
     form = LeavePage(page)
-    page.goto(form.APPLY_URL, wait_until="networkidle")
+    page.goto(form.APPLY_URL)
+    settle(page)
     form.select_option("Leave Type", LEAVE_TYPE)
     form.set_date("From Date", start)
     form.set_date("To Date", end or start)
@@ -403,7 +408,7 @@ def test_half_filled_form_saves_nothing(logged_in_page, api_admin, new_name, uni
     else:
         logged_in_page.get_by_role("button", name="Cancel").click()
     logged_in_page.wait_for_url("**/pim/addEmployee" if leave == "refresh" else "**/pim/viewEmployeeList")
-    logged_in_page.wait_for_load_state("networkidle")
+    settle(logged_in_page)
     assert _employees(api_admin, new_name) == []
 
 

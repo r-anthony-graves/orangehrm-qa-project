@@ -58,8 +58,12 @@ def _while_total_is_steady(api, read):
 
 def test_pagination_pages_do_not_overlap_and_total_is_stable(api_admin):
     """TC-API-006: limit/offset return disjoint pages, and `total` does not change between pages."""
+    # Sorted by a unique key. The default sort, by last name, has no tie-breaker, so two employees with the same
+    # last name can swap places between two queries, and one of them then shows on both pages. New employees get
+    # higher numbers, so they land at the end and cannot shift these pages either.
     total, (first, second) = _while_total_is_steady(api_admin, lambda: [
-        get_json(api_admin, "pim/employees", limit=2, offset=offset) for offset in (0, 2)])
+        get_json(api_admin, "pim/employees", limit=2, offset=offset, sortField="employee.empNumber", sortOrder="ASC")
+        for offset in (0, 2)])
     if total < 3:
         pytest.skip("need at least 3 employees to compare two pages")
 

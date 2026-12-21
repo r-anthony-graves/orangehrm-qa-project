@@ -10,13 +10,14 @@ from playwright.sync_api import Page, expect
 from pages.base_page import BasePage
 from tests.site.conftest import Person
 from utils.api_client import API, expect_status
+from utils.settle import settle
 
 pytestmark = [pytest.mark.e2e, pytest.mark.regression]
 
 
 def _evaluate(page: Page, rating: str, comment: str) -> None:
     """Fill in every rating and comment the signed-in person is allowed to enter."""
-    page.wait_for_load_state("networkidle")
+    settle(page)
     for box in page.locator(".orangehrm-evaluation-grid input:not([disabled])").all():
         box.fill(rating)
     for box in page.locator(".orangehrm-evaluation-grid textarea:not([disabled])").all():
@@ -135,7 +136,7 @@ def _open_evaluation(page: Page, employee: Person) -> BasePage:
     reviews = BasePage(page).go("performance/searchEvaluatePerformanceReview")
     reviews.rows(employee.first).locator("button").last.click()
     page.wait_for_url("**/performance/reviewEvaluateByAdmin/*")
-    page.wait_for_load_state("networkidle")
+    settle(page)
     return reviews
 
 

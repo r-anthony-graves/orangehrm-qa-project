@@ -3,6 +3,7 @@ from datetime import date
 from typing import Iterator
 
 from playwright.sync_api import Locator, Page, expect
+from utils.settle import settle
 
 
 class BasePage:
@@ -91,7 +92,7 @@ class BasePage:
         """
         with self.page.expect_response(lambda r: "/api/v2/" in r.url and r.request.method == "GET"):
             self.click_row_icon(text, "bi-pencil-fill")
-        self.page.wait_for_load_state("networkidle")
+        settle(self.page)
         expect(self.page.locator(".oxd-form-loader")).to_have_count(0)
 
     def confirm_delete(self):
@@ -104,9 +105,24 @@ class BasePage:
     def verify_no_records(self):
         expect(self.page.get_by_text("No Records Found").first).to_be_visible()
 
-    def go(self, path: str) -> "BasePage":
-        """Open a screen by its path under index.php and wait for its data."""
-        self.page.goto(f"/web/index.php/{path}", wait_until="networkidle")
+    def go(self, path: str, data: str | None = None) -> "BasePage":
+        """Open a screen by its path under index.php and wait for its data.
+
+        ``data`` is the API path the screen loads its content from, such as
+        ``pim/employee/7/contact-details`` or ``buzz/feed``. Give it before typing into the screen:
+        what arrives redraws the form, and anything typed before is lost. Under load, network idle
+        can come before the app has even asked for its data (see utils/settle.py).
+        """
+        if data is None:
+            self.page.goto(f"/web/index.php/{path}")
+            settle(self.page)
+            return self
+        with self.page.expect_response(
+                lambda r: r.request.method == "GET" and r.url.split("?")[0].endswith(f"/api/v2/{data}")):
+            self.page.goto(f"/web/index.php/{path}")
+            settle(self.page)
+        expect(self.page.locator(".oxd-form-loader")).to_have_count(0)
+        expect(self.page.locator(".oxd-loading-spinner")).to_have_count(0)
         return self
 
     @contextmanager
