@@ -26,6 +26,8 @@ python -m pytest -n 3                              # parallel (pytest-xdist); se
 python -m pytest -m api                            # API tests only (no browser); -m "not api" = UI only
 ```
 
+Regression runs (fresh install or restored database, seed, run, compare with the baseline): `python scripts/regression.py run port|php|url` — see `docs/test-execution/regression-runs.md`. Its results go to `artifacts/history/`; `scripts/regression_plugin.py` records reruns, which JUnit hides.
+
 Local test data (local stack only, never the public demo): `python scripts/seed_local_data.py` — idempotent, API-based; see `docs/database/seed-data.md`.
 
 Outputs land in `artifacts/reports/` (HTML report `orangehrm_report.html` + `junit.xml`). Browser/markers/report/tracing are all configured in `pytest.ini` `addopts` — no flags needed for a normal run.

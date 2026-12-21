@@ -16,6 +16,7 @@ __pycache__/
 artifacts/screenshots/*
 artifacts/reports/*
 artifacts/test-results/*
+artifacts/history/*
 evidence/screenshots/*
 evidence/screen-recordings/*
 
