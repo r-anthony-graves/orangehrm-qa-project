@@ -19,7 +19,7 @@ python scripts/regression.py compare artifacts\history\php\baseline.json artifac
 | Target | Starting point | Needs |
 |---|---|---|
 | `port` | a new OrangeHRM-Python database in a temporary folder, served on `--port` (8010) for the run and stopped after; `--encrypt` turns field encryption on | the OrangeHRM-Python checkout and its `.venv` (`--app-dir`, or `ORANGEHRM_PYTHON_DIR`) |
-| `php` | the reference database restored from `--php-snapshot` (skip the option to use it as it is); the suite and browser run in the server's timezone, `--php-tz` (default UTC), so dates agree at any hour | the reference containers (`--php-db-container`, default `ohrm-ref-db`; podman or docker) |
+| `php` | the reference database restored from `--php-snapshot` (skip the option to use it as it is); the suite and browser run in the server's timezone, read from PHP in the app container (or given with `--php-tz`), so dates agree at any hour | the reference containers (`--php-app-container` and `--php-db-container`, default `ohrm-ref-app` and `ohrm-ref-db`; podman or docker), built with [`scripts/php_reference.py`](php-reference.md) |
 | `url` | whatever the instance holds | `--url` |
 
 Every target is then seeded with `scripts/seed_local_data.py` (`--no-seed` to skip) and run with

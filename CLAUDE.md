@@ -26,7 +26,7 @@ python -m pytest -n 3                              # parallel (pytest-xdist); se
 python -m pytest -m api                            # API tests only (no browser); -m "not api" = UI only
 ```
 
-Regression runs (fresh install or restored database, seed, run, compare with the baseline): `python scripts/regression.py run port|php|url` — see `docs/test-execution/regression-runs.md`. Its results go to `artifacts/history/`; `scripts/regression_plugin.py` records reruns, which JUnit hides.
+Regression runs (fresh install or restored database, seed, run, compare with the baseline): `python scripts/regression.py run port|php|url` — see `docs/test-execution/regression-runs.md`. Its results go to `artifacts/history/`; `scripts/regression_plugin.py` records reruns, which JUnit hides. The PHP target is the original OrangeHRM 5.9.1 that OrangeHRM-Python replaces, built and checked with `python scripts/php_reference.py create|status|restore|snapshot` (see `docs/test-execution/php-reference.md`); run `status` first when PHP-only failures appear.
 
 Local test data (local stack only, never the public demo): `python scripts/seed_local_data.py` — idempotent, API-based; see `docs/database/seed-data.md`.
 
