@@ -175,7 +175,12 @@ def test_double_click_books_leave_once(hire, sign_in, entitle):
     entitle(employee)
     form = _leave_form(sign_in(employee), monday(date.today().year))
     double_click(form.page, "Apply")
-    form.verify_toast("Overlapping Leave Request Found")
+    # Each click first asks whether the dates overlap. If the second click's answer comes back before the first
+    # booking is saved, the second booking is sent and refused (a message pops up); if after, the form shows the
+    # overlapping request instead and sends nothing. Either way the second click is caught.
+    refused = form.page.locator(".oxd-toast").filter(has_text="Overlapping Leave Request Found")
+    shown = form.page.get_by_text("Overlapping Leave Request(s) Found")
+    expect(refused.or_(shown).first).to_be_visible()
     expect(_my_leave(form.page)).to_have_count(1)
 
 

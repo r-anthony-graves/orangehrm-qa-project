@@ -34,11 +34,12 @@ Source: [`test_human_error.py`](../../tests/site/test_human_error.py) · [All pa
 
 `test_double_click_books_leave_once` · TC-ERR-003 · REQ-18.1
 
-- **Checks:** a double-click on Apply books one request, and a message says the second overlaps.
+- **Checks:** a double-click on Apply books one request, and the second is caught as an overlap: a message pops up, or the form lists the overlapping request, depending on whether the first booking was saved before the second click's overlap check returned.
 - **Why it matters:** a doubled request would use up leave twice.
 - **Pass means:** the overlap check caught the second click.
 - **Fail means:** one day off could cost two days.
-- **Latest result:** passed locally in Chromium (December 17, 2026).
+- **Limits:** which of the two signs appears depends on timing. Until December 21, 2026 the test accepted only the message, and it failed once on the Python port when the form showed the list instead, with one booking.
+- **Latest result:** passed locally in Chromium (December 21, 2026).
 
 ### Timesheet hours stay within a day
 
