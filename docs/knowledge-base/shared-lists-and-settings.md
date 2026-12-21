@@ -50,7 +50,7 @@ Source: [`test_records.py`](../../tests/site/test_records.py), [`test_admin_sett
 
 `test_duplicate_record_is_rejected` · TC-SITE-041 · REQ-4.5
 
-- **Checks:** adding an item that already exists is refused.
+- **Checks:** adding an item that already exists is refused. It waits until the server has answered every save, then counts what was stored, so a duplicate saved late is still caught.
 - **Why it matters:** nobody could tell two identical choices apart.
 - **Pass means:** names stay unique.
 - **Fail means:** the list named in the result allows duplicates.
