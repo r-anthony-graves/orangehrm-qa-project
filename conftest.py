@@ -4,6 +4,8 @@ import logging
 import os
 import re
 import sys
+import urllib.error
+import urllib.request
 import uuid
 from pathlib import Path
 from datetime import datetime
@@ -38,6 +40,26 @@ def base_url():
     in pytest.ini and the BASE_URL env var would silently have no effect.
     """
     return os.getenv("BASE_URL", "https://opensource-demo.orangehrmlive.com")
+
+
+@pytest.fixture(scope="session")
+def target_app(base_url) -> str:
+    """Which OrangeHRM is under test: "python" for OrangeHRM-Python, "php" for the original.
+
+    ORANGEHRM_APP overrides it. Otherwise the server's own name decides: OrangeHRM-Python's server
+    says "OrangeHRM-Python"; anything else, including a server that can't be reached, counts as PHP.
+    """
+    if os.getenv("ORANGEHRM_APP"):
+        return os.environ["ORANGEHRM_APP"].lower()
+    request = urllib.request.Request(base_url.rstrip("/") + "/web/index.php/auth/login", method="HEAD")
+    try:
+        with urllib.request.urlopen(request, timeout=10) as response:
+            server = response.headers.get("Server", "")
+    except urllib.error.HTTPError as error:
+        server = error.headers.get("Server", "")
+    except OSError:
+        server = ""
+    return "python" if server.startswith("OrangeHRM-Python") else "php"
 
 
 def _other_sites(base_url: str) -> re.Pattern:

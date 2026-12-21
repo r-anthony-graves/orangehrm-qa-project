@@ -33,6 +33,21 @@ def known_defect(number: int, problem: str) -> pytest.MarkDecorator:
     return pytest.mark.xfail(strict=True, raises=KnownDefect, reason=f"BUG-ORANGEHRM-{number:03}: {problem}")
 
 
+def php_defect(number: int, problem: str) -> pytest.MarkDecorator:
+    """A known defect of PHP OrangeHRM that OrangeHRM-Python doesn't have: expected to fail on PHP only.
+
+    On the Python port the test must pass, so a migration that brought the defect back would fail it.
+    """
+    return pytest.mark.php_defect(f"BUG-ORANGEHRM-{number:03}: {problem}")
+
+
+@pytest.fixture(autouse=True)
+def _expect_php_defect(request):
+    mark = request.node.get_closest_marker("php_defect")
+    if mark and request.getfixturevalue("target_app") == "php":
+        request.applymarker(pytest.mark.xfail(strict=True, raises=KnownDefect, reason=mark.args[0]))
+
+
 def monday(year: int) -> date:
     """The first Monday in June, a month with no holidays in the test data."""
     first = date(year, 6, 1)
@@ -277,7 +292,7 @@ def test_html_in_a_name_is_shown_as_text(logged_in_page, new_name, unique_suffix
     expect(logged_in_page.locator("b", has_text=unique_suffix)).to_have_count(0)
 
 
-@known_defect(9, "an emoji in a name causes a server error")
+@php_defect(9, "an emoji in a name causes a server error")
 def test_emoji_in_a_name_is_handled(logged_in_page, new_name, unique_suffix):
     """Saving it or refusing it with a clear message are both fine. An unexpected error isn't."""
     _add_employee_form(logged_in_page, f"{new_name}😀", unique_suffix).click_button("Save")
