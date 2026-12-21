@@ -151,15 +151,26 @@ class PortTarget:
 class PhpTarget:
     """The PHP OrangeHRM in containers, optionally reset from a database snapshot first.
 
-    The suite runs in the server's timezone (--php-tz): otherwise, in the hours when the server's date
-    is already tomorrow, the browser asks for this week's timesheet and the server has none.
+    The suite runs in the server's timezone: otherwise, in the hours when the server's date is already
+    tomorrow, the browser asks for this week's timesheet and the server has none. The zone is read from PHP
+    in the app container (--php-app-container) unless --php-tz names it. A reference built with
+    scripts/php_reference.py uses this machine's zone, so nothing changes.
     """
     name = "php"
 
     def __init__(self, args: argparse.Namespace):
         self.args = args
         self.url = args.url or "http://127.0.0.1:8181"
-        self.tz = args.php_tz
+        self.tz = args.php_tz or self.server_timezone()
+
+    def server_timezone(self) -> str:
+        command = [container_tool(self.args.container_tool), "exec", self.args.php_app_container,
+                   "php", "-r", "echo date_default_timezone_get();"]
+        result = subprocess.run(command, capture_output=True, text=True)
+        if result.returncode or not result.stdout.strip():
+            raise SetupError(f"can't read PHP's time zone from {self.args.php_app_container}; "
+                             "name the container with --php-app-container or the zone with --php-tz")
+        return result.stdout.strip()
 
     def describe(self) -> dict:
         return {"app": "OrangeHRM (PHP)", "snapshot": self.args.php_snapshot, "timezone": self.tz}
@@ -479,7 +490,9 @@ def main() -> int:
     run.add_argument("--port", type=int, default=8010, help="port target: where to serve (default 8010)")
     run.add_argument("--encrypt", action="store_true", help="port target: install with field encryption on")
     run.add_argument("--php-snapshot", help="php target: restore this database dump before the run")
-    run.add_argument("--php-tz", default="UTC", help="php target: the server's timezone, used for the suite and browser (default UTC)")
+    run.add_argument("--php-tz", help="php target: the server's timezone, used for the suite and browser "
+                                      "(default: read from PHP in --php-app-container)")
+    run.add_argument("--php-app-container", default="ohrm-ref-app", help="php target: the reference's app container")
     php_options(run)
     run.add_argument("--admin-user", default=os.environ.get("ORANGEHRM_USERNAME", "Admin"))
     run.add_argument("--admin-password", default=os.environ.get("ORANGEHRM_PASSWORD", "Ohrm@1423"))
