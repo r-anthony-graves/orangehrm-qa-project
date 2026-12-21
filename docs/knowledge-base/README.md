@@ -84,7 +84,7 @@ Each entry also names the test function, the manual test case (`TC-...`) and the
 - **Full-site tests in Firefox and WebKit.**
 - **Performance, accessibility and security scanning.** The role tests cover permissions, but they aren't a security assessment.
 - **Visual layout.** Screenshots are captured for a person to review. No test compares them automatically.
-- **Linux.** The results above are from Windows. The repository has a GitHub Actions workflow for Linux, but it's currently turned off.
+- **Linux.** The results above are from Windows. There is no automated run on Linux or anywhere else.
 
 ## Keeping this up to date
 

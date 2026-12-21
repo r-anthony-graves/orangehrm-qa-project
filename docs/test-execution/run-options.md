@@ -134,7 +134,7 @@ of the speedup without overloading it.
 
 ## Browser
 
-No `--browser` is set in `pytest.ini`, so pytest-playwright defaults to chromium. CI runs a matrix across all three engines (see `.github/workflows/playwright-python.yml`); locally, override or add browsers with:
+No `--browser` is set in `pytest.ini`, so pytest-playwright defaults to chromium. Override or add browsers with:
 
 ```powershell
 python -m pytest --browser firefox
