@@ -24,6 +24,7 @@ could not be set up. Standard library only; run it with the suite's own Python.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shlex
@@ -249,20 +250,42 @@ def load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def baseline_name(marker: str | None) -> str:
-    """baseline.json for the whole suite, baseline-<markers>.json for a subset such as smoke."""
-    if not marker:
+def selection(marker: str | None, pytest_args: list[str]) -> str:
+    """Which tests a run chose: its markers and the arguments after --. Empty for the whole suite."""
+    return shlex.join((["-m", marker] if marker else []) + list(pytest_args))
+
+
+def run_selection(run: dict) -> str:
+    meta = run.get("meta", {})
+    return meta["selection"] if "selection" in meta else selection(meta.get("marker"), [])  # runs saved before selection was kept
+
+
+def baseline_name(chosen: str) -> str:
+    """baseline.json for the whole suite, baseline-<selection>.json otherwise (baseline-smoke.json for -m smoke)."""
+    if not chosen:
         return "baseline.json"
-    return "baseline-" + "".join(c if c.isalnum() else "-" for c in marker.lower()).strip("-") + ".json"
+    words = shlex.split(chosen)
+    if words[:2] and words[0] == "-m" and len(words) == 2:  # markers only: a readable name
+        words = words[1:]
+    slug = "".join(c if c.isalnum() else "-" for c in " ".join(words).lower()).strip("-")
+    while "--" in slug:
+        slug = slug.replace("--", "-")
+    if len(slug) > 60:
+        slug = slug[:50].rstrip("-") + "-" + hashlib.sha1(chosen.encode()).hexdigest()[:8]
+    return f"baseline-{slug}.json"
 
 
-def find_baseline(target_dir: Path, current: Path, marker: str | None) -> Path | None:
-    pinned = target_dir / baseline_name(marker)
-    if pinned.is_file():
+def find_baseline(target_dir: Path, current: Path, chosen: str) -> Path | None:
+    """The target's baseline for the same selection, or else its previous run of the same selection.
+
+    A run of one file is never compared with the whole suite: everything else would show as missing.
+    """
+    pinned = target_dir / baseline_name(chosen)
+    if pinned.is_file() and run_selection(load(pinned)) == chosen:
         return pinned
     earlier = sorted(p for p in target_dir.glob("*.json") if not p.name.startswith("baseline") and p.name < current.name)
     for candidate in reversed(earlier):
-        if load(candidate).get("meta", {}).get("marker") == marker:
+        if run_selection(load(candidate)) == chosen:
             return candidate
     return None
 
@@ -306,7 +329,7 @@ def summary(current: dict, base: dict | None, base_name: str | None, lists: dict
     meta = current["meta"]
     lines = [f"# Regression run {meta['stamp']} ({meta['target']})", "",
              f"- Target: {meta.get('app')} at {meta['url']}" + (f", commit {meta['app_commit']}" if meta.get("app_commit") else ""),
-             f"- Suite: commit {meta.get('qa_commit')}, markers: {meta.get('marker') or 'all'}, "
+             f"- Suite: commit {meta.get('qa_commit')}, tests: {run_selection(current) or 'all'}, "
              f"{meta['workers']} workers, {meta['minutes']} min",
              f"- Results: {counts(current)}",
              f"- Baseline: {base_name} ({counts(base)})" if base else "- Baseline: none yet (this run is the first)", ""]
@@ -363,12 +386,14 @@ def cmd_run(args: argparse.Namespace) -> int:
         return 2
     current = load(raw_path)
     raw_path.unlink()
+    chosen = selection(args.marker, args.pytest_args)
     current["meta"] = {"stamp": stamp, "target": target.name, "url": target.url, "marker": args.marker,
+                       "pytest_args": args.pytest_args, "selection": chosen,
                        "workers": args.workers, "pytest_exit": exit_status, "qa_commit": git_commit(ROOT),
                        "minutes": round((time.time() - started) / 60, 1), **target.describe()}
     results.write_text(json.dumps(current, indent=1, sort_keys=True), encoding="utf-8")
 
-    baseline_path = find_baseline(target_dir, results, args.marker)
+    baseline_path = find_baseline(target_dir, results, chosen)
     base = load(baseline_path) if baseline_path else None
     lists = compare(base, current)
     text = summary(current, base, baseline_path.name if baseline_path else None, lists)
@@ -376,8 +401,8 @@ def cmd_run(args: argparse.Namespace) -> int:
     print(text)
     say(f"saved {results.relative_to(ROOT)} and {stamp}.md; report: {(run_dir / 'report.html').relative_to(ROOT)}")
     if args.accept:
-        shutil.copyfile(results, target_dir / baseline_name(args.marker))
-        say(f"this run is now the {target.name} baseline for {args.marker or 'the whole suite'} ({baseline_name(args.marker)})")
+        shutil.copyfile(results, target_dir / baseline_name(chosen))
+        say(f"this run is now the {target.name} baseline for {chosen or 'the whole suite'} ({baseline_name(chosen)})")
     if base is None:
         return 1 if lists["still failing"] else 0
     return 1 if lists["new failures"] else 0

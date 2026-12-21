@@ -39,9 +39,12 @@ Under `artifacts/history/<target>/` (gitignored):
 
 ## Reading the summary
 
-The run is compared with the target's baseline for the same markers, made with `--accept`:
-`baseline.json` for the whole suite, `baseline-smoke.json` for `-m smoke` and so on. Without one, it is
-compared with the target's previous run of the same markers.
+The run is compared with the target's baseline for the same selection of tests (markers plus anything
+after `--`), made with `--accept`: `baseline.json` for the whole suite, `baseline-smoke.json` for
+`-m smoke`, `baseline-tests-site-test-records-py.json` for `-- tests/site/test_records.py` and so on.
+Without one, it is compared with the target's previous run of the same selection, and otherwise with
+nothing. A run of one file is never compared with the whole suite, where every other test would show
+as missing.
 
 | Section | Meaning |
 |---|---|
