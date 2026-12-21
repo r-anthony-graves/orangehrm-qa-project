@@ -131,7 +131,7 @@ These files are created by each run and aren't committed.
 | The public demo is slow, down or changed by someone else. | Use local OrangeHRM as the main target, and only read from the demo. |
 | A test leaves data behind and disturbs another. | Each test removes what it made, even when it fails. |
 | A screen changes and many tests break. | Shared page objects hold the screen details, so one fix is enough. |
-| A retry hides a real problem. | Retries are counted, and their causes are looked into. |
+| A retry hides a real problem. | Failed tests aren't retried, so a test that fails only sometimes is seen and fixed. |
 | A test passes without proving much. | The knowledge base states each test's limits. |
 
 ## Defect Management

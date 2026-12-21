@@ -43,9 +43,9 @@ Expect **532 passed and 14 xfailed** in Chromium. If OrangeHRM isn't running, th
 
 To run a smaller part, [run by role](#run-by-role).
 
-**If the browser driver dies:** Playwright controls the browsers through a separate driver process, which sometimes stops in the middle of a run. The cause isn't known. Playwright 1.60.0 then waits forever, so `utils/playwright_guard.py` starts a new driver and the test is retried. You'll see `the Playwright driver process died` in the output. It isn't an OrangeHRM defect.
+**If the browser driver dies:** Playwright controls the browsers through a separate driver process, which sometimes stops in the middle of a run. The cause isn't known. Playwright 1.60.0 then waits forever, so `utils/playwright_guard.py` starts a new driver for the next test. The test that was running fails, unless you added `--reruns`, in which case it is retried. You'll see `the Playwright driver process died` in the output. It isn't an OrangeHRM defect.
 
-**If a test is retried:** look at the reason in the HTML report, even though it passed in the end. Tests run side by side, so a new test must not rely on company-wide totals or on suggested values such as the next employee ID.
+**If a test fails only sometimes:** failed tests aren't retried, so look at the reason in the HTML report and the trace. With `--reruns`, check retried tests too, even though they passed in the end. Tests run side by side, so a new test must not rely on company-wide totals or on suggested values such as the next employee ID.
 
 ## Run by role
 
@@ -146,11 +146,11 @@ python -m pytest --headed --slowmo 500                   # slow down for debuggi
 
 ## Failure diagnostics
 
-Already enabled by default via `addopts` (`--tracing=retain-on-failure`, `--video=retain-on-failure`, `--screenshot=only-on-failure`, plus 2 reruns on transient failures). To see more on a stubborn failure:
+Already enabled by default via `addopts` (`--tracing=retain-on-failure`, `--video=retain-on-failure`, `--screenshot=only-on-failure`). Failed tests aren't retried. To see more on a stubborn failure:
 
 ```powershell
 python -m pytest --tracing on                # always capture trace, not just on failure
-python -m pytest --reruns 0                  # disable auto-retry to see the real first failure
+python -m pytest --reruns 2 --reruns-delay 2  # retry failures, e.g. against the slow public demo
 python -m pytest -x                          # stop after first failure
 python -m pytest --lf                        # re-run only last-failed tests
 ```
