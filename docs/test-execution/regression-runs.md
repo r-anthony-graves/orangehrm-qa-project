@@ -19,7 +19,7 @@ python scripts/regression.py compare artifacts\history\php\baseline.json artifac
 | Target | Starting point | Needs |
 |---|---|---|
 | `port` | a new OrangeHRM-Python database in a temporary folder, served on `--port` (8010) for the run and stopped after; `--encrypt` turns field encryption on | the OrangeHRM-Python checkout and its `.venv` (`--app-dir`, or `ORANGEHRM_PYTHON_DIR`) |
-| `php` | the reference database restored from `--php-snapshot` (skip the option to use it as it is) | the reference containers (`--php-db-container`, default `ohrm-ref-db`; podman or docker) |
+| `php` | the reference database restored from `--php-snapshot` (skip the option to use it as it is); the suite and browser run in the server's timezone, `--php-tz` (default UTC), so dates agree at any hour | the reference containers (`--php-db-container`, default `ohrm-ref-db`; podman or docker) |
 | `url` | whatever the instance holds | `--url` |
 
 Every target is then seeded with `scripts/seed_local_data.py` (`--no-seed` to skip) and run with
@@ -39,8 +39,9 @@ Under `artifacts/history/<target>/` (gitignored):
 
 ## Reading the summary
 
-The run is compared with the target's `baseline.json` (made with `--accept`), or, without one, with
-the target's previous run of the same markers.
+The run is compared with the target's baseline for the same markers, made with `--accept`:
+`baseline.json` for the whole suite, `baseline-smoke.json` for `-m smoke` and so on. Without one, it is
+compared with the target's previous run of the same markers.
 
 | Section | Meaning |
 |---|---|
@@ -59,6 +60,13 @@ could not be set up (port in use, install, restore or seed failed).
 Run the same markers against both targets, then `compare` the two runs: a test that passes on one
 and fails on the other points at a difference between the applications, not at the test. The
 strict `xfail` for an upstream defect shows here as a difference by design.
+
+## Keeping the PHP snapshot clean
+
+A run is only as good as its starting point. Take the snapshot from a reference holding only the
+installed data plus whatever the seed adds, and retake it after using the reference for anything
+else: settings left behind (an LDAP configuration, for example) or stray records (two employees with
+the same ID) show up as failures on PHP only.
 
 ## Suggested routine
 

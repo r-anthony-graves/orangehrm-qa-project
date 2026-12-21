@@ -147,15 +147,20 @@ class PortTarget:
 
 
 class PhpTarget:
-    """The PHP OrangeHRM in containers, optionally reset from a database snapshot first."""
+    """The PHP OrangeHRM in containers, optionally reset from a database snapshot first.
+
+    The suite runs in the server's timezone (--php-tz): otherwise, in the hours when the server's date
+    is already tomorrow, the browser asks for this week's timesheet and the server has none.
+    """
     name = "php"
 
     def __init__(self, args: argparse.Namespace):
         self.args = args
         self.url = args.url or "http://127.0.0.1:8181"
+        self.tz = args.php_tz
 
     def describe(self) -> dict:
-        return {"app": "OrangeHRM (PHP)", "snapshot": self.args.php_snapshot}
+        return {"app": "OrangeHRM (PHP)", "snapshot": self.args.php_snapshot, "timezone": self.tz}
 
     def prepare(self, run_dir: Path) -> None:
         if self.args.php_snapshot:
@@ -195,7 +200,8 @@ class UrlTarget:
 
 # --- running ----------------------------------------------------------------------------------------------
 def suite_env(target, args: argparse.Namespace, results: Path) -> dict:
-    return {**os.environ, "BASE_URL": target.url, "ORANGEHRM_USERNAME": args.admin_user,
+    timezone = {"TZ": target.tz} if getattr(target, "tz", None) else {}
+    return {**os.environ, **timezone, "BASE_URL": target.url, "ORANGEHRM_USERNAME": args.admin_user,
             "ORANGEHRM_PASSWORD": args.admin_password, "REGRESSION_RESULTS": str(results)}
 
 
@@ -243,11 +249,18 @@ def load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def baseline_name(marker: str | None) -> str:
+    """baseline.json for the whole suite, baseline-<markers>.json for a subset such as smoke."""
+    if not marker:
+        return "baseline.json"
+    return "baseline-" + "".join(c if c.isalnum() else "-" for c in marker.lower()).strip("-") + ".json"
+
+
 def find_baseline(target_dir: Path, current: Path, marker: str | None) -> Path | None:
-    pinned = target_dir / "baseline.json"
+    pinned = target_dir / baseline_name(marker)
     if pinned.is_file():
         return pinned
-    earlier = sorted(p for p in target_dir.glob("*.json") if p.name != "baseline.json" and p.name < current.name)
+    earlier = sorted(p for p in target_dir.glob("*.json") if not p.name.startswith("baseline") and p.name < current.name)
     for candidate in reversed(earlier):
         if load(candidate).get("meta", {}).get("marker") == marker:
             return candidate
@@ -363,8 +376,8 @@ def cmd_run(args: argparse.Namespace) -> int:
     print(text)
     say(f"saved {results.relative_to(ROOT)} and {stamp}.md; report: {(run_dir / 'report.html').relative_to(ROOT)}")
     if args.accept:
-        shutil.copyfile(results, target_dir / "baseline.json")
-        say(f"this run is now the {target.name} baseline")
+        shutil.copyfile(results, target_dir / baseline_name(args.marker))
+        say(f"this run is now the {target.name} baseline for {args.marker or 'the whole suite'} ({baseline_name(args.marker)})")
     if base is None:
         return 1 if lists["still failing"] else 0
     return 1 if lists["new failures"] else 0
@@ -419,6 +432,7 @@ def main() -> int:
     run.add_argument("--port", type=int, default=8010, help="port target: where to serve (default 8010)")
     run.add_argument("--encrypt", action="store_true", help="port target: install with field encryption on")
     run.add_argument("--php-snapshot", help="php target: restore this database dump before the run")
+    run.add_argument("--php-tz", default="UTC", help="php target: the server's timezone, used for the suite and browser (default UTC)")
     php_options(run)
     run.add_argument("--admin-user", default=os.environ.get("ORANGEHRM_USERNAME", "Admin"))
     run.add_argument("--admin-password", default=os.environ.get("ORANGEHRM_PASSWORD", "Ohrm@1423"))
