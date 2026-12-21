@@ -166,6 +166,17 @@ $env:ORANGEHRM_PASSWORD = "admin123"
 python -m pytest
 ```
 
+## Regression runs
+
+To run from a known starting point (fresh install or restored database, then seed) and compare with
+the last good run (new failures, fixed, flaky), use `scripts/regression.py`:
+
+```powershell
+python scripts/regression.py run port -m smoke
+```
+
+See [regression-runs.md](regression-runs.md).
+
 ## Outputs
 
 | Path | Contents |
@@ -174,4 +185,5 @@ python -m pytest
 | `artifacts/reports/junit.xml` | JUnit XML for CI consumption |
 | `artifacts/screenshots/` | `FAILED_*.png` captured on any test failure |
 | `artifacts/test-results/` | Playwright traces/videos (`retain-on-failure`) |
+| `artifacts/history/<target>/` | Regression runs: results, summaries and reports (`scripts/regression.py`) |
 | `evidence/screenshots/<REQ-ID>/` | Portfolio evidence from `@pytest.mark.evidence` tests |
