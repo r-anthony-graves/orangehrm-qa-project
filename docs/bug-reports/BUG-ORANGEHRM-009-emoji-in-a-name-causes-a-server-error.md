@@ -84,3 +84,5 @@ New
 **Suggested fix:** convert the tables to `utf8mb4`, or check the text before saving.
 
 **Impact:** the person sees a message that doesn't say what to correct. No data is lost, and accents and Chinese characters are saved correctly.
+
+**OrangeHRM-Python (December 21, 2026):** the Python port doesn't have this defect: it saves the name with the emoji. Its test is therefore expected to fail only on PHP OrangeHRM, and must pass on the port (`php_defect` in `tests/site/test_human_error.py`).
