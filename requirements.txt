@@ -1,4 +1,4 @@
-# Pinned for reproducible local and CI runs. Bump deliberately.
+# Pinned for reproducible runs. Bump deliberately.
 pytest==9.1.1
 playwright==1.60.0
 pytest-playwright==0.8.0

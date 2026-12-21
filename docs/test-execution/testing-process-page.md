@@ -51,7 +51,7 @@ If something doesn't add up, the build stops, names the problem and keeps the ol
 
 ## Publish it
 
-GitHub Pages serves the `docs/` folder of the `master` branch, so a merge publishes the new page within a few minutes. It doesn't use the GitHub Actions workflow in this repository.
+GitHub Pages serves the `docs/` folder of the `master` branch, so a merge publishes the new page within a few minutes.
 
 ## Limits
 

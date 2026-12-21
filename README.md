@@ -75,7 +75,7 @@ Expect about 47 passed, 498 skipped and 1 expected failure. The skipped tests ar
 
 - The full-site tests have only been run in Chromium. The earlier browser tests also pass in Firefox and WebKit.
 - Email, LDAP sign-in and team-chat notifications need other servers, so at most their forms are checked.
-- The tests are run by hand. A GitHub Actions workflow is included but turned off.
+- The tests are run by hand. There is no CI.
 
 The knowledge base lists [everything that isn't covered](docs/knowledge-base/README.md#what-isnt-covered).
 
