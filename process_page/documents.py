@@ -176,8 +176,10 @@ def read_cases(text: str) -> tuple[Case, ...]:
     for row in _rows(text, "TC-"):
         if len(row) != 7:
             raise DocumentError(f"{row[0]} needs 7 columns, and has {len(row)}")
-        folder = "api" if row[0].startswith("TC-API-") else "site"
-        cases.append(Case(row[0], plain(row[3]), row[1], _scenario_ids(row[2]), row[4], row[5], (f"tests/{folder}/{row[6].strip('`')}",)))
+        test = row[6].strip("`")
+        if "/" not in test:  # the older tables name only the file, inside the folder their ids imply
+            test = f"tests/{'api' if row[0].startswith('TC-API-') else 'site'}/{test}"
+        cases.append(Case(row[0], plain(row[3]), row[1], _scenario_ids(row[2]), row[4], row[5], (test,)))
     ids = [case.id for case in cases]
     repeated = sorted({i for i in ids if ids.count(i) > 1})
     if repeated:

@@ -247,3 +247,17 @@ This file contains high-level test scenarios derived from the OrangeHRM QA Portf
 - High-priority scenarios should be automated first.
 - Screenshots should be captured for all high-priority test scenarios.
 - Defects should be linked back to Scenario ID and Requirement ID.
+
+---
+
+## Epic 19: OrangeHRM-Python Port
+
+| Scenario ID | Requirement ID | Scenario Title | Priority | Test Type |
+|---|---|---|---|---|
+| TS-PORT-001 | REQ-19.1 | Verify: The port answers every read like the original. | High | Functional |
+| TS-PORT-002 | REQ-19.2 | Verify: Each role gets the same access on both apps. | High | Security |
+| TS-PORT-003 | REQ-19.2 | Verify: A signed-out caller is refused alike by both apps. | High | Security |
+| TS-PORT-004 | REQ-19.3 | Verify: A missing record is refused alike by both apps. | Medium | Negative |
+| TS-PORT-005 | REQ-19.3 | Verify: An empty create is refused alike by both apps. | Medium | Negative |
+| TS-PORT-006 | REQ-19.4 | Verify: The comparison reports real differences and ignores data. | High | Functional |
+| TS-PORT-007 | REQ-19.5 | Verify: The port passes the REST API tests on its own. | High | Functional |

@@ -1080,6 +1080,86 @@ An import shall add only correct rows, and report every row or value it couldn't
 
 ---
 
+# Epic 19: OrangeHRM-Python Port
+
+[OrangeHRM-Python](https://github.com/r-anthony-graves/orangehrm-python) is a port that replaces the original PHP OrangeHRM 5.9.1. These requirements say what "replaces" means: a client written for one app works with the other. They are checked by the same suite, against both apps at once. See [testing two apps](../test-execution/dual-target.md).
+
+---
+
+## Requirement 19.1: The Port Answers Reads Like the Original
+
+**User story US-PORT-001:** As an integrator, I want the port to answer every read request the way the original does so that my client works against either app without changes.
+
+**Requirement:**
+The port shall answer each list-style read of the REST API with the same status, content type and response shape as the original.
+
+**Acceptance Criteria:**
+
+* All 106 list-style read operations of the REST API reference are compared.
+* Status code, content type and the fields of the JSON, with the kind of value in each, match.
+* Ids, dates, names and totals are not compared, because two installations never share them.
+* Neither app changes: only reads are sent.
+
+---
+
+## Requirement 19.2: The Port Gives Each Role the Same Access
+
+**User story US-PORT-002:** As a system owner, I want the port to allow and refuse exactly what the original does so that moving to it opens no data and closes no job.
+
+**Requirement:**
+The port shall grant and refuse access to each endpoint exactly as the original does, for every role and for a signed-out caller.
+
+**Acceptance Criteria:**
+
+* An employee, supervisor, hiring manager, interviewer, project administrator and reviewer get the same status and shape from both apps for 15 endpoints.
+* A caller who isn't signed in gets the same refusal from both apps for the same 15 endpoints.
+
+---
+
+## Requirement 19.3: The Port Refuses Bad Requests the Same Way
+
+**User story US-PORT-003:** As an API consumer, I want the same mistake to give the same error from both apps so that my error handling keeps working.
+
+**Requirement:**
+The port shall refuse a request for a missing record and an empty create request with the same status and message as the original.
+
+**Acceptance Criteria:**
+
+* Asking for an id that doesn't exist gives the same status and message for seven kinds of record.
+* Posting an empty body to ten create endpoints gives the same list of missing fields. Nothing is created.
+
+---
+
+## Requirement 19.4: The Comparison Can Fail
+
+**User story US-PORT-004:** As a QA lead, I want proof that the parity check reports real differences and ignores harmless ones so that a clean result means something.
+
+**Requirement:**
+The comparison shall report a real difference between two answers and shall not report differences in data.
+
+**Acceptance Criteria:**
+
+* A different status, content type, missing field, changed kind of value and different error message are each reported.
+* Different ids, names, dates, totals and list lengths are not reported, and an empty field fits any value.
+
+---
+
+## Requirement 19.5: The Port Meets the Same API Requirements
+
+**User story US-PORT-005:** As a system owner, I want the port to pass the API tests that the original passes so that its behaviour is proved on its own, not only by likeness.
+
+**Requirement:**
+The port shall meet the REST API requirements of Epic 11 when the same tests are run against it.
+
+**Acceptance Criteria:**
+
+* Anonymous requests are refused, and list responses follow the documented envelope.
+* Each role reaches only what its role allows.
+* Create, read, update and delete keep data consistent.
+* A full suite run on a fresh port matches an accepted baseline (763 passed, 13 expected failures, none failed).
+
+---
+
 # Requirement Priority
 
 ## High Priority

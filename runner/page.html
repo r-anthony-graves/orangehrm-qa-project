@@ -239,7 +239,8 @@ $('force').addEventListener('click',()=>send('/api/stop',{force:true}));
 $('clear').addEventListener('click',()=>{st.picked.clear();draw()});
 $('copy').addEventListener('click',async()=>{let ok=true;try{await navigator.clipboard.writeText($('cmd').textContent)}catch{ok=false}
   $('copy').textContent=ok?'Copied':'Select and copy it';setTimeout(()=>$('copy').textContent='Copy command',1800)});
-$('target').textContent=`${D.local?'Local OrangeHRM':'Public OrangeHRM'} at ${D.target}, Chromium, ${D.workers} at once`;
+$('target').textContent=`${D.local?'Local OrangeHRM':'Public OrangeHRM'} at ${D.target}, Chromium, ${D.workers} at once`+
+  (D.php?`. A/B parity: PHP at ${D.php} against the Python port at ${D.target}`:'. A/B parity is off: start with --php-url to compare PHP and the Python port');
 draw(); poll();
 </script>
 </body>
