@@ -6,7 +6,7 @@ This plan says what is tested in OrangeHRM, how, where, and what is left out. Th
 
 ## Project Overview
 
-OrangeHRM is an open-source HR system. The project tests OrangeHRM 5.9.1 through its browser screens and its REST API, with automated tests backed by written requirements and test cases. It also tests [OrangeHRM-Python](https://github.com/r-anthony-graves/orangehrm-python), the port that replaces the PHP app, with the same suite.
+OrangeHRM is an open-source HR system. The project tests OrangeHRM 5.9.1 through its browser screens and its REST API, with automated tests backed by written requirements and test cases. It also tests OrangeHRM-Python, the port that replaces the PHP app, with the same suite.
 
 Tools: Python, pytest, Playwright, pytest-html and Postman.
 
