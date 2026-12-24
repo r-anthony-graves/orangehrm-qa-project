@@ -115,7 +115,7 @@ python -m pytest -m employee -n 4 --dist loadgroup
 A/B parity needs both apps (see [testing two apps](../test-execution/dual-target.md)):
 
 ```powershell
-python scripts/regression.py run port --php-url http://localhost:8080 -m parity
+python scripts/regression.py run port --php-url <address of the PHP app> -m parity
 ```
 
 To choose tests by name and watch them run, use the [test runner page](../test-execution/test-runner.md). All options are in [run options](../test-execution/run-options.md).
