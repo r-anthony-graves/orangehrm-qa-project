@@ -1,0 +1,23 @@
+# PHP original (OrangeHRM 5.9.1) + MariaDB. Both listen on 127.0.0.1 only; Caddy fronts them.
+services:
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes: [db:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 30
+  app:
+    image: orangehrm/orangehrm:5.9.1
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    environment: {TZ: "${TZ}"}
+    entrypoint: ["sh", "-c", 'printf "date.timezone=%s\n" "$$TZ" > /usr/local/etc/php/conf.d/zz-timezone.ini && exec docker-php-entrypoint apache2-foreground']
+    ports: ["127.0.0.1:8181:80"]
+    volumes: [app:/var/www/html]
+volumes: {db: {}, app: {}}

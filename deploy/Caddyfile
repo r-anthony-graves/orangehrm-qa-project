@@ -1,0 +1,13 @@
+# /etc/caddy/Caddyfile — Caddy gets and renews HTTPS certificates by itself.
+# DNS needs A records for {$DOMAIN}, php.{$DOMAIN} and py.{$DOMAIN} pointing at the VPS first.
+{$DOMAIN} {
+	root * /var/www/portfolio
+	file_server
+	encode zstd gzip
+}
+php.{$DOMAIN} {
+	reverse_proxy 127.0.0.1:8181
+}
+py.{$DOMAIN} {
+	reverse_proxy 127.0.0.1:8000
+}

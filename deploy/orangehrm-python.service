@@ -1,0 +1,17 @@
+[Unit]
+Description=OrangeHRM-Python (portfolio demo)
+After=network.target
+
+[Service]
+User=ohrm
+WorkingDirectory=/opt/orangehrm-python/app
+Environment=ORANGEHRM_DB=/opt/orangehrm-python/data/orangehrm.sqlite3 TZ=UTC
+ExecStart=/opt/orangehrm-python/app/.venv/bin/python -m orangehrm serve --host 127.0.0.1 --port 8000
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/orangehrm-python
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
