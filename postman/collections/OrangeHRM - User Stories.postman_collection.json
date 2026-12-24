@@ -90,7 +90,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -716,7 +716,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -932,7 +932,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -1222,7 +1222,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -1462,7 +1462,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -1733,7 +1733,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -2074,7 +2074,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -2300,7 +2300,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -2558,7 +2558,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -2765,7 +2765,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -3003,7 +3003,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -3196,7 +3196,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -3409,7 +3409,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -3831,7 +3831,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -4023,7 +4023,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -4336,7 +4336,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -4573,7 +4573,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -4760,7 +4760,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -4951,7 +4951,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -5134,7 +5134,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -5384,7 +5384,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -5639,7 +5639,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -6001,7 +6001,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -6243,7 +6243,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -6476,7 +6476,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -6723,7 +6723,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -7134,7 +7134,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -7372,7 +7372,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -7591,7 +7591,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -7890,7 +7890,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -8060,7 +8060,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }
@@ -8237,7 +8237,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 302\", () => pm.response.to.have.status(302));",
-                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/index.php/));",
+                  "pm.test(\"Signed in: redirected into the application\", () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/dashboard\\/index/));",
                   "pm.test(\"Not sent back to the login page\", () => pm.expect(pm.response.headers.get('Location')).to.not.match(/auth.login/));"
                 ]
               }

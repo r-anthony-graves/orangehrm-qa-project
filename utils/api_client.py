@@ -27,6 +27,8 @@ logger = logging.getLogger(__name__)
 API = "/web/index.php/api/v2"
 LOGIN_PAGE = "/web/index.php/auth/login"
 LOGIN_SUBMIT = "/web/index.php/auth/validate"
+# PHP OrangeHRM hands the token to its Vue form as `:token="..."`; OrangeHRM-Python's server-built form uses a hidden input.
+LOGIN_TOKEN = re.compile(r':token="([^"]+)"|<input[^>]*name="_token"[^>]*value="([^"]+)"')
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "[::1]"}
 
 
@@ -56,10 +58,10 @@ def open_session(playwright: Playwright, base_url: str, username: str, password:
     ctx = playwright.request.new_context(base_url=base_url)
     try:
         page = ctx.get(LOGIN_PAGE)
-        match = re.search(r':token="([^"]+)"', page.text())
+        match = LOGIN_TOKEN.search(page.text())
         if not page.ok or not match:
             raise ApiLoginError(f"could not read the login form from {base_url} (HTTP {page.status})")
-        token = html.unescape(match.group(1)).strip('"')
+        token = html.unescape(match.group(1) or match.group(2)).strip('"')
         resp = ctx.post(LOGIN_SUBMIT, form={"_token": token, "username": username, "password": password})
         if "/auth/login" in resp.url or "dashboard" not in resp.url:
             raise ApiLoginError(f"login rejected for user '{username}'")

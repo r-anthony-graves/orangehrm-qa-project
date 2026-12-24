@@ -16,6 +16,10 @@ Automated browser and API tests for [OrangeHRM](https://www.orangehrm.com/), an 
 
 The expected failures come from the ten defects below. Some defects are checked in more than one place. If a defect is fixed, its test reports it.
 
+## Testing two apps
+
+The same suite tests the original OrangeHRM (PHP) and its Python port, [OrangeHRM-Python](https://github.com/r-anthony-graves/orangehrm-python): conformance on each, parity between them, and regression on the port. How to run it and what is done so far: [dual-target.md](docs/test-execution/dual-target.md).
+
 ## Testing process
 
 [Follow one user story on the testing process page](https://r-anthony-graves.github.io/orangehrm-qa-project/), from its requirement and the test plan to the test case, the result and the defect it found. The page also lists every story, requirement, test case and defect. [How it is made](docs/test-execution/testing-process-page.md)

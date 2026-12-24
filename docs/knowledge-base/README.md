@@ -65,6 +65,7 @@ The suite is designed for a local OrangeHRM, because most tests change data.
 | [API access and response format](api-access-and-format.md) | 8 | Authentication, response structure, paging, filtering |
 | [API validation and data](api-validation-and-data.md) | 9 | Bad input, business rules, data lifecycles |
 | [API roles and permissions](api-roles.md) | 8 | What each role can and can't see |
+| [A/B parity](ab-parity.md) | 7 | The same requests to PHP OrangeHRM and OrangeHRM-Python, answers compared |
 
 ## How to read an entry
 

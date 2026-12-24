@@ -17,7 +17,7 @@
 
 ## Summary
 
-Of 218 test cases, 207 passed and ten failed because of known, open defects. One was run but isn't verified, because it needs a person to review the layout.
+Of 229 test cases, 218 passed and ten failed because of known, open defects. One was run but isn't verified, because it needs a person to review the layout.
 
 Three open defects have High severity:
 
@@ -31,8 +31,8 @@ Three open defects have High severity:
 
 | Metric | Count |
 |---|---:|
-| Total test cases | 218 |
-| Passed | 207 |
+| Total test cases | 229 |
+| Passed | 218 |
 | Failed (known defects) | 10 |
 | Not verified | 1 |
 | Blocked | 0 |
@@ -67,8 +67,22 @@ These counts are manual test cases from the matrix. The next table counts automa
 | Browser, WebKit | 26 passed, 5 skipped | 31 passed |
 | API | 21 passed, 47 skipped, 1 expected failure | 67 passed, 2 expected failures |
 | Full-site browser tests, Chromium | Not run there (they change data) | 434 passed, 12 expected failures |
+| A/B parity, PHP against OrangeHRM-Python | Not run there (needs both apps) | 230 passed |
+| Whole suite on a fresh OrangeHRM-Python | Not run there | 763 passed, 13 expected failures, 0 failed |
 
 Skipped tests create data or need prepared accounts, so they don't run on the shared demo. All of them ran locally.
+
+### OrangeHRM-Python, the port that replaces the PHP app
+
+The same suite tests the port in three ways (see [testing two apps](dual-target.md)). Results from December 24, 2026:
+
+| Check | What it shows | Result |
+|---|---|---|
+| Conformance | The REST API Suite collection runs against the port itself | 97 of 97 checks passed |
+| A/B parity | The same 228 requests sent to PHP and the port give the same status, content type and shape; two more tests prove the comparison can fail | 230 of 230 passed, no differences (the [register](../parity/known-differences.md) is empty) |
+| Port regression | A whole run on a freshly seeded port, compared with the last accepted run | 763 passed, 13 expected failures, 0 failed, nothing changed since the baseline |
+
+An expected failure is a test marked as a known defect; it would fail the run if it began to pass or failed differently. None failed unexpectedly.
 
 ### Final check against the public demo
 

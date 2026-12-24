@@ -115,6 +115,13 @@ Last full run: 2026-12-17. All 546 automated results were as expected: 532 passe
 | REQ-18.7 | Choosing the Wrong Person or Record | Epic 18 Human Error | Medium | TS-ERR-011 | TC-ERR-023, TC-ERR-024, TC-ERR-025, TC-ERR-026 | Test report | Pass |
 | REQ-18.8 | Choosing the Wrong File | Epic 18 Human Error | Medium | TS-ERR-012 | TC-ERR-027, TC-ERR-028, TC-ERR-029 | Test report | Pass |
 | REQ-18.8 | An import reports the values it can't read | Epic 18 Human Error | Medium | TS-ERR-013 | TC-ERR-030 | Test report | Fail (BUG-ORANGEHRM-008) |
+| REQ-19.1 | The Port Answers Reads Like the Original | Epic 19 OrangeHRM-Python Port | High | TS-PORT-001 | TC-PAR-001 | Test report | Pass |
+| REQ-19.2 | The Port Gives Each Role the Same Access | Epic 19 OrangeHRM-Python Port | High | TS-PORT-002 | TC-PAR-002 | Test report | Pass |
+| REQ-19.2 | A signed-out caller is refused alike by both apps | Epic 19 OrangeHRM-Python Port | High | TS-PORT-003 | TC-PAR-003 | Test report | Pass |
+| REQ-19.3 | The Port Refuses Bad Requests the Same Way | Epic 19 OrangeHRM-Python Port | Medium | TS-PORT-004 | TC-PAR-004 | Test report | Pass |
+| REQ-19.3 | An empty create is refused alike by both apps | Epic 19 OrangeHRM-Python Port | Medium | TS-PORT-005 | TC-PAR-005 | Test report | Pass |
+| REQ-19.4 | The Comparison Can Fail | Epic 19 OrangeHRM-Python Port | High | TS-PORT-006 | TC-PAR-006, TC-PAR-007 | Test report | Pass |
+| REQ-19.5 | The Port Meets the Same API Requirements | Epic 19 OrangeHRM-Python Port | High | TS-PORT-007 | TC-PAR-008 to TC-PAR-011 | Test report | Pass |
 
 ## Latest Results
 
@@ -127,6 +134,8 @@ Run on 2026-12-16, on Windows 11. The local Chromium and API tests ran again on 
 | Browser, WebKit | 26 passed, 5 skipped | 31 passed |
 | API (Epic 11) | 21 passed, 47 skipped, 1 expected failure | 67 passed, 2 expected failures |
 | Full-site browser tests, Chromium | Not run there (they change data) | 434 passed, 12 expected failures |
+| A/B parity, PHP against OrangeHRM-Python (Epic 19) | Not run there (needs both apps) | 230 passed |
+| Whole suite on a fresh OrangeHRM-Python (regression baseline) | Not run there | 763 passed, 13 expected failures, 0 failed |
 
 - **Skipped on the demo:** tests that create data or need seeded accounts run only locally. A test case can be proved by one of these tests even when a simpler check of the same screen runs on the demo. Each written test case says which target it runs against.
 - **Expected failures:** TC-API-024 (BUG-ORANGEHRM-002, local only), TC-API-025 (BUG-ORANGEHRM-001), TC-SITE-019, 020 and 045 (BUG-ORANGEHRM-003 to 005), and TC-ERR-001, 006, 011, 021 and 030 (BUG-ORANGEHRM-006 to 010) stay marked as strict `xfail` until the defects are fixed.
@@ -146,7 +155,7 @@ See the [test execution summary](../test-execution/test-execution-summary.md) fo
 |---|---:|
 | Requirements Covered | 66 |
 | Test Scenarios Mapped | 102 |
-| Detailed Test Cases Created | 218 |
+| Detailed Test Cases Created | 229 |
 | Future Test Cases Identified | 0 |
 | Screenshot Evidence Required | Yes |
 

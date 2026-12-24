@@ -46,7 +46,8 @@ def test_reset_clears_the_user_search(logged_in_page, mock_data):
     """TC-UI-004: Reset must clear the filter and restore the full list (REQ-9.2)."""
     admin = AdminPage(logged_in_page)
     admin.open_users()
-    admin.search_username(f"nobody-{mock_data["users"]["valid_admin"]["username"]}")
+    admin_name = mock_data["users"]["valid_admin"]["username"]
+    admin.search_username(f"nobody-{admin_name}")
     admin.verify_no_records()
 
     admin.reset_search()

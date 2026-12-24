@@ -1682,3 +1682,23 @@ These test cases are automated only (`python -m pytest -m site`) and live in `te
 | TC-ERR-028 | REQ-18.8 | TS-ERR-012 | An import refuses the same person twice | Negative | Local + seed | `test_human_error.py::test_import_refuses_the_same_person_twice` |
 | TC-ERR-029 | REQ-18.8 | TS-ERR-012 | An import refuses a missing column | Negative | Local + seed | `test_human_error.py::test_import_refuses_a_missing_column` |
 | TC-ERR-030 | REQ-18.8 | TS-ERR-013 | An import reports values it can't read (2 cases) | Negative | Local + seed | `test_human_error.py::test_import_reports_values_it_cannot_read` |
+
+---
+
+# OrangeHRM-Python Port
+
+These test cases are automated only. The first seven are the A/B parity tests (`python -m pytest -m parity`): each sends the same request to the original PHP OrangeHRM and to OrangeHRM-Python and compares the answers. The last four run the REST API tests against the port. The [test knowledge base](../knowledge-base/ab-parity.md) explains each parity test, and [testing two apps](../test-execution/dual-target.md) explains how to run them. **Runs against:** `Two apps` = both apps local and seeded, otherwise skipped.
+
+| Test Case ID | Requirement ID | Scenario ID | Title | Test Type | Runs against | Automated test |
+|---|---|---|---|---|---|---|
+| TC-PAR-001 | REQ-19.1 | TS-PORT-001 | Every list-style read answers alike (106 cases) | Functional | Two apps | `tests/parity/test_parity.py::test_read_parity` |
+| TC-PAR-002 | REQ-19.2 | TS-PORT-002 | Each role gets the same access (90 cases) | Security | Two apps | `tests/parity/test_parity.py::test_role_access_parity` |
+| TC-PAR-003 | REQ-19.2 | TS-PORT-003 | Signed-out requests are refused alike (15 cases) | Security | Two apps | `tests/parity/test_parity.py::test_signed_out_parity` |
+| TC-PAR-004 | REQ-19.3 | TS-PORT-004 | A record that doesn't exist is refused alike (7 cases) | Negative | Two apps | `tests/parity/test_parity.py::test_unknown_record_parity` |
+| TC-PAR-005 | REQ-19.3 | TS-PORT-005 | An empty create is refused alike (10 cases) | Negative | Two apps | `tests/parity/test_parity.py::test_empty_create_parity` |
+| TC-PAR-006 | REQ-19.4 | TS-PORT-006 | The comparison notices real differences | Functional | Any | `tests/parity/test_diff_engine.py::test_diff_engine_notices_real_differences` |
+| TC-PAR-007 | REQ-19.4 | TS-PORT-006 | The comparison ignores noise | Functional | Any | `tests/parity/test_diff_engine.py::test_diff_engine_ignores_noise` |
+| TC-PAR-008 | REQ-19.5 | TS-PORT-007 | The port refuses anonymous requests | Security | Any | `tests/api/test_api_auth.py::test_anonymous_request_is_rejected` |
+| TC-PAR-009 | REQ-19.5 | TS-PORT-007 | The port's lists follow the response envelope (6 endpoints) | Functional | Any | `tests/api/test_api_contract.py::test_list_endpoint_follows_the_response_envelope` |
+| TC-PAR-010 | REQ-19.5 | TS-PORT-007 | The port gives each role the access its role allows | Security | Local + seed | `tests/api/test_api_roles.py::test_role_access_matrix` |
+| TC-PAR-011 | REQ-19.5 | TS-PORT-007 | The port keeps an employee consistent from create to delete | Functional | Local | `tests/api/test_api_crud.py::test_employee_full_lifecycle` |

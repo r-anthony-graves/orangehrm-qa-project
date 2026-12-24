@@ -21,6 +21,7 @@ NEEDS = {
     "Any": "The public demo or a local OrangeHRM",
     "Local": "A local OrangeHRM, because it changes data",
     "Local + seed": "A local OrangeHRM with prepared data",
+    "Two apps": "Both the original OrangeHRM and OrangeHRM-Python, local and with prepared data",
 }
 
 

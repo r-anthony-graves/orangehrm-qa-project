@@ -18,6 +18,8 @@ The page opens at `http://127.0.0.1:8765/`. To quit, press Ctrl+C in the termina
 |---|---|
 | `--workers 2` | Runs that many tests at once. The default is 4 locally and 3 on the public demo. |
 | `--port 9000` | Uses another port. |
+| `--url http://127.0.0.1:8010` | Tests that OrangeHRM instead of the one in `.env`, for example OrangeHRM-Python. |
+| `--php-url http://localhost:8080` | Turns on the A/B parity tests: the app at `--url` (the port) is compared with this PHP OrangeHRM. Choose the "A/B parity (PHP vs Python)" group. |
 | `--no-browser` | Doesn't open the page for you. |
 
 It needs nothing beyond the project's usual setup.

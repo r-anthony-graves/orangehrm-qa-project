@@ -11,7 +11,7 @@ import pytest
 
 ADMIN_GROUPS = {"test_every_screen.py": "admin_screens", "test_records.py": "admin_lists"}
 ADMIN_REST = "admin_tasks"
-GROUPS = (*ADMIN_GROUPS.values(), ADMIN_REST, "employee", "supervisor", "specialist", "signed_out")
+GROUPS = (*ADMIN_GROUPS.values(), ADMIN_REST, "employee", "supervisor", "specialist", "signed_out", "parity")
 SIGNS_IN_OTHERS = {"sign_in", "api_as"}
 
 

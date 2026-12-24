@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import secrets
 from dataclasses import asdict
 from http import HTTPStatus
@@ -99,7 +100,8 @@ class Handler(BaseHTTPRequestHandler):
     def _page(self) -> None:
         runner, url = self.server.runner, target_url()
         data = {"tests": [asdict(test) for test in runner.catalog.values()], "last": runner.last, "token": self.server.token,
-                "workers": runner.workers, "target": url, "local": is_local(url)}
+                "workers": runner.workers, "target": url, "local": is_local(url),
+                "php": os.environ.get("PARITY_PHP_URL", "")}
         nonce = secrets.token_urlsafe(16)
         html = PAGE.read_text(encoding="utf-8").replace("__NONCE__", nonce).replace(
             "__DATA__", json.dumps(data).replace("<", "\\u003c"))
