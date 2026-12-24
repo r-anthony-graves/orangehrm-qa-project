@@ -7,6 +7,14 @@
 A visitor to `https://raygraves.com/qa/runner/` presses **Run**, picks one of Ray's own demo OrangeHRM instances
 (the PHP original or the Python port, on IONOS), and watches a safe subset of the suite run and report results.
 
+## Scope: a small subset only, never the full suite
+
+Ray's rule: the public button is **not** the full test run. It runs a small, safe subset: smoke and read-only checks,
+about 20 to 40 tests, **5 minutes at most** (hard timeout, then killed). The full suite (write tests, seeded roles,
+`site`, `e2e`, regression runs) stays local only: the service has no way to select it, because suites are fixed
+marker expressions in its own config and the visitor sends only an id. The local `python -m runner` remains the way
+to run everything.
+
 ## Why it needs a server
 
 `raygraves.com` is IONOS shared web hosting: static files and SFTP only, no Python, no long-running process, no
@@ -79,7 +87,7 @@ password string redacted from anything echoed.
 
 - One run at a time, global. A queue of at most 3; a fourth gets `503 busy`.
 - Per-IP: 1 active or queued run, and 6 runs per hour, 20 per day. A global cap of 100 runs per day.
-- Each run has a hard timeout (e.g. 5 minutes smoke, 3 minutes api-read), then the process group is killed
+- Each run has a hard timeout (5 minutes absolute maximum for any public suite; smoke about 3, api-read about 2), then the process group is killed
   (`SIGTERM`, then `SIGKILL` after 10 s). Output capped at 1 MB. Memory cap via systemd (`MemoryMax=1500M`),
   `CPUQuota=150%`, `TasksMax`.
 - Browser suites use 1 worker. On 4 GB shared with MariaDB, PHP and the port, more than that risks the apps.
