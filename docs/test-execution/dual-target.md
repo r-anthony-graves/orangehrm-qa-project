@@ -9,8 +9,8 @@ The port repository holds no copy of it.
 | Layer | Question | Runs against | Status |
 |---|---|---|---|
 | Conformance | Does each app meet the requirements? | PHP and the port, one at a time, same collection | API Suite passes 97 of 97 on the port; PHP run pending |
-| Parity | Do the two apps answer the same request the same way? | Both at once, responses diffed | planned |
-| Port regression | Did the port get worse since the last good run? | The port, against an accepted baseline | planned (`scripts/regression.py` covers pytest today) |
+| Parity (A/B) | Do the two apps answer the same request the same way? | Both at once, responses diffed | 228 comparisons, no differences (`-m parity`) |
+| Port regression | Did the port get worse since the last good run? | The port, against an accepted baseline | `scripts/regression.py run port` |
 
 ## Run the API Suite on either app
 
@@ -30,6 +30,18 @@ postman collection run "postman/collections/OrangeHRM - API Suite.postman_collec
 Local apps only: the collection writes and deletes data. The two apps differ on purpose in a few places
 (address form without `index.php`, token format, storage); see "Differences from upstream" in the port's README.
 The collection's checks accept both address forms.
+
+## A/B parity
+
+```powershell
+# Fresh port, seeded, compared with the PHP app answering on 8080 (the whole suite runs too; add -m parity for A/B only)
+python scripts/regression.py run port --php-url http://localhost:8080 -m parity
+# Or point at two running, seeded apps
+$env:PARITY_PHP_URL = "http://localhost:8080"; $env:PARITY_PY_URL = "http://127.0.0.1:8010"
+python -m pytest -m parity -n 4 --dist loadgroup
+```
+
+Read requests and refused requests only, so neither app changes. The test runner page lists the group as "A/B parity". Differences that are accepted go in the [register](../parity/known-differences.md).
 
 ## Where things are
 

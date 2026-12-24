@@ -270,5 +270,5 @@ def test_interview_notes_reach_the_hiring_manager(sign_in, interview, tmp_path):
     attachments.save()
     expect(attachments.rows(notes.name)).to_have_count(1)
 
-    manager = BasePage(sign_in(interview.manager)).go(page.url.split("index.php/")[1])
+    manager = BasePage(sign_in(interview.manager)).go(re.split(r"/web/(?:index\.php/)?", page.url)[1])  # PHP keeps index.php in the address, OrangeHRM-Python drops it
     expect(manager.rows(notes.name)).to_have_count(1)

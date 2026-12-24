@@ -64,6 +64,7 @@ python -m pytest -m employee -n 4 --dist loadgroup
 | `admin_lists` | Simple admin lists: add, edit, delete, validate | 114 | 2 min 10 s |
 | `admin_screens` | Every screen opens for the administrator | 124 | 1 min 27 s |
 | `admin_tasks` | Everything else the administrator does | 185 | 3 min 29 s |
+| `parity` | A/B parity: the same request to PHP OrangeHRM and OrangeHRM-Python, answers compared; skipped unless `PARITY_PHP_URL` and `PARITY_PY_URL` name both apps ([how](../knowledge-base/ab-parity.md)) | 230 | 20 s |
 
 Times are from December 16 and 17, 2026, on a local OrangeHRM with four workers. Of the 14 expected failures, 12 are in `admin_tasks` and 2 in `employee`.
 
@@ -72,7 +73,7 @@ Times are from December 16 and 17, 2026, on a local OrangeHRM with four workers.
 - Combine groups with `or`: `-m "employee or supervisor"`.
 - A test that signs in as several people belongs to the role it's mainly about. For example, a leave approval is in `supervisor`.
 
-**In PyCharm,** choose a configuration from the run menu: `0 All tests`, or `1 Signed out` to `7 Admin tasks`. They're stored in `.run/`.
+**In PyCharm,** choose a configuration from the run menu: `0 All tests`, or `1 Signed out` to `7 Admin tasks`, or `8 A-B parity`. They're stored in `.run/`.
 
 **When you add a test** that signs in as someone other than the administrator, give it a role marker such as `@pytest.mark.employee`. Without one, pytest stops and names the test. Other tests are grouped automatically by `tests/conftest.py`.
 

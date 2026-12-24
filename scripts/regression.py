@@ -214,7 +214,11 @@ class UrlTarget:
 # --- running ----------------------------------------------------------------------------------------------
 def suite_env(target, args: argparse.Namespace, results: Path) -> dict:
     timezone = {"TZ": target.tz} if getattr(target, "tz", None) else {}
-    return {**os.environ, **timezone, "BASE_URL": target.url, "ORANGEHRM_USERNAME": args.admin_user,
+    # A/B parity (tests/parity) compares the app under test with a second app: the port against PHP, or PHP against the port.
+    parity = {}
+    if getattr(args, "php_url", None) and target.name == "port":
+        parity = {"PARITY_PHP_URL": args.php_url, "PARITY_PY_URL": target.url}
+    return {**os.environ, **timezone, **parity, "BASE_URL": target.url, "ORANGEHRM_USERNAME": args.admin_user,
             "ORANGEHRM_PASSWORD": args.admin_password, "REGRESSION_RESULTS": str(results)}
 
 
@@ -488,6 +492,8 @@ def main() -> int:
     run.add_argument("--app-dir", default=os.environ.get("ORANGEHRM_PYTHON_DIR", str(ROOT.parent / "OrangeHRM-Python")),
                      help="port target: the OrangeHRM-Python checkout (env ORANGEHRM_PYTHON_DIR)")
     run.add_argument("--port", type=int, default=8010, help="port target: where to serve (default 8010)")
+    run.add_argument("--php-url", help="port target: also compare with the PHP OrangeHRM answering here, "
+                                       "by running the A/B parity tests (tests/parity) against both")
     run.add_argument("--encrypt", action="store_true", help="port target: install with field encryption on")
     run.add_argument("--php-snapshot", help="php target: restore this database dump before the run")
     run.add_argument("--php-tz", help="php target: the server's timezone, used for the suite and browser "

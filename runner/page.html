@@ -132,7 +132,7 @@ footer{background:var(--panel);border-top:1px solid var(--line);padding:12px 24p
 <script id="data" type="application/json">__DATA__</script>
 <script nonce="__NONCE__">
 const $=id=>document.getElementById(id), D=JSON.parse($('data').textContent), T=D.tests;
-const ROLES=[['all','All tests'],['signed_out','Signed out'],['employee','Employee'],['supervisor','Supervisor'],['specialist','Specialist roles'],['admin_tasks','Admin: daily tasks'],['admin_lists','Admin: shared lists'],['admin_screens','Admin: every screen']];
+const ROLES=[['all','All tests'],['signed_out','Signed out'],['parity','A/B parity (PHP vs Python)'],['employee','Employee'],['supervisor','Supervisor'],['specialist','Specialist roles'],['admin_tasks','Admin: daily tasks'],['admin_lists','Admin: shared lists'],['admin_screens','Admin: every screen']];
 for(const t of T)for(const v of t.variations)if(!ROLES.some(r=>r[0]===v.role))ROLES.push([v.role,v.role.replace(/_/g,' ')]);
 const LOOK={busy:['busy','Running'],wait:['wait','Waiting'],failed:['bad','Failed'],known:['known','Known defect'],skipped:['wait','Skipped'],none:['wait','Not run'],passed:['good','Passed']};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

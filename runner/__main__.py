@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sys
 import webbrowser
 
@@ -19,9 +20,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(prog="python -m runner", description="Run the OrangeHRM tests from a local web page.")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--workers", type=int, choices=range(1, 9), help="tests at once (default: 4 locally, 3 on the demo)")
+    parser.add_argument("--url", help="the OrangeHRM to test, instead of BASE_URL in .env (for example OrangeHRM-Python)")
+    parser.add_argument("--php-url", help="also enable the A/B parity tests: compare the app at --url (or BASE_URL), taken to be "
+                                          "OrangeHRM-Python, with the PHP OrangeHRM answering here")
     parser.add_argument("--no-browser", action="store_true", help="don't open the page automatically")
     options = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    if options.url:
+        os.environ["BASE_URL"] = options.url.rstrip("/")  # read by run.target_url() and, through the environment, by pytest
+    if options.php_url:
+        os.environ["PARITY_PHP_URL"], os.environ["PARITY_PY_URL"] = options.php_url.rstrip("/"), target_url()
 
     logger.info("Listing the tests...")
     try:

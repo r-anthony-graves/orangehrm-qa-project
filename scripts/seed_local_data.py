@@ -242,10 +242,11 @@ class Client:
 
     def login(self, username: str, password: str) -> None:
         resp = self.ctx.get("/web/index.php/auth/login")
-        match = re.search(r':token="([^"]+)"', resp.text())
+        # PHP gives the token to its Vue form as :token="..."; OrangeHRM-Python builds the form with a hidden input.
+        match = re.search(r':token="([^"]+)"|<input[^>]*name="_token"[^>]*value="([^"]+)"', resp.text())
         if not match:
             raise SeedError("Could not find the CSRF token on the login page.")
-        token = html.unescape(match.group(1)).strip('"')
+        token = html.unescape(match.group(1) or match.group(2)).strip('"')
         resp = self.ctx.post(
             "/web/index.php/auth/validate",
             form={"_token": token, "username": username, "password": password},
